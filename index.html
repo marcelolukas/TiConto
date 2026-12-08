@@ -1,49 +1,214 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TiConto</title>
+    <meta
+      name="description"
+      content="TiConto: crie histórias do seu jeito e transforme cada ideia em uma aventura."
+    />
+    <title>TiConto — Crie sua aventura</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="cabecalho">
       <nav class="cabecalho-esquerda" aria-label="Navegação principal">
-        <ul>
-          <li><a href="/index.html">Início</a></li>
-          <li><a href="/sobre.html">Sobre</a></li>
-        </ul>
+        <a class="nav-link nav-link--active" href="#inicio">Início</a>
+        <a class="nav-link" href="sobre.html">Sobre</a>
       </nav>
 
-      <a href="/" class="logo cabecalho-centro">
-        <img src="/assets/logo-do-site.png" alt="Logo do site" />
+      <a class="logo cabecalho-centro" href="#inicio" aria-label="TiConto — voltar ao início">
+        <img src="assets/logo-do-site.png" alt="TiConto" />
       </a>
 
       <nav class="cabecalho-direita" aria-label="Navegação de apoio">
-        <ul>
-          <li><a href="/contato.html">Contato</a></li>
-          <li><a href="/login.html">Login</a></li>
-        </ul>
+        <a class="nav-link" href="#como-funciona">Como funciona</a>
+        <a class="nav-link" href="contato.html">Contato</a>
+        <a class="nav-link nav-link--login" href="login.html">Login <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <img
-          src="assets/nuvens-animado.gif"
-          alt="Nuvens animadas"
-          class="nuvem"
-        />
+      <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="hero-forma hero-forma--um" aria-hidden="true"></div>
+        <div class="hero-forma hero-forma--dois" aria-hidden="true"></div>
+        <div class="hero-forma hero-forma--tres" aria-hidden="true"></div>
 
         <img
           src="assets/nuvens-animado.gif"
-          alt="Nuvens animadas"
-          class="nuvem-2"
+          alt=""
+          class="nuvem nuvem--um"
+          aria-hidden="true"
         />
+        <img
+          src="assets/nuvens-animado.gif"
+          alt=""
+          class="nuvem nuvem--dois"
+          aria-hidden="true"
+        />
+
+        <span class="decor decor--estrela-um" aria-hidden="true">✦</span>
+        <span class="decor decor--estrela-dois" aria-hidden="true">✧</span>
+        <span class="decor decor--ponto-um" aria-hidden="true"></span>
+        <span class="decor decor--ponto-dois" aria-hidden="true"></span>
 
         <div class="hero-conteudo">
-          <h1>TiConto uma ideia, você cria uma aventura!</h1>
-          <p>Crie histórias do seu jeito: sozinho ou em dupla. Sua imaginação é quem escolhe o caminho.</p>
+          <p class="hero-etiqueta"><span aria-hidden="true">✦</span> Um mundo para imaginar</p>
+          <h1 id="hero-titulo">
+            <span class="titulo-marca">TiConto</span> uma ideia,<br />
+            você cria uma <span class="titulo-aventura">aventura!</span>
+          </h1>
+          <p class="hero-descricao">
+            Crie histórias do seu jeito: sozinho ou em dupla. Sua imaginação é quem escolhe o caminho.
+          </p>
+
+          <div class="hero-acoes">
+            <a class="btn-primario" href="#como-funciona">
+              <span>Criar minha aventura!</span>
+              <span class="btn-icone" aria-hidden="true">→</span>
+            </a>
+            <a class="btn-secundario" href="#como-funciona">Quero descobrir <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-nota"><span aria-hidden="true">●</span> Feito para pequenos grandes criadores</p>
+        </div>
+
+        <div class="storybook-scene" role="img" aria-labelledby="cena-titulo cena-descricao">
+          <svg viewBox="0 0 1200 410" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <title id="cena-titulo">Crianças criando uma história juntas</title>
+            <desc id="cena-descricao">Três crianças rodeiam um livro aberto, com estrelas e ideias coloridas saindo das páginas.</desc>
+            <defs>
+              <linearGradient id="chao-gradiente" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#DFF3EE" />
+                <stop offset="1" stop-color="#B9E4D6" />
+              </linearGradient>
+              <linearGradient id="pagina-esquerda" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFF8E9" />
+                <stop offset="1" stop-color="#F7E8CE" />
+              </linearGradient>
+              <linearGradient id="pagina-direita" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFDF6" />
+                <stop offset="1" stop-color="#F7E8CE" />
+              </linearGradient>
+            </defs>
+
+            <path d="M0 325C142 276 252 307 373 324c141 20 235-16 359-1 177 21 274-16 468 13v74H0z" fill="url(#chao-gradiente)" />
+            <path d="M0 353c154-43 260-17 374 2 143 24 235-18 362-3 161 18 288-18 464 13" fill="none" stroke="#A7D7C9" stroke-width="4" stroke-linecap="round" />
+
+            <g class="cena-ideias" fill="none" stroke="#28332C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 74)">
+              <path d="M603 128c26-30 58-39 86-20" />
+              <path d="M696 106c18 8 31 21 37 37" />
+              <path d="M600 104c-13-17-13-35-2-50" />
+              <path d="M598 53l2-15m-11 28-12-9m27 8 11-11" />
+            </g>
+            <path d="M687 85l12-24 12 24 26 4-19 18 5 26-24-12-23 12 5-26-19-18z" fill="#FFD166" stroke="#28332C" stroke-width="5" stroke-linejoin="round" transform="translate(0 74)" />
+            <circle cx="600" cy="157" r="13" fill="#E63946" stroke="#28332C" stroke-width="5" transform="translate(0 74)" />
+            <circle cx="763" cy="91" r="10" fill="#2EAD68" stroke="#28332C" stroke-width="5" transform="translate(0 74)" />
+            <path d="M798 147l7 15 16 3-12 11 3 16-14-8-14 8 3-16-12-11 16-3z" fill="#F58A68" stroke="#28332C" stroke-width="4" stroke-linejoin="round" transform="translate(0 74)" />
+
+            <g class="personagem personagem--esquerda" stroke="#28332C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M198 319c-18-27-19-60 0-83 13-16 37-23 57-14 27 12 40 43 31 73-8 26-32 42-62 41z" fill="#E63946" />
+              <path d="M224 325c-4 22-13 37-25 52m63-54c8 19 15 34 28 47" fill="none" />
+              <path d="M172 348c-26 11-38 26-50 48m94-41c27 1 51 9 65 29" fill="none" />
+              <path d="M198 236c-2-26 8-49 32-62 27-15 58 2 66 31 5 19-3 41-20 53-24 17-61 9-78-22z" fill="#F4B27D" />
+              <path d="M198 233c-7-36 7-71 39-78 27-6 53 10 60 35-14-7-24-6-39 2-13-9-27-10-41-1-1 17-6 29-19 42z" fill="#28332C" />
+              <circle cx="230" cy="224" r="4" fill="#28332C" stroke="none" /><circle cx="261" cy="224" r="4" fill="#28332C" stroke="none" />
+              <path d="M239 244c9 7 18 7 27 0" fill="none" />
+              <path d="M229 284c-16 13-26 31-27 55" fill="none" />
+              <path d="M275 279c15 14 24 32 25 54" fill="none" />
+              <path d="M212 289c-20 5-32-1-39-16" fill="none" />
+              <path d="M211 291l-24 18" fill="none" />
+              <path d="M288 290c20 4 32 0 41-13" fill="none" />
+              <path d="M289 292l22 18" fill="none" />
+              <path d="M158 397h45m62 0h42" fill="none" />
+              <path d="M182 291l-20 32" fill="none" />
+              <path d="M303 293l22 29" fill="none" />
+              <path d="M190 325c-18-7-32-19-42-37" fill="none" />
+              <path d="M312 326c16-6 29-16 39-33" fill="none" />
+              <path d="M351 290l18-27" fill="none" />
+            </g>
+
+            <g class="personagem personagem--meio" stroke="#28332C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M468 317c-7-35 5-64 36-80 22-12 50-5 66 15 19 25 17 58 0 81-18 24-73 24-102-16z" fill="#FFD166" />
+              <path d="M482 324c-3 29-3 48 4 67m69-67c8 27 11 45 8 66" fill="none" />
+              <path d="M487 392h-27m96 0h27" fill="none" />
+              <path d="M493 242c-3-25 4-53 25-68 21-15 54-9 68 12 15 22 7 57-15 71-24 16-63 9-78-15z" fill="#9B6A4A" />
+              <path d="M493 239c-7-23 3-54 28-65 19-9 42-5 57 8-11 1-18 6-25 15-19-4-37 4-60 42z" fill="#E63946" />
+              <circle cx="523" cy="231" r="4" fill="#28332C" stroke="none" /><circle cx="551" cy="231" r="4" fill="#28332C" stroke="none" />
+              <path d="M528 249c7 5 14 5 21 0" fill="none" />
+              <path d="M492 296c-20 15-31 30-39 48m109-45c21 11 36 25 48 43" fill="none" />
+              <path d="M449 340c-16 0-30-7-40-20" fill="none" />
+              <path d="M609 342c17 1 31-5 42-18" fill="none" />
+              <path d="M402 320l-12-23" fill="none" />
+              <path d="M655 321l13-25" fill="none" />
+              <path d="M403 297l-17-4" fill="none" />
+              <path d="M667 296l18-5" fill="none" />
+              <path d="M475 303c18 16 29 33 34 51" fill="none" />
+              <path d="M580 305c-18 14-29 30-36 49" fill="none" />
+            </g>
+
+            <g class="personagem personagem--direita" stroke="#28332C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M849 329c8-34 26-59 58-66 30-7 56 13 65 42 8 26 0 53-19 73-28 28-91 5-104-49z" fill="#2EAD68" />
+              <path d="M878 345c-9 22-14 38-13 52m76-54c11 17 17 34 18 53" fill="none" />
+              <path d="M865 398h-28m108 0h28" fill="none" />
+              <path d="M858 265c-1-26 15-49 40-56 28-7 56 10 62 36 5 24-9 51-32 60-32 12-66-9-70-40z" fill="#D98B63" />
+              <path d="M859 264c-7-29 10-58 38-65 26-7 53 9 61 31-16-5-27-3-38 6-20-8-39 1-61 28z" fill="#28332C" />
+              <circle cx="893" cy="253" r="4" fill="#28332C" stroke="none" /><circle cx="922" cy="253" r="4" fill="#28332C" stroke="none" />
+              <path d="M899 270c7 6 15 6 22 0" fill="none" />
+              <path d="M858 311c-17 12-31 30-38 51m118-51c19 11 32 28 41 48" fill="none" />
+              <path d="M821 345c-14 1-27-5-37-16" fill="none" />
+              <path d="M943 345c15 2 28-4 39-15" fill="none" />
+              <path d="M784 329l-17-22" fill="none" />
+              <path d="M984 330l17-22" fill="none" />
+              <path d="M769 308l-18-7" fill="none" />
+              <path d="M1001 307l18-8" fill="none" />
+            </g>
+
+            <g class="livro" stroke="#28332C" stroke-width="5" stroke-linejoin="round">
+              <path d="M366 350c66-24 131-28 234-5l-6 64c-92-20-155-16-224 4z" fill="#E63946" />
+              <path d="M600 345c98-22 174-18 246 8l-8 60c-76-19-141-20-238-4z" fill="#D52F3F" />
+              <path d="M375 338c73-25 137-21 225 8v63c-95-20-151-18-225 4z" fill="url(#pagina-esquerda)" />
+              <path d="M600 346c92-25 160-21 236 10l-5 57c-84-22-143-19-231-4z" fill="url(#pagina-direita)" />
+              <path d="M600 346v67" fill="none" />
+              <path d="M413 351c52-13 100-12 150 4m-149 15c47-11 97-11 145 3m-142 15c44-10 88-9 130 3m89-29c44-12 86-11 128 2m-127 14c44-10 84-9 123 3m-123 13c38-9 74-8 108 2" fill="none" stroke="#D3BFA4" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <g class="cena-detalhes" stroke="#28332C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M290 367c24-10 45-11 63-3" fill="none" />
+              <path d="M940 377c29-10 54-9 77 3" fill="none" />
+              <path d="M330 330l-12-15m18 9 5-20m4 25 17-11" fill="none" />
+              <path d="M1047 343l-7-17m18 11 13-14m-6 28 19-3" fill="none" />
+              <circle cx="341" cy="294" r="7" fill="#FFD166" />
+              <circle cx="1041" cy="280" r="7" fill="#F58A68" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="como-funciona" id="como-funciona" aria-labelledby="como-funciona-titulo">
+        <div class="secao-cabecalho">
+          <p class="secao-etiqueta">A aventura começa com você</p>
+          <h2 id="como-funciona-titulo">Uma ideia pode virar qualquer história.</h2>
+          <p>Escolha um caminho, misture personagens e veja sua imaginação ganhar vida.</p>
+        </div>
+        <div class="passos" aria-label="Passos para criar uma aventura">
+          <article class="passo passo--amarelo">
+            <span class="passo-numero">01</span>
+            <span class="passo-icone" aria-hidden="true">✦</span>
+            <h3>Imagine</h3>
+            <p>Comece com uma ideia pequena e deixe ela crescer.</p>
+          </article>
+          <article class="passo passo--verde">
+            <span class="passo-numero">02</span>
+            <span class="passo-icone" aria-hidden="true">⌁</span>
+            <h3>Crie</h3>
+            <p>Monte a história do seu jeito, sozinho ou em dupla.</p>
+          </article>
+          <article class="passo passo--vermelho">
+            <span class="passo-numero">03</span>
+            <span class="passo-icone" aria-hidden="true">♥</span>
+            <h3>Compartilhe</h3>
+            <p>Mostre para alguém e descubra onde a aventura vai chegar.</p>
+          </article>
         </div>
       </section>
     </main>
