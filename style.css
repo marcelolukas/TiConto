@@ -7,7 +7,6 @@
   --verde-escuro: #28332c;
   --amarelo: #ffd166;
   --creme: #f7e8ce;
-  --azul-nuvem: #d9f1f6;
   --branco: #fffdf7;
   --borda: rgba(40, 51, 44, 0.14);
   --sombra-suave: 0 20px 50px rgba(40, 51, 44, 0.1);
@@ -24,7 +23,6 @@ html {
 }
 
 body {
-  min-width: 320px;
   overflow-x: hidden;
   color: var(--verde-escuro);
   background: var(--creme);
@@ -38,7 +36,8 @@ a {
 
 /* Cabeçalho */
 .cabecalho {
-  position: relative;
+  position: absolute;
+  inset: 0 0 auto;
   z-index: 20;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -149,143 +148,23 @@ a {
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: max(820px, calc(100svh - 88px));
+  min-height: max(620px, 100svh);
   align-items: flex-start;
   justify-content: center;
   overflow: hidden;
-  padding: clamp(44px, 7vh, 78px) 24px 0;
+  padding: clamp(140px, 18vh, 190px) 24px 52px;
   text-align: center;
-  background:
-    radial-gradient(circle at 21% 11%, rgba(255, 255, 255, 0.58) 0 5%, transparent 19%),
-    linear-gradient(145deg, #d5f0f6 0%, #e4f3f0 45%, var(--creme) 100%);
+  background: var(--creme);
 }
 
-.hero::before {
+.hero-video {
   position: absolute;
-  top: -12%;
-  right: -8%;
-  z-index: -1;
-  width: min(38vw, 520px);
-  height: min(38vw, 520px);
-  border: 1px solid rgba(255, 255, 255, 0.52);
-  border-radius: 47% 53% 61% 39% / 49% 43% 57% 51%;
-  background: rgba(255, 255, 255, 0.17);
-  transform: rotate(18deg);
-}
-
-.hero::after {
-  position: absolute;
-  bottom: -20%;
-  left: -11%;
-  z-index: -1;
-  width: min(42vw, 590px);
-  height: min(36vw, 500px);
-  border-radius: 55% 45% 38% 62% / 48% 58% 42% 52%;
-  background: rgba(255, 255, 255, 0.2);
-  transform: rotate(-14deg);
-}
-
-.hero-forma {
-  position: absolute;
-  z-index: 0;
-  border-radius: 999px;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   pointer-events: none;
-}
-
-.hero-forma--um {
-  top: 30%;
-  left: 10%;
-  width: 11px;
-  height: 11px;
-  background: var(--vermelho);
-  box-shadow: 0 0 0 8px rgba(230, 57, 70, 0.12);
-  animation: flutuar 6s ease-in-out infinite;
-}
-
-.hero-forma--dois {
-  top: 25%;
-  right: 14%;
-  width: 20px;
-  height: 20px;
-  border: 4px solid var(--verde);
-  background: transparent;
-  animation: flutuar 7s 1s ease-in-out infinite;
-}
-
-.hero-forma--tres {
-  top: 44%;
-  right: 7%;
-  width: 8px;
-  height: 8px;
-  background: var(--amarelo);
-  animation: flutuar 5s 0.5s ease-in-out infinite;
-}
-
-.nuvem {
-  position: absolute;
-  z-index: 1;
-  width: clamp(130px, 16vw, 220px);
-  height: auto;
-  pointer-events: none;
-  opacity: 0.46;
-  will-change: transform;
-}
-
-.nuvem--um {
-  top: 12%;
-  left: -220px;
-  animation: passar-nuvem 42s linear infinite;
-}
-
-.nuvem--dois {
-  top: 26%;
-  right: -240px;
-  opacity: 0.26;
-  transform: scale(0.78);
-  animation: passar-nuvem-reversa 52s 9s linear infinite;
-}
-
-.decor {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.decor--estrela-um {
-  top: 17%;
-  left: 22%;
-  color: var(--amarelo);
-  font-size: 2rem;
-  animation: flutuar 5.5s ease-in-out infinite;
-}
-
-.decor--estrela-dois {
-  top: 31%;
-  right: 22%;
-  color: var(--vermelho);
-  font-size: 1.35rem;
-  animation: flutuar 6s 0.7s ease-in-out infinite;
-}
-
-.decor--ponto-um,
-.decor--ponto-dois {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--verde);
-}
-
-.decor--ponto-um {
-  top: 19%;
-  right: 28%;
-}
-
-.decor--ponto-dois {
-  top: 35%;
-  left: 17%;
-  width: 6px;
-  height: 6px;
-  background: var(--vermelho);
 }
 
 .hero-conteudo {
@@ -295,7 +174,6 @@ a {
   animation: entrar-suave 800ms 80ms both cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero-etiqueta,
 .secao-etiqueta {
   display: inline-flex;
   align-items: center;
@@ -311,19 +189,16 @@ a {
   text-transform: uppercase;
 }
 
-.hero-etiqueta span {
-  color: var(--vermelho);
-}
-
 .hero h1 {
   max-width: 800px;
-  margin: 20px auto 0;
+  margin-inline: auto;
   color: var(--verde-escuro);
   font-family: 'Schoolbell', cursive;
   font-size: clamp(3.3rem, 6.2vw, 6.5rem);
   font-weight: 600;
   letter-spacing: -0.045em;
-  line-height: 0.98;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
 }
 
 .titulo-marca {
@@ -332,22 +207,9 @@ a {
 
 .titulo-aventura {
   position: relative;
-  display: inline-block;
   color: var(--verde);
 }
 
-.titulo-aventura::after {
-  position: absolute;
-  right: 3%;
-  bottom: -10px;
-  left: 2%;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--amarelo);
-  content: '';
-  opacity: 0.88;
-  transform: rotate(-2deg);
-}
 
 .hero-descricao {
   max-width: 590px;
@@ -442,62 +304,6 @@ a {
 .btn-secundario:hover span,
 .btn-secundario:focus-visible span {
   transform: translateY(3px);
-}
-
-.hero-nota {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin-top: 19px;
-  color: rgba(40, 51, 44, 0.56);
-  font-size: 0.76rem;
-  font-weight: 800;
-}
-
-.hero-nota span {
-  color: var(--verde);
-  font-size: 0.65rem;
-}
-
-.storybook-scene {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  z-index: 3;
-  width: min(1000px, 90vw);
-  pointer-events: none;
-  transform: translateX(-50%);
-  transform-origin: bottom center;
-  animation: cena-subir 900ms 280ms both cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.storybook-scene svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.personagem--esquerda {
-  transform-origin: 255px 397px;
-  animation: personagem-entra 700ms 560ms both cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.personagem--meio {
-  transform-origin: 530px 397px;
-  animation: personagem-entra 700ms 670ms both cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.personagem--direita {
-  transform-origin: 905px 398px;
-  animation: personagem-entra 700ms 780ms both cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cena-ideias,
-.cena-detalhes {
-  animation: flutuar 5.5s 1s ease-in-out infinite;
-  transform-origin: center;
 }
 
 /* Faixa de continuação */
@@ -647,56 +453,6 @@ a {
   }
 }
 
-@keyframes cena-subir {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 56px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-@keyframes personagem-entra {
-  from {
-    opacity: 0;
-    transform: translateY(18px) rotate(3deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(0);
-  }
-}
-
-@keyframes flutuar {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-9px) rotate(2deg);
-  }
-}
-
-@keyframes passar-nuvem {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(100vw + 420px));
-  }
-}
-
-@keyframes passar-nuvem-reversa {
-  from {
-    transform: translateX(0) scale(0.78);
-  }
-  to {
-    transform: translateX(calc(-100vw - 420px)) scale(0.78);
-  }
-}
-
 @media (max-width: 900px) {
   .cabecalho {
     grid-template-columns: 1fr auto 1fr;
@@ -715,10 +471,6 @@ a {
   .nav-link--login {
     padding-inline: 11px;
   }
-
-  .storybook-scene {
-    width: max(780px, 102vw);
-  }
 }
 
 @media (max-width: 680px) {
@@ -728,12 +480,17 @@ a {
     justify-content: center;
     gap: 8px 16px;
     padding-top: 13px;
+    padding-inline: 12px;
   }
 
   .cabecalho-centro {
     order: -1;
     flex-basis: 100%;
     margin-bottom: 3px;
+  }
+
+  .cabecalho-centro img {
+    width: 100px;
   }
 
   .cabecalho-esquerda,
@@ -757,12 +514,11 @@ a {
   }
 
   .hero {
-    min-height: 820px;
-    padding-top: 38px;
+    padding: 176px clamp(12px, 5vw, 24px) 52px;
   }
 
   .hero h1 {
-    font-size: clamp(2.9rem, 13vw, 4.35rem);
+    font-size: clamp(2rem, 13vw, 4.35rem);
     letter-spacing: -0.055em;
   }
 
@@ -785,43 +541,6 @@ a {
 
   .btn-secundario {
     font-size: 0.84rem;
-  }
-
-  .hero-nota {
-    margin-top: 15px;
-    font-size: 0.7rem;
-  }
-
-  .decor--estrela-um {
-    top: 15%;
-    left: 9%;
-    font-size: 1.5rem;
-  }
-
-  .decor--estrela-dois {
-    top: 33%;
-    right: 11%;
-  }
-
-  .decor--ponto-um {
-    right: 17%;
-  }
-
-  .decor--ponto-dois {
-    left: 8%;
-  }
-
-  .nuvem--um {
-    top: 10%;
-  }
-
-  .nuvem--dois {
-    top: 31%;
-  }
-
-  .storybook-scene {
-    bottom: 0;
-    width: max(700px, 195vw);
   }
 
   .como-funciona {
@@ -847,6 +566,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
