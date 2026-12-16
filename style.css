@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Schoolbell&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
 
 :root {
   --vermelho: #e63946;
   --vermelho-escuro: #c92e3b;
-  --verde: #2ead68;
+  --verde: #81501C;
   --verde-escuro: #28332c;
   --amarelo: #ffd166;
   --creme: #f7e8ce;
@@ -25,8 +25,8 @@ html {
 body {
   overflow-x: hidden;
   color: var(--verde-escuro);
-  background: var(--creme);
-  font-family: 'Schoolbell', cursive;
+  background: var(--verde);
+  font-family: "Schoolbell", cursive;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -68,12 +68,14 @@ a {
   align-items: center;
   min-height: 38px;
   color: var(--verde-escuro);
-  font-size: clamp(0.78rem, 1vw, 0.94rem);
+  font-size: clamp(1.16rem, 1vw, 0.94rem);
   font-weight: 800;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 180ms ease, transform 180ms ease;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .nav-link::after {
@@ -84,10 +86,10 @@ a {
   height: 3px;
   border-radius: 99px;
   background: var(--amarelo);
-  content: '';
+  content: "";
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 180ms ease;
+  transition: transform 280ms ease;
 }
 
 .nav-link:hover,
@@ -134,7 +136,9 @@ a {
 .logo:hover,
 .logo:focus-visible {
   outline: none;
-  transform: rotate(-3deg) scale(1.04);
+  transform: rotate(-4deg) scale(1.04);
+  width: clamp(140px, 11vw, 142px);
+  transition: transform 180ms ease;
 }
 
 .logo img {
@@ -154,7 +158,7 @@ a {
   overflow: hidden;
   padding: clamp(140px, 18vh, 190px) 24px 52px;
   text-align: center;
-  background: var(--creme);
+  background: var(--verde);
 }
 
 .hero-video {
@@ -193,7 +197,7 @@ a {
   max-width: 800px;
   margin-inline: auto;
   color: var(--verde-escuro);
-  font-family: 'Schoolbell', cursive;
+  font-family: "Schoolbell", cursive;
   font-size: clamp(3.3rem, 6.2vw, 6.5rem);
   font-weight: 600;
   letter-spacing: -0.045em;
@@ -209,7 +213,6 @@ a {
   position: relative;
   color: var(--verde);
 }
-
 
 .hero-descricao {
   max-width: 590px;
@@ -239,7 +242,10 @@ a {
   font-size: 1rem;
   font-weight: 900;
   text-decoration: none;
-  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
 }
 
 .btn-primario {
@@ -247,7 +253,9 @@ a {
   padding: 0 23px 0 27px;
   color: var(--branco);
   background: var(--vermelho);
-  box-shadow: 0 7px 0 var(--vermelho-escuro), 0 15px 22px rgba(201, 46, 59, 0.2);
+  box-shadow:
+    0 7px 0 var(--vermelho-escuro),
+    0 15px 22px rgba(201, 46, 59, 0.2);
 }
 
 .btn-icone {
@@ -267,7 +275,9 @@ a {
 .btn-primario:focus-visible {
   outline: none;
   transform: translateY(-6px) scale(1.035) rotate(-1deg);
-  box-shadow: 0 12px 0 var(--vermelho-escuro), 0 23px 28px rgba(201, 46, 59, 0.26);
+  box-shadow:
+    0 12px 0 var(--vermelho-escuro),
+    0 23px 28px rgba(201, 46, 59, 0.26);
 }
 
 .btn-primario:hover .btn-icone,
@@ -277,7 +287,9 @@ a {
 
 .btn-primario:active {
   transform: translateY(3px) scale(0.98);
-  box-shadow: 0 3px 0 var(--vermelho-escuro), 0 8px 14px rgba(201, 46, 59, 0.15);
+  box-shadow:
+    0 3px 0 var(--vermelho-escuro),
+    0 8px 14px rgba(201, 46, 59, 0.15);
 }
 
 .btn-secundario {
@@ -311,20 +323,9 @@ a {
   position: relative;
   padding: clamp(76px, 10vw, 130px) 24px clamp(82px, 10vw, 140px);
   overflow: hidden;
-  background: var(--branco);
+  background: var(--verde);
 }
 
-.como-funciona::before {
-  position: absolute;
-  top: -55px;
-  left: 50%;
-  width: 110%;
-  height: 100px;
-  border-radius: 50%;
-  background: var(--creme);
-  content: '';
-  transform: translateX(-50%);
-}
 
 .secao-cabecalho {
   position: relative;
@@ -343,7 +344,7 @@ a {
 .secao-cabecalho h2 {
   margin-top: 18px;
   color: var(--verde-escuro);
-  font-family: 'Schoolbell', cursive;
+  font-family: "Schoolbell", cursive;
   font-size: clamp(2rem, 4vw, 3.8rem);
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -375,7 +376,9 @@ a {
   border: 1px solid var(--borda);
   border-radius: 28px;
   box-shadow: 0 12px 30px rgba(40, 51, 44, 0.05);
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .passo:hover {
@@ -391,7 +394,7 @@ a {
   height: 108px;
   border: 18px solid rgba(255, 255, 255, 0.28);
   border-radius: 50%;
-  content: '';
+  content: "";
 }
 
 .passo--amarelo {
@@ -418,7 +421,7 @@ a {
   top: 20px;
   right: 24px;
   color: var(--vermelho);
-  font-family: 'Schoolbell', cursive;
+  font-family: "Schoolbell", cursive;
   font-size: 2rem;
 }
 
@@ -428,7 +431,7 @@ a {
 
 .passo h3 {
   margin-top: 34px;
-  font-family: 'Schoolbell', cursive;
+  font-family: "Schoolbell", cursive;
   font-size: 1.7rem;
   font-weight: 600;
 }
