@@ -3,7 +3,7 @@
 :root {
   --vermelho: #e63946;
   --vermelho-escuro: #c92e3b;
-  --verde: #07a114;
+  --verde: #07A114;
   --verde-escuro: #28332c;
   --amarelo: #ffd166;
   --creme: #f7e8ce;
@@ -150,8 +150,6 @@ a {
 main {
   --extensao: 5px;
   --sobreposicao: clamp(80px, 7vw, 120px);
-  --margem-secao: calc(min(-4px, 80px - var(--sobreposicao)) - var(--extensao));
-  --inicio-fundo: 10px;
 }
 
 /* Hero */
@@ -174,7 +172,7 @@ main {
   inset: 0;
   z-index: -2;
   width: 100%;
-  height: 100%;
+  height: 98.9%;
   object-fit: fill;
   pointer-events: none;
 }
@@ -185,21 +183,6 @@ main {
   z-index: 5;
   width: min(100%, 800px);
   animation: entrar-suave 800ms 80ms both cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.secao-etiqueta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
-  border: 1px solid rgba(46, 173, 104, 0.24);
-  border-radius: 99px;
-  color: var(--verde-escuro);
-  background: rgba(255, 253, 247, 0.55);
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 .hero h1 {
@@ -220,7 +203,7 @@ main {
 
 .titulo-aventura {
   position: relative;
-  color: var(--verde);
+  color:#07A114;
 }
 
 .hero-descricao {
@@ -241,7 +224,7 @@ main {
   margin-top: 29px;
 }
 
-.btn-primario{
+.btn-primario {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -315,136 +298,249 @@ main {
   transform: translateY(3px);
 }
 
-/* Faixa de continuação */
+/* Como funciona */
 .como-funciona {
   position: relative;
-  z-index: 1;
-  margin-top: var(--margem-secao);
-  padding: clamp(76px, 10vw, 130px) 24px clamp(82px, 10vw, 140px);
-  overflow: hidden;
-  background: url("assets/hero-baixo.png") center var(--inicio-fundo) / 100%
-    calc(100% - var(--inicio-fundo)) no-repeat;
+  container-type: inline-size;
+  font-family: "Schoolbell", Arial, sans-serif;
+  display: grid;
+  grid-template-columns: 100%;
+  /* O vídeo ocupa 98,9% do hero. A borda transparente entra sobre a grama. */
+  margin-top: calc(-1.1svh - 2vw - var(--extensao));
+  background: linear-gradient(transparent 2vw, #905b31 2vw, #583014);
+  text-align: center;
+  color: var(--branco);
+}
+
+.como-funciona::before,
+.secao-cabecalho,
+.passos {
+  grid-area: 1 / 1;
+}
+
+.como-funciona::before {
+  content: "";
+  width: 100%;
+  aspect-ratio: 1947 / 808;
+  background: url("assets/1.png") center top / contain no-repeat;
 }
 
 .secao-cabecalho {
-  position: relative;
-  z-index: 1;
-  max-width: 680px;
-  margin: 0 auto 44px;
-  text-align: center;
+  align-self: start;
+  margin-top: 3cqw;
 }
 
 .secao-etiqueta {
-  color: black;
-  border-color: black;
+  display: inline-block;
+  padding: 0.35em 1em;
+  border: 1px solid var(--verde-escuro);
+  border-radius: 99px;
   background: #dff3e7;
+  color: var(--verde-escuro);
+  font-size: 1.15cqw;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 
 .secao-cabecalho h2 {
-  margin-top: 18px;
-  color: black;
-  font-family: "Schoolbell", cursive;
-  font-size: clamp(2rem, 4vw, 3.8rem);
+  margin-top: 0.32em;
+  font-size: 3.8cqw;
+  line-height: 1.1;
   letter-spacing: -0.04em;
-  line-height: 1.02;
-
-  font-weight: 600;
+  text-shadow: 0 0.05em 0.1em #512908;
 }
 
-.secao-cabecalho > p:last-child {
-  max-width: 510px;
-  margin: 16px auto 0;
-  color: rgba(0, 0, 0, 0.67);
-  font-size: 1rem;
+.secao-descricao {
+  position: absolute;
+  top: 13cqw;
+  justify-self: center;
+  max-width: 44ch;
+  font-size: 1.6cqw;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.25;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px #512908;
 }
 
-.passos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 118px;
-  width: min(100%, 1220px);
-  margin: 0 auto;
-
+/* Uma linha comum mantém os números alinhados mesmo com textos de alturas diferentes. */
+@container (width >= 48rem) {
+  .passos {
+    position: absolute;
+    inset-inline: 0;
+    top: 70.7%;
+    translate: 0 -50%;
+    display: grid;
+    grid-template-columns: repeat(3, 18%);
+    column-gap: 6%;
+    justify-content: center;
+  }
 }
 
 .passo {
-  position: relative;
-  min-height: 210px;
-  padding: 26px 26px;
-  overflow: hidden;
-  border: 1px solid var(--borda);
-  border-radius: 28px;
-  box-shadow: 0 12px 30px rgba(40, 51, 44, 0.05);
+  min-height: 14cqw;
+  display: grid;
+  align-content: start;
+  gap: 0.45em;
+  padding: 0.5em;
+  font-size: 1.38cqw;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
   transition:
     transform 220ms ease,
     box-shadow 220ms ease;
-justify-items: center;
 }
 
-.passo:hover {
-  box-shadow: var(--sombra-suave);
-  transform: translateY(-7px) rotate(-1deg);
+@container (width >= 48rem) {
+  .passo:hover {
+    transform: translateY(-0.4cqw) rotate(-1deg);
+    box-shadow: var(--sombra-suave);
+  }
 }
 
-
-
+/* Centros horizontais das câmaras da esquerda para a direita. */
 .passo--amarelo {
-  background: #E63946;
-
-  align-items: center;
-  justify-content: center;
-  min-height: 56px;
-  border-radius: 19px;
-  font-size: 1rem;
-  font-weight: 900;
-  text-decoration: none;
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease,
-    background-color 200ms ease;
+  --centro: 26%;
+  background-color: #f9d593;
+  color: #200b09;
+  border-radius: 20%;
 }
 
 .passo--verde {
-  background: #dff3e7;
+  --centro: 50%;
+  --cor: #dff3e7;
+  background-color: #f9d593;
+  color: #200b09;
+  border-radius: 20%;
 }
 
 .passo--vermelho {
-  background: #ffe1dd;
+  --centro: 74%;
+  --cor: #ffe1dd;
+  background-color: #f9d593;
+  color: #200b09;
+  border-radius: 20%;
 }
 
-.passo-numero {
-  color: rgba(40, 51, 44, 0.46);
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+.passo-icone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 2.5em;
+  line-height: 1;
+  box-shadow: none;
 }
 
-.passo h3 {
-  margin-top: 11px;
-  font-family: "Schoolbell", cursive;
-  font-size: 1.7rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.passo p {
-  max-width: 220px;
-  margin-top: 8px;
-  color: rgba(40, 51, 44, 0.68);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.45;
-  text-align: center;
-}
-.icon-pensar {
-  display: block;
-  margin: 0 auto;
-  max-width: 110px;
+.passo-icone img {
+  width: 1em;
   height: auto;
 }
 
+.passo-numero {
+
+   display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 34px;
+
+    background-color: #07A114;
+    color: #49301A;
+
+    border: 1.5px solid #62401F;
+    border-radius: 45% 55% 48% 52% / 48% 45% 55% 52%;
+
+    box-shadow: 2px 2px 0 black;
+
+    font-family: "Schoolbell", cursive;
+    font-size: 19px;
+    font-weight: bold;
+
+    transform: rotate(-5deg);
+}
+
+.passo h3 {
+  margin-bottom: 0.25em;
+  font-size: 1.3em;
+  line-height: 1.1;
+}
+
+@container (48rem <= width < 64rem) {
+  .passo {
+    font-size: max(0.8125rem, 1.38cqw);
+    gap: 0.2em;
+    padding: 0.35em;
+    line-height: 1.15;
+  }
+
+  .passo-numero {
+    width: 3.5cqw;
+    height: 3.3cqw;
+    font-size: 1.85cqw;
+  }
+
+  .passo h3 {
+    font-size: 1.75cqw;
+    letter-spacing: -0.04em;
+  }
+}
+
+@container (width < 48rem) {
+  .secao-cabecalho {
+    margin-top: 2.5cqw;
+  }
+
+  .secao-etiqueta {
+    font-size: clamp(0.65rem, 2.4cqw, 1rem);
+    padding-block: 0.12em;
+  }
+
+  .secao-cabecalho h2 {
+    font-size: 5cqw;
+  }
+
+  .secao-descricao {
+    position: static;
+    font-size: clamp(1rem, 3cqw, 1.4rem);
+    margin: 1em 5%;
+  }
+
+  .passos {
+    grid-area: auto;
+    gap: 1em;
+    width: min(90%, 36rem);
+    margin: 0 auto 2em;
+     display: flex;
+    align-items: stretch;
+  }
+
+  .passo {
+    min-height: auto;
+    padding: 1em;
+    border-radius: 1.2em;
+    font-size: clamp(1rem, 2.6cqw, 1.25rem);
+
+  }
+
+  /* Mantém o ícone na câmara e deixa o texto crescer abaixo da imagem. */
+  .passo-icone {
+    position: absolute;
+    left: var(--centro);
+    top: 29.34cqw;
+    translate: -50% -50%;
+    width: 17cqw;
+    height: 13cqw;
+    font-size: 7cqw;
+  }
+
+  .passo:hover .passo-icone {
+    transform: translateY(-0.4cqw) rotate(-1deg);
+    box-shadow: var(--sombra-suave);
+  }
+}
 
 @keyframes entrar-suave {
   from {
@@ -544,23 +640,6 @@ justify-items: center;
 
   .btn-secundario {
     font-size: 0.84rem;
-  }
-
-  .como-funciona {
-    padding-inline: 18px;
-  }
-
-  .secao-cabecalho {
-    margin-bottom: 30px;
-  }
-
-  .passos {
-    grid-template-columns: 1fr;
-    width: min(100%, 380px);
-  }
-
-  .passo {
-    min-height: 175px;
   }
 }
 
