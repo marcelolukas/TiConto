@@ -1,0 +1,202 @@
+/* Como funciona */
+.como-funciona {
+  position: relative;
+  container-type: inline-size;
+  font-family: "Schoolbell", Arial, sans-serif;
+  display: grid;
+  grid-template-columns: 100%;
+  --altura-extra: clamp(48px, 8vw, 128px);
+  /* O vídeo ocupa 98,9% do hero. A borda transparente entra sobre a grama. */
+  margin-top: calc(-1.1svh - 2vw - var(--extensao));
+  background: linear-gradient(transparent 2vw, #905b31 2vw, #583014);
+  text-align: center;
+  color: var(--branco);
+}
+
+.como-funciona::before,
+.secao-cabecalho,
+.passos {
+  grid-area: 1 / 1;
+}
+
+.como-funciona::before {
+  content: "";
+  width: 100%;
+  height: calc(100cqw * 808 / 1947 + var(--altura-extra));
+  background: url("../assets/1.png") center top / 100% 100% no-repeat;
+}
+
+.secao-cabecalho {
+  z-index: 1;
+  align-self: start;
+  margin-top: 3cqw;
+}
+
+.secao-etiqueta {
+  display: inline-block;
+  padding: 0.35em 1em;
+  border: 1px solid var(--verde-escuro);
+  border-radius: 99px;
+  background: #dff3e7;
+  color: var(--verde-escuro);
+  font-size: 1.15cqw;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.secao-cabecalho h2 {
+  margin-top: 0.32em;
+  font-size: 3.8cqw;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0.05em 0.1em #512908;
+}
+
+.secao-descricao {
+  position: absolute;
+  top: 11cqw;
+  justify-self: center;
+  max-width: 44ch;
+  font-size: 1.6cqw;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px #512908;
+}
+
+/* Uma linha comum mantém os números alinhados mesmo com textos de alturas diferentes. */
+.passos {
+  transform: translateY(clamp(-20px, -1cqw, -8px));
+}
+
+@container (width >= 68rem) {
+  .passos {
+    position: absolute;
+    inset-inline: 0;
+    top: 70.7%;
+    translate: 0 -50%;
+    display: grid;
+    grid-template-columns: repeat(3, 18%);
+    column-gap: 6%;
+    justify-content: center;
+  }
+}
+
+.passo {
+  min-height: 14cqw;
+  background: #f9d593;
+  color: #200b09;
+  border-radius: 20%;
+  display: grid;
+  align-content: start;
+  gap: 0.45em;
+  padding: 0.5em;
+  font-size: 1.38cqw;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@container (width >= 68rem) {
+  .passo:hover {
+    transform: translateY(-0.4cqw) rotate(-1deg);
+    box-shadow: var(--sombra-suave);
+  }
+}
+
+.passo-icone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 2.5em;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.passo-icone img {
+  width: 1em;
+  height: auto;
+}
+
+.passo-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 1.9em;
+  background-color: #07A114;
+  color: #141e14;
+  border: 1.5px solid #62401F;
+  border-radius: 45% 55% 48% 52% / 48% 45% 55% 52%;
+  box-shadow: 2px 2px 0 black;
+  font-family: "Schoolbell", cursive;
+  font-size: clamp(1rem, 1.4cqw, 2rem);
+  font-weight: bold;
+  transform: rotate(-5deg);
+}
+
+.passo h3 {
+  margin-bottom: 0.25em;
+  font-size: 1.3em;
+  line-height: 1.1;
+}
+
+@container (width < 68rem) {
+  /* A faixa de terra acompanha a ilustração. Os cartões crescem com o texto. */
+  .como-funciona::before {
+    height: calc(100cqw / 6 + var(--altura-extra));
+    background-size: 100% calc(100cqw * 808 / 1947 + var(--altura-extra));
+    mask-image: linear-gradient(black 40%, transparent);
+  }
+
+  .secao-cabecalho {
+    margin: clamp(2rem, 5cqw, 4rem) 5% 0;
+  }
+
+  .secao-cabecalho h2 {
+    font-size: clamp(2rem, 5cqw, 3rem);
+    text-wrap: balance;
+  }
+
+  .secao-descricao {
+    position: static;
+    font-size: clamp(1.1rem, 2.4cqw, 1.4rem);
+    margin: 1em 5% 1.5em;
+  }
+
+  .passos {
+    grid-area: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    width: 92%;
+    margin: 0 auto calc(3rem + var(--altura-extra));
+  }
+
+  .passo {
+    padding: 1.25em 1em;
+    border-radius: 1.5em;
+    font-size: clamp(1rem, 1.85cqw, 1.2rem);
+    line-height: 1.4;
+  }
+
+  .passo-numero {
+    font-size: 1.2rem;
+  }
+}
+
+@container (width < 48rem) {
+  .passos {
+    grid-template-columns: 100%;
+    width: min(90%, 32rem);
+  }
+
+  .passo {
+    font-size: 1.125rem;
+  }
+}

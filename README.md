@@ -1,61 +1,69 @@
 # TiConto
 
-O TiConto convida crianças a explorar culturas afro-brasileiras e indígenas e a inventar histórias sozinhas, com amigos ou em família.
+O TiConto convida crianças a inventar histórias inspiradas nas culturas afro-brasileiras e indígenas, sozinhas, com amigos ou em família.
 
-A página inicial apresenta três passos — **Escolha uma história!**, **Solte a imaginação!** e **Conte sua aventura!**. O botão **Criar uma história!** leva a essa explicação. A página é estática, feita em HTML e CSS. Ainda não há editor de histórias, autenticação ou serviço de compartilhamento.
+A versão atual é uma página estática em HTML e CSS. Ela apresenta a proposta e explica como criar uma aventura em três passos. A seleção de histórias, a geração de ilustrações, o compartilhamento e o login ainda não estão disponíveis.
 
 ## Como executar localmente
 
-Abra o `index.html` diretamente no navegador ou inicie um servidor local com Python 3 na raiz do projeto.
+Abra [index.html](index.html) no navegador. O projeto dispensa instalação de pacotes e compilação. A fonte Schoolbell vem do Google Fonts e depende de conexão com a internet.
+
+Para servir a página localmente com Python 3, execute na raiz do projeto
 
 ```powershell
 python -m http.server 5500 --bind 127.0.0.1
 ```
 
-Acesse [http://127.0.0.1:5500](http://127.0.0.1:5500). Para encerrar o servidor, pressione `Ctrl+C` no terminal.
-
-A página dispensa instalação de pacotes e etapa de compilação. A fonte Schoolbell é carregada pelo Google Fonts e depende de conexão com a internet. Para conferir o layout responsivo, use um navegador com suporte a consultas de contêiner (`@container`) e unidades `cqw`.
+Acesse [http://127.0.0.1:5500](http://127.0.0.1:5500). Para encerrar o servidor, pressione `Ctrl+C`.
 
 ## Navegação
 
-| Ação | Destino |
-| --- | --- |
-| Selecionar **Início** ou o logotipo | Volta à apresentação (`#inicio`). |
-| Selecionar **Como funciona** ou **Criar uma história!** | Exibe os três passos (`#como-funciona`). |
-| Selecionar **Sobre**, **Contato** ou **Login** | Aponta para `sobre.html`, `contato.html` ou `login.html`. Esses arquivos ainda não existem. |
+| Seção | Como acessar | Conteúdo |
+| --- | --- | --- |
+| Início (`#inicio`) | Logotipo ou **Início** | Apresentação com vídeo de fundo e botão **Criar uma história!** |
+| Como funciona (`#como-funciona`) | **Como funciona** ou **Criar uma história!** | Três cartões explicam como escolher, imaginar e contar a aventura. |
+| Escolha da história (`#escolha-historia`) | Role a página até a última seção. | A pergunta “Com quem vamos criar a sua aventura?” aparece sobre uma ilustração. |
+
+Os links **Sobre**, **Contato** e **Login** apontam para `sobre.html`, `contato.html` e `login.html`. Esses arquivos ainda não existem.
 
 ## Onde fazer alterações
 
-- **`index.html`** contém os textos, os links do cabeçalho, a apresentação e os cartões da seção “Como funciona”.
-- **`style.css`** define a paleta em `:root`, a tipografia, o layout, as animações e os estados de foco.
-- **`assets/logo-site.png`** é o logotipo exibido no centro do cabeçalho.
-- **`assets/hero.mp4`** é o vídeo de fundo da apresentação. O HTML solicita reprodução automática, sem som e em repetição contínua.
-- **`assets/1.png`** é a imagem do formigueiro usada em “Como funciona”. Ela mede 1947 × 808 px.
+Edite os textos e a estrutura em [index.html](index.html). O arquivo [style.css](style.css) importa a fonte e as cinco folhas de estilo na ordem abaixo.
 
-## Como funciona o layout do formigueiro
+| Arquivo | Responsabilidade | Imagem ou vídeo |
+| --- | --- | --- |
+| [css/base.css](css/base.css) | Cores, tipografia, estilos globais e redução de movimento | — |
+| [css/cabecalho.css](css/cabecalho.css) | Logotipo e navegação | [logo-site.png](assets/logo-site.png) |
+| [css/hero.css](css/hero.css) | Apresentação, botões e animação de entrada | [hero.mp4](assets/hero.mp4) |
+| [css/como-funciona.css](css/como-funciona.css) | Formigueiro e cartões dos três passos | [1.png](assets/1.png) |
+| [css/escolha-historia.css](css/escolha-historia.css) | Fundo, título e descrição da última seção | [hero-escolha-historia.png](assets/hero-escolha-historia.png) |
 
-O fundo fica em `.como-funciona::before`. A regra `aspect-ratio: 1947 / 808` reserva o espaço da imagem e `background-size: contain` mantém a ilustração inteira. A margem superior negativa de `.como-funciona` sobrepõe a borda transparente à grama do vídeo.
+O HTML usa caminhos relativos à raiz do projeto, como `assets/logo-site.png`. Nos arquivos da pasta `css/`, use `../assets/` para acessar a mesma pasta de mídia.
 
-A seção usa a própria largura como referência. Cada `1cqw` equivale a 1% dessa largura. Com a fonte raiz de 16 px, os limites de `48rem` e `64rem` correspondem a 768 e 1024 px.
+## Como ajustar o layout
 
-| Largura da seção | Disposição dos passos |
+### Como funciona
+
+A seção usa consultas de contêiner (`@container`). A disposição dos cartões depende da largura da seção. Cada `1cqw` equivale a 1% dessa largura.
+
+| Largura da seção | Disposição dos cartões |
 | --- | --- |
-| Abaixo de `48rem` | Os números permanecem nas câmaras. A descrição e os três cartões de texto ficam abaixo da imagem. |
-| De `48rem` até antes de `64rem` | Cada câmara recebe um cartão completo, com números e espaçamentos menores. |
-| A partir de `64rem` | Os cartões ocupam as três câmaras. A tipografia dos títulos e das descrições acompanha a largura da seção. |
+| Abaixo de `48rem` | Uma coluna, com os cartões empilhados. |
+| De `48rem` até antes de `68rem` | Três colunas abaixo da descrição. |
+| A partir de `68rem` | Três cartões sobre as câmaras do formigueiro. |
 
-### Como manter os números alinhados
+- **Altura do fundo.** A variável `--altura-extra` acrescenta de 48 a 128 px à altura calculada da ilustração. Abaixo de `68rem`, ela também controla o espaço abaixo dos cartões.
+- **Posição dos cartões.** O `translateY` de `.passos` sobe o grupo de 8 a 20 px sem deslocar a imagem. Em telas largas, `top: 70.7%` define a posição de referência antes desse ajuste.
 
-A partir de `48rem`, a grade `.passos` tem três colunas de 18% e intervalos de 6%. Isso posiciona os centros dos cartões em 26%, 50% e 74% da largura. A linha fica centralizada a 70,7% da altura da imagem. O alinhamento pelo topo em `.passo` mantém **01**, **02** e **03** na mesma altura mesmo quando um texto ocupa mais linhas.
+### Escolha da história
 
-Em telas menores, `.passo-icone` usa `--centro` para a posição horizontal e `top: 29.34cqw` para a vertical. Ao trocar a ilustração, confira tanto a grade quanto essas coordenadas.
+A seção usa a proporção `2 / 1`. O fundo ocupa 100% da largura e da altura. Isso mantém a imagem inteira, mas pode alterar suas proporções.
 
-**Limitação conhecida em celulares** — Os cartões de texto ficam lado a lado. Em testes no Chrome com larguras de 320 e 390 px, parte do terceiro cartão ficou fora da tela.
+A variável `--recuo-fundo` controla a sobreposição com a seção anterior, entre 15 e 40 px. A margem negativa sobe o fundo e o preenchimento superior compensa o deslocamento do texto.
 
 ## Verificação manual
 
-1. Abra a página e confira o logotipo e a reprodução do vídeo sem som. Selecione **Criar uma história!** e verifique se a borda do formigueiro encontra a grama sem deixar uma faixa vazia.
-2. Compare as larguras de 767, 768, 1023 e 1024 px. Com o ponteiro fora dos cartões, confira se os três números ficam na mesma linha e se os túneis continuam visíveis.
-3. Em 320 e 390 px, confira o limite direito do terceiro cartão. Em 1366 e 1920 px, verifique se os textos cabem nas câmaras e se a animação funciona ao passar o mouse.
-4. Use `Tab` para percorrer os links e verificar o foco visível. Pressione `Enter` para testar os destinos internos da tabela de navegação.
-5. Ative a preferência de redução de movimento no sistema. Com `prefers-reduced-motion: reduce`, o CSS oculta o vídeo e reduz a duração das animações e transições.
+1. Confira o logotipo, o vídeo sem som e as duas ilustrações. Use **Criar uma história!** para ir até os cartões.
+2. Com a fonte raiz em 16 px, compare larguras de 767, 768, 1087 e 1088 px para verificar as mudanças de layout.
+3. Em 320 e 390 px, confira a leitura dos cartões e do título da última seção. Em telas largas, verifique o alinhamento dos cartões com as câmaras do formigueiro.
+4. Use `Tab` e `Enter` para testar o foco e os links internos. Ative a redução de movimento no sistema e confirme que o vídeo fica oculto.
