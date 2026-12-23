@@ -1,0 +1,159 @@
+/* A seção herda a fonte Schoolbell e a paleta do site. */
+.modos-criacao {
+  /* A cor do céu também preenche a colina que aparece antes da seção. */
+  --fundo-secao: #49afff;
+  /* Define espaço interno na vertical com limites e reserva 5% nas laterais. */
+  padding: clamp(3rem, 7vw, 6rem) 5%;
+  /* Substitui apenas o recuo inferior para acomodar a curva da seção de histórias. */
+  padding-bottom: calc(var(--altura-colina) + 2rem);
+  text-align: center;
+}
+
+.modos-criacao h2 {
+  /* O tamanho acompanha a largura da janela entre 2,25rem e 4rem. */
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.1;
+  /* Se houver quebra de linha, distribui as palavras de forma equilibrada. */
+  text-wrap: balance;
+}
+
+.modos-lista {
+  display: grid;
+  /* Divide o espaço em três colunas iguais que podem encolher até o mínimo de zero. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* O intervalo varia entre uma e duas vezes o tamanho da fonte raiz. */
+  gap: clamp(1rem, 2vw, 2rem);
+  /* Limita o conjunto para que os cartões não se afastem demais em telas largas. */
+  max-width: 72rem;
+  /* A margem superior acompanha a tela e as margens automáticas centralizam a grade. */
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}
+
+.modo {
+  display: flex;
+  /* Empilha ilustração, título e descrição dentro do link. */
+  flex-direction: column;
+  /* Alinha o conteúdo no centro horizontal da coluna. */
+  align-items: center;
+  /* Define recuos de topo, laterais e base, nessa ordem. */
+  padding: 1.25rem 1rem 2rem;
+  /* Os quatro raios começam no canto superior esquerdo e seguem o sentido horário. */
+  border-radius: 2.5rem 2rem 2.75rem 2rem;
+  /* A moldura clara separa o fundo de cada cartão do azul da seção. */
+  border: 4px solid var(--branco);
+  /* Cada classe de modo fornece a própria cor para esta mesma regra. */
+  background: var(--cor-card);
+  color: var(--branco);
+  /* Remove o sublinhado padrão do link sem limitar a área clicável. */
+  text-decoration: none;
+}
+
+.modo-sozinho {
+  --cor-card: #ffcb23;
+  /* No cartão amarelo, usa letras escuras para melhorar a leitura. */
+  color: var(--verde-escuro);
+}
+
+.modo-dupla {
+  /* O tom vermelho pertence apenas à dupla. Os outros estilos vêm de .modo. */
+  --cor-card: #d3263e;
+}
+
+.modo-grupo {
+  /* O verde identifica a opção de grupo. */
+  --cor-card: #057835;
+}
+
+/* As três cenas compartilham um PNG transparente de 2172 × 724.
+   Cada cartão mostra apenas a faixa correspondente à sua ilustração. */
+.modo-ilustracao {
+  /* A área da imagem acompanha a largura interna do cartão até o limite da linha seguinte. */
+  width: 100%;
+  max-width: 18rem;
+  /* Mantém a janela de exibição proporcional ao trecho da imagem que queremos mostrar. */
+  aspect-ratio: 784 / 724;
+  /* Depois da barra, auto 100% ajusta o PNG pela altura e mantém a proporção original. */
+  /* A largura excedente contém os outros personagens e fica fora da janela visível. */
+  background: url("../assets/modos-criacao.png") no-repeat left center / auto 100%;
+}
+
+.modo-sozinho .modo-ilustracao {
+  /* O percentual desloca a imagem em relação à diferença entre a largura da caixa e a do PNG. */
+  background-position-x: -4%;
+  /* Recorta 8% à direita para ocultar a cena vizinha sem mudar o tamanho da caixa. */
+  clip-path: inset(0 8% 0 0);
+}
+
+.modo-dupla .modo-ilustracao {
+  /* Desloca o fundo até enquadrar a dupla na parte central do arquivo. */
+  background-position-x: 46.2%;
+  /* O recorte menor mantém os dois personagens completos. */
+  clip-path: inset(0 4% 0 0);
+}
+
+.modo-grupo .modo-ilustracao {
+  /* Alinha a extremidade direita do PNG para revelar a última ilustração. */
+  background-position-x: right;
+}
+
+.modo h3 {
+  /* Cria o mesmo intervalo acima e abaixo do nome do modo. */
+  margin-block: 0.5rem;
+  /* Ajusta o tamanho do nome entre 2rem e 3rem. */
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.1;
+}
+
+.modo p {
+  /* Reforça o traço para facilitar a leitura sobre o fundo colorido. */
+  font-weight: 600;
+  /* Limita a extensão da linha em função da fonte da própria descrição. */
+  max-width: 15em;
+  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+  /* Cada linha ocupa 125% da altura da fonte. */
+  line-height: 1.25;
+  /* Tenta evitar que a última linha fique muito mais curta que a primeira. */
+  text-wrap: balance;
+}
+
+/* O foco do teclado e o modo marcado pelo script compartilham o mesmo contorno. */
+.modo:focus-visible,
+.modo[aria-current] {
+  outline: 3px solid var(--verde-escuro);
+  /* Separa o indicador da borda branca sem deslocar a grade. */
+  outline-offset: 5px;
+}
+
+.modo-confirmacao {
+  margin-top: 1.75rem;
+  /* Mantém espaço para o aviso mesmo antes de existir uma escolha. */
+  min-height: 1.5em;
+  font-size: 1.25rem;
+}
+
+/* O movimento é opcional e não muda a área ocupada pelos cartões. */
+/* Ativa o efeito apenas quando a pessoa permite movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .modo {
+    /* A transição suaviza tanto a subida quanto a volta à posição original. */
+    transition: transform 220ms ease;
+  }
+
+  /* :is permite combinar o ponteiro e o foco visível em um único seletor. */
+  .modo:is(:hover, :focus-visible) {
+    /* Desloca o cartão 6px para cima sem alterar a posição dos vizinhos. */
+    transform: translateY(-6px);
+  }
+}
+
+/* Abaixo desse limite de largura, os cartões passam a aparecer um por linha. */
+@media (max-width: 48rem) {
+  .modos-lista {
+    /* Uma única coluna distribui as três opções na vertical. */
+    grid-template-columns: 1fr;
+    /* Limita a largura da coluna e mantém a centralização definida anteriormente. */
+    max-width: 24rem;
+    /* O intervalo vertical separa os cartões e seus contornos de foco. */
+    gap: 1.5rem;
+  }
+}

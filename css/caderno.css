@@ -1,0 +1,90 @@
+.caderno {
+  /* style.css lê esta variável para pintar o fundo da seção. */
+  --fundo-secao: #a6d638;
+  /* Ajuste o tamanho e a posição de toda a cena aqui. */
+  /* Limite da largura visual em pixels CSS. O JavaScript ajusta a resolução interna a essa medida. */
+  --largura-maxima: 1120px;
+  /* Um valor positivo desloca apenas o desenho para a direita. */
+  --deslocamento-x: 0px;
+  /* Um valor negativo sobe apenas o desenho. A posição reservada na grade permanece igual. */
+  --deslocamento-y: 0px;
+  /* svh usa a altura da janela com as barras do navegador expandidas, útil em celulares. */
+  --espaco-vertical: clamp(16px, 3svh, 40px);
+  /* O menor entre 2% dessa altura e 18px determina quanto o conjunto sobe. */
+  --elevacao: min(2svh, 18px);
+
+  /* A grade coloca o Canvas e o título em linhas sucessivas. */
+  display: grid;
+  /* A coluna pode encolher até zero e ocupar todo o espaço livre sem ser alargada pela imagem. */
+  grid-template-columns: minmax(0, 1fr);
+  /* Centraliza o conjunto de linhas na altura disponível. */
+  align-content: center;
+  /* Centraliza cada elemento nos dois eixos de sua célula. */
+  place-items: center;
+  /* Ajusta a distância entre o desenho e o título conforme a altura da tela. */
+  gap: clamp(8px, 1.5svh, 20px);
+  /* Reserva ao menos uma tela de altura e permite crescer se o conteúdo precisar. */
+  min-height: 100svh;
+  /* Transfere parte do espaço superior para baixo do conjunto. */
+  /* Subtrai a elevação do espaço acima do desenho. */
+  padding-top: calc(var(--espaco-vertical) - var(--elevacao));
+  /* Soma o mesmo valor abaixo e reserva a altura da curva que vem da seção seguinte. */
+  padding-bottom: calc(var(--espaco-vertical) + var(--elevacao) + var(--altura-colina));
+  /* Recorta o excesso horizontal das margens transparentes para não gerar rolagem lateral. */
+  overflow-x: clip;
+}
+
+.caderno-ilustracao {
+  /* Remove o espaço de linha que um Canvas em linha pode deixar na base. */
+  display: block;
+  /* Os 40% extras aproveitam as margens transparentes do desenho.
+     O limite em altura reserva espaço para a frase em telas baixas. */
+  /* O navegador usa o menor dos três limites, considerando a coluna, o máximo e a altura da janela. */
+  width: min(140%, var(--largura-maxima), 120svh);
+  /* Calcula a altura a partir da largura escolhida. */
+  height: auto;
+  /* Esta proporção corresponde à grade de desenho usada em desenharCena, incluindo a margem do salto. */
+  aspect-ratio: 840 / 528;
+  /* Aplica os ajustes horizontal e vertical após calcular o espaço ocupado pelo Canvas. */
+  transform: translate(var(--deslocamento-x), var(--deslocamento-y));
+}
+
+.caderno-titulo {
+  /* Limita a frase a 90% do contêiner ou 15 vezes a fonte do próprio título. */
+  width: min(90%, 15em);
+  color: var(--verde-escuro);
+  /* A primeira opção usa a importação do site. A segunda é uma alternativa local. */
+  font-family: "Schoolbell", cursive;
+  /* O menor entre 7,5% da largura e 7% da altura evita letras grandes demais em telas baixas. */
+  /* clamp ainda mantém o tamanho entre 1,75 e 4 vezes a fonte raiz. */
+  font-size: clamp(1.75rem, min(7.5vw, 7svh), 4rem);
+  font-weight: 600;
+  /* A altura de cada linha acompanha a fonte, com fator 1,1. */
+  line-height: 1.1;
+  text-align: center;
+  /* Tenta equilibrar a quantidade de texto em cada linha. */
+  text-wrap: balance;
+}
+
+/* O vermelho escuro mantém o destaque sobre a grama. */
+.caderno-titulo span {
+  color: #a51c2b;
+  /* O destaque tem 112% do tamanho das letras do título. */
+  font-size: 1.12em;
+}
+
+/* Em telas pequenas, reduza o espaço vazio ao redor do caderno. */
+@media (max-width: 600px) {
+  .caderno {
+    /* A altura mínima cai para 60% da tela, mantendo espaço para desenho e frase. */
+    min-height: 60svh;
+  }
+}
+
+/* Esta condição também alcança celulares em orientação horizontal. */
+@media (max-height: 400px) {
+  .caderno-ilustracao {
+    /* Reduz o limite baseado na altura de 120svh para 105svh. */
+    width: min(140%, var(--largura-maxima), 105svh);
+  }
+}

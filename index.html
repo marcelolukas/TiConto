@@ -1,45 +1,74 @@
 <!doctype html>
+<!-- O doctype acima ativa o modo padrão. O idioma ajuda leitores de tela a pronunciar os textos. -->
 <html lang="pt-BR">
 
+<!-- O head reúne informações para o navegador e arquivos usados pela página. -->
 <head>
+  <!-- UTF-8 permite escrever acentos e cedilhas diretamente no HTML. -->
   <meta charset="UTF-8" />
+  <!-- Usa a largura do dispositivo em pixels CSS, com zoom inicial de 100%. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- A descrição resume a página para buscadores e prévias de links. -->
   <meta name="description"
     content="TiConto: explore as culturas afro-brasileiras e indígenas e transforme suas ideias em histórias ilustradas com a ajuda da inteligência artificial." />
+  <!-- Texto exibido na aba e nos favoritos do navegador. -->
   <title>TiConto — Crie sua aventura</title>
+  <!-- Esta folha importa a fonte e os estilos de cada seção. -->
   <link rel="stylesheet" href="style.css" />
+  <!-- Com defer, os scripts baixam durante a leitura do HTML e executam na ordem abaixo após a montagem do DOM. -->
+  <script src="js/caderno.js" defer></script>
+  <!-- O seletor de modos registra os cliques antes de o catálogo consultar a opção escolhida. -->
+  <script src="js/modos-criacao.js" defer></script>
+  <script src="js/historias.js" defer></script>
 </head>
 
+<!-- O body contém o que aparece na página. As classes ligam os elementos ao CSS e ao JavaScript. -->
 <body>
+  <!-- O cabeçalho reúne a marca e os dois grupos de links. -->
   <header class="cabecalho">
+    <!-- aria-label distingue esta navegação da outra para quem usa leitor de tela. -->
     <nav class="cabecalho-esquerda" aria-label="Navegação principal">
+      <!-- O fragmento #inicio aponta para o id do hero. A classe de link ativo mantém o sublinhado. -->
       <a class="nav-link nav-link--active" href="#inicio">Início</a>
+      <!-- Caminhos sem #, como sobre.html, apontam para outros arquivos na mesma pasta. -->
       <a class="nav-link" href="sobre.html">Sobre</a>
     </nav>
 
+    <!-- O nome acessível do link informa também o que acontece ao clicar na marca. -->
     <a class="logo cabecalho-centro" href="#inicio" aria-label="TiConto — voltar ao início">
+      <!-- alt identifica a imagem. As dimensões originais reservam espaço proporcional antes do carregamento. -->
       <img src="assets/logo-site.png" alt="TiConto" width="2083" height="755" />
     </a>
 
+    <!-- Links de apoio ficam separados para que o CSS possa posicioná-los à direita. -->
     <nav class="cabecalho-direita" aria-label="Navegação de apoio">
+      <!-- Este endereço interno leva à seção do caderno. -->
       <a class="nav-link" href="#como-funciona">Como funciona</a>
       <a class="nav-link" href="contato.html">Contato</a>
+      <!-- aria-hidden omite apenas a seta decorativa da leitura do link. -->
       <a class="nav-link nav-link--login" href="login.html">Login <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
+  <!-- O conteúdo principal segue a ordem da aventura, da apresentação à escolha do livro. -->
   <main>
 
     <!-- HERO -->
+    <!-- id identifica o destino da navegação. aria-labelledby usa o texto do h1 como nome desta seção. -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <!-- autoplay solicita início automático, muted silencia e loop repete. playsinline mantém o vídeo na página. -->
+      <!-- O vídeo é decorativo e fica oculto para tecnologias assistivas. -->
       <video class="hero-video" src="assets/hero.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
 
+      <!-- Este contêiner permite animar o texto e a ação juntos, acima do vídeo. -->
       <div class="hero-conteudo">
+        <!-- O h1 é o título principal. Os spans recebem cores próprias e br força a segunda linha. -->
         <h1 id="hero-titulo">
           <span class="titulo-marca">Ti Conto</span> uma ideia,<br />
           você cria uma <span class="titulo-aventura">aventura!</span>
         </h1>
 
+        <!-- O parágrafo explica a proposta e tem largura própria para facilitar a leitura. -->
         <p class="hero-descricao">
           Explore histórias inspiradas nas culturas afro-brasileiras
           e indígenas e transforme suas ideias em aventuras ilustradas
@@ -47,7 +76,9 @@
           com amigos ou em família!
         </p>
 
+        <!-- O contêiner controla o alinhamento e o espaço acima do convite. -->
         <div class="hero-acoes">
+          <!-- Apesar da aparência de botão, é um link que rola até o caderno. -->
           <a class="btn-primario" href="#como-funciona">
             <span>Criar uma história!</span>
           </a>
@@ -55,82 +86,75 @@
       </div>
     </section>
 
-    <!-- COMO FUNCIONA -->
-    <section class="como-funciona" id="como-funciona" aria-labelledby="como-funciona-titulo">
-
-      <div class="secao-cabecalho">
-        <h2 id="como-funciona-titulo">
-          Toda <span class="titulo-aventura">história</span> começa com uma ideia.
-        </h2>
-      </div>
-
-      <p class="secao-descricao">
-        O TiConto faz perguntas, você imagina as respostas
-        e cada nova ideia transforma a aventura!
-      </p>
-
-      <div class="passos" aria-label="Passos para criar uma aventura">
-
-        <article class="passo passo--amarelo">
-          <span class="passo-icone" aria-hidden="true">
-            <span class="passo-numero">01</span>
-          </span>
-
-          <div class="passo-texto">
-            <h3>Escolha uma história!</h3>
-            <p>
-              Descubra histórias inspiradas nas culturas
-              afro-brasileiras e indígenas e escolha o início
-              da sua aventura.
-            </p>
-          </div>
-        </article>
-
-        <article class="passo passo--verde">
-          <span class="passo-icone" aria-hidden="true">
-            <span class="passo-numero">02</span>
-          </span>
-
-          <div class="passo-texto">
-            <h3>Solte a imaginação!</h3>
-            <p>
-              O que acontece depois? Responda às perguntas
-              do TiConto com suas próprias ideias e veja
-              a história ganhar vida.
-            </p>
-          </div>
-        </article>
-
-        <article class="passo passo--vermelho">
-          <span class="passo-icone" aria-hidden="true">
-            <span class="passo-numero">03</span>
-          </span>
-
-          <div class="passo-texto">
-            <h3>Conte sua aventura!</h3>
-            <p>
-              Suas ideias viraram uma história ilustrada!
-              Agora é hora de ler e compartilhar sua criação.
-            </p>
-          </div>
-        </article>
-
-      </div>
+    <!-- A âncora mantém os links do menu e do hero funcionando. -->
+    <!-- A classe cuida do visual. O id histórico é o mesmo usado no menu e na chamada do hero. -->
+    <section class="caderno" id="como-funciona" aria-labelledby="caderno-titulo">
+      <!-- O JavaScript desenha no Canvas. As dimensões iniciais definem a proporção da cena. -->
+      <!-- role e aria-label apresentam o desenho como uma imagem com descrição acessível. -->
+      <canvas class="caderno-ilustracao" width="840" height="528" role="img"
+        aria-label="Um caderno verde se abre e revela um menino negro e uma menina indígena observando uma arara.">
+      </canvas>
+      <!-- O h2 nomeia a seção e o span permite destacar só a última palavra. -->
+      <h2 class="caderno-titulo" id="caderno-titulo">
+        Toda grande aventura começa com uma pequena <span>ideia!</span>
+      </h2>
     </section>
 
-    <!-- ESCOLHA DA HISTÓRIA -->
-    <section class="escolha-historia" id="escolha-historia">
+    <!-- Cada link identifica o modo escolhido na URL. -->
+    <!-- Cada seção aponta para seu próprio h2 por meio de aria-labelledby. -->
+    <section class="modos-criacao" id="escolha-historia" aria-labelledby="titulo-modos">
+      <h2 id="titulo-modos">Com quem vamos criar uma história?</h2>
 
-      <div class="escholha-historia-cabecalho">
-        <h2 class="escolha-historia-titulo">
-          Com quem vamos criar a sua aventura?
-        </h2>
+      <!-- A grade reúne as opções. Cada link envolve a ilustração, o título e a descrição. -->
+      <div class="modos-lista">
+        <!-- O parâmetro modo guarda a escolha. A parte após # localiza a seção ao abrir o link. -->
+        <a class="modo modo-sozinho" href="?modo=sozinho#escolha-historia">
+          <!-- O CSS mostra um trecho do PNG. O nome da opção já está no h3, por isso a figura é decorativa. -->
+          <span class="modo-ilustracao" aria-hidden="true"></span>
+          <h3>Sozinho</h3>
+          <p>Uma aventura criada do seu jeitinho!</p>
+        </a>
+
+        <!-- A classe muda a cor e a ilustração. O valor dupla identifica o modo no JavaScript. -->
+        <a class="modo modo-dupla" href="?modo=dupla#escolha-historia">
+          <span class="modo-ilustracao" aria-hidden="true"></span>
+          <h3>Em dupla</h3>
+          <p>Duas imaginações, uma grande história!</p>
+        </a>
+
+        <!-- A mesma estrutura permite usar teclado ou mouse em toda a área do cartão. -->
+        <a class="modo modo-grupo" href="?modo=grupo#escolha-historia">
+          <span class="modo-ilustracao" aria-hidden="true"></span>
+          <h3>Em grupo</h3>
+          <p>Cada criança conta um pedacinho da aventura!</p>
+        </a>
       </div>
-      <p class="escolha-historia-descricao">
-        O TiConto faz perguntas, você imagina as respostas
-        e cada nova ideia transforma a aventura!
-      </p>
+      <!-- O JavaScript escreve aqui. O papel status anuncia a mudança sem mover o foco. -->
+      <p class="modo-confirmacao" role="status"></p>
     </section>
+
+    <!-- Os livros são preenchidos a partir do catálogo em js/historias.js. -->
+    <!-- O fragmento #historias permite voltar ao catálogo com uma escolha na URL. -->
+    <section class="historias" id="historias" aria-labelledby="titulo-historias">
+      <h2 id="titulo-historias">Qual será a nossa aventura?</h2>
+      <!-- A lista começa vazia e recebe uma cópia do modelo para cada item do catálogo. -->
+      <div class="historias-lista"></div>
+      <!-- Esta região anuncia a escolha ou orienta a criança quando ainda falta o modo. -->
+      <p class="historias-aviso" role="status"></p>
+    </section>
+
+    <!-- O navegador guarda o conteúdo de template sem exibi-lo até que o JavaScript o copie. -->
+    <template id="modelo-livro">
+      <!-- type evita envio de formulário. aria-pressed indica se este livro está selecionado. -->
+      <button class="livro" type="button" aria-pressed="false">
+        <!-- O script define src. O título já identifica o livro, por isso alt fica vazio. -->
+        <!-- loading lazy permite adiar a carga de capas distantes da área visível. -->
+        <img class="livro-capa" alt="" width="539" height="720" loading="lazy" />
+        <!-- Estes campos recebem texto do catálogo e têm estilos independentes. -->
+        <span class="livro-titulo"></span>
+        <span class="livro-resumo"></span>
+      </button>
+    </template>
 
   </main>
 </body>

@@ -1,58 +1,85 @@
+/* :root representa o elemento html. As propriedades iniciadas com dois hífens são variáveis herdadas. */
 :root {
+  /* As cores em hexadecimal combinam vermelho, verde e azul. Use var() para reutilizá-las. */
   --vermelho: #e63946;
+  /* O tom mais escuro dá profundidade à base do botão principal. */
   --vermelho-escuro: #c92e3b;
   --verde: #07A114;
+  /* Cor padrão dos textos e de vários indicadores de foco. */
   --verde-escuro: #28332c;
   --amarelo: #ffd166;
   --creme: #f7e8ce;
   --branco: #fffdf7;
+  /* O último número de rgba controla a opacidade. Aqui a borda usa 14%. */
   --borda: rgba(40, 51, 44, 0.14);
+  /* Os valores indicam deslocamento horizontal, deslocamento vertical, desfoque e cor. */
   --sombra-suave: 0 20px 50px rgba(40, 51, 44, 0.1);
 }
 
+/* O seletor universal aplica a mesma base a todos os elementos. */
 * {
+  /* Inclui borda e preenchimento nas dimensões declaradas da caixa. */
   box-sizing: border-box;
+  /* Remove as margens externas que o navegador adiciona a títulos e parágrafos. */
   margin: 0;
+  /* Zera o espaço interno padrão para cada componente definir o seu. */
   padding: 0;
 }
 
 html {
+  /* Suaviza a navegação por âncoras, como o link para o caderno. */
   scroll-behavior: smooth;
 }
 
 body {
+  /* Permite quebrar palavras longas quando elas ultrapassariam o espaço disponível. */
   overflow-wrap: anywhere;
+  /* Os descendentes herdam essa cor até uma regra mais específica definir outra. */
   color: var(--verde-escuro);
+  /* Cor visível nas áreas que não têm fundo próprio. */
   background: var(--verde);
+  /* Usa a fonte importada em style.css ou uma cursiva do sistema. */
   font-family: "Schoolbell", cursive;
+  /* Ajusta a suavização dos caracteres nos navegadores que reconhecem essa propriedade. */
   -webkit-font-smoothing: antialiased;
 }
 
 a {
+  /* Faz os links seguirem a cor do elemento pai em vez do azul padrão. */
   color: inherit;
 }
 
 main {
+  /* A seção inicial usa este acréscimo na altura mínima e no espaço inferior. */
   --extensao: 5px;
+  /* O espaço reservado varia com a largura da janela, entre 80 e 120 pixels. */
   --sobreposicao: clamp(80px, 7vw, 120px);
 }
 
+/* A vírgula significa OU. Basta a tela ser estreita ou ter largura dividida pela altura de até 1,5. */
 @media (max-width: 68rem), (max-aspect-ratio: 3/2) {
   body {
+    /* O fundo azul acompanha o céu quando o cabeçalho passa a ocupar espaço acima do vídeo. */
     background: #209aff;
   }
 }
 
+/* Respeita a preferência de acessibilidade configurada no sistema. */
 @media (prefers-reduced-motion: reduce) {
   html {
+    /* Desliga a rolagem suave nas âncoras. */
     scroll-behavior: auto;
   }
 
+  /* Inclui também as camadas decorativas criadas com pseudo-elementos. */
   *,
   *::before,
   *::after {
+    /* A duração quase nula prevalece sobre as animações comuns por causa de !important. */
     animation-duration: 0.01ms !important;
+    /* Impede repetições contínuas de animações CSS. */
     animation-iteration-count: 1 !important;
+    /* Torna as transições quase instantâneas. O Canvas trata essa preferência separadamente em JavaScript. */
     transition-duration: 0.01ms !important;
   }
 }

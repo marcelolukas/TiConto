@@ -1,0 +1,152 @@
+/* A fonte Schoolbell e as cores vêm dos estilos gerais do TiConto. */
+.historias {
+  /* Esta cor é compartilhada pela seção e pela curva que avança sobre a área azul. */
+  --fundo-secao: #ffcf32;
+  /* A distância vertical varia com a largura da janela. As laterais usam 5% do contêiner. */
+  padding: clamp(3rem, 6vw, 6rem) 5%;
+  text-align: center;
+}
+
+.historias h2 {
+  /* O título cresce com a tela sem ultrapassar quatro vezes o tamanho da fonte raiz. */
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.1;
+  /* Equilibra a distribuição de palavras se o título precisar de mais de uma linha. */
+  text-wrap: balance;
+}
+
+.historias-lista {
+  /* A grade distribui os botões que historias.js cria a partir do modelo. */
+  display: grid;
+  /* Quatro colunas iguais podem encolher mesmo quando há palavras compridas. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Separa linhas por 2,5rem e adapta o espaço entre colunas à largura da janela. */
+  gap: 2.5rem clamp(1.25rem, 2.5vw, 2.25rem);
+  /* Limita o tamanho do conjunto em telas grandes. */
+  max-width: 74rem;
+  /* O primeiro valor afasta a grade do título e auto centraliza o conjunto nas laterais. */
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}
+
+/* Capa e textos formam uma única área de seleção. */
+.livro {
+  display: flex;
+  /* Empilha capa, título e resumo na ordem do HTML. */
+  flex-direction: column;
+  /* Centraliza os três elementos na horizontal. */
+  align-items: center;
+  /* Remove a moldura e o fundo padrão do botão para destacar a própria capa. */
+  border: 0;
+  background: transparent;
+  color: inherit;
+  /* Usa a tipografia herdada em vez da fonte padrão dos controles do navegador. */
+  font: inherit;
+  /* Sinaliza que a superfície inteira pode ser clicada. */
+  cursor: pointer;
+  /* Equilibra as quebras nas linhas de texto dos livros. */
+  text-wrap: balance;
+}
+
+.livro-capa {
+  /* A imagem preenche a largura de uma coluna e a altura é calculada automaticamente. */
+  width: 100%;
+  height: auto;
+  /* Mantém o mesmo formato vertical para todos os livros, inclusive durante o carregamento. */
+  aspect-ratio: 3 / 4;
+  /* Preserva as proporções da arte ao preencher a caixa, cortando eventuais sobras. */
+  object-fit: cover;
+  /* Os cantos esquerdos são menos arredondados para sugerir a lombada. */
+  border-radius: 6px 15px 15px 6px;
+  /* Três sombras sem desfoque representam a lateral, as folhas claras e a base colorida. */
+  box-shadow: -6px 0 var(--lombada), 0 4px var(--branco), -6px 7px var(--lombada);
+}
+
+/* As cores se repetem se novos livros entrarem no catálogo. */
+/* Com n começando em zero, 4n + 1 seleciona os livros 1, 5, 9 e assim por diante. */
+.livro:nth-child(4n + 1) {
+  --lombada: var(--vermelho-escuro);
+}
+
+/* A segunda posição de cada grupo recebe uma lombada verde. */
+.livro:nth-child(4n + 2) {
+  --lombada: #006c47;
+}
+
+/* A terceira posição usa azul e a quarta usa violeta. */
+.livro:nth-child(4n + 3) {
+  --lombada: #154ba8;
+}
+
+.livro:nth-child(4n + 4) {
+  --lombada: #812e89;
+}
+
+.livro-titulo {
+  /* Define a distância até a capa acima e o resumo abaixo. */
+  margin: 1.25rem 0 0.5rem;
+  /* A fonte do título varia entre 1,5rem e 2rem. */
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 600;
+  /* Mantém próximas as linhas dos títulos compridos. */
+  line-height: 1.15;
+}
+
+.livro-resumo,
+.historias-aviso {
+  /* Resumos e avisos usam a mesma escala de leitura. */
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  /* O fator 1,35 acompanha o tamanho da letra mesmo com zoom. */
+  line-height: 1.35;
+}
+
+.historias-aviso {
+  margin-top: 2rem;
+  /* Reserva ao menos uma linha para a confirmação antes de o usuário escolher. */
+  min-height: 1.35em;
+}
+
+/* O atributo atualizado pelo JavaScript liga o contorno apenas na capa escolhida. */
+.livro[aria-pressed="true"] .livro-capa {
+  outline: 4px solid var(--verde-escuro);
+  /* Afasta o contorno da lombada sem mudar a largura da coluna. */
+  outline-offset: 7px;
+}
+
+/* O foco de teclado envolve o botão inteiro e pode aparecer junto da seleção da capa. */
+.livro:focus-visible {
+  outline: 3px solid var(--verde-escuro);
+  outline-offset: 8px;
+}
+
+/* Só ativa o movimento se o sistema não solicitar redução de animações. */
+@media (prefers-reduced-motion: no-preference) {
+  .livro-capa {
+    /* Anima as mudanças de posição da imagem em 220 milissegundos. */
+    transition: transform 220ms ease;
+  }
+
+  /* :is agrupa os estados de ponteiro e foco. Ambos afetam apenas a capa dentro do botão. */
+  .livro:is(:hover, :focus-visible) .livro-capa {
+    /* A imagem sobe 8px enquanto o título e o resumo permanecem no lugar. */
+    transform: translateY(-8px);
+  }
+}
+
+/* Duas colunas em tablets e uma em celulares estreitos. */
+@media (max-width: 60rem) {
+  .historias-lista {
+    /* Cada linha passa a acomodar duas capas. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Impede que as duas capas fiquem muito grandes no tablet. */
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .historias-lista {
+    /* Uma coluna ocupa toda a largura disponível da grade. */
+    grid-template-columns: 1fr;
+    /* Limita o livro a 18rem para manter espaço lateral em celulares maiores. */
+    max-width: 18rem;
+  }
+}

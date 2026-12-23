@@ -1,117 +1,180 @@
 /* Hero */
 .hero {
+  /* O vídeo absoluto usa o hero como referência para calcular sua posição. */
   position: relative;
+  /* Cria uma pilha local de camadas para o vídeo com índice negativo ficar dentro do hero. */
   isolation: isolate;
+  /* Flexbox organiza o bloco de conteúdo sobre o fundo. */
   display: flex;
+  /* Escolhe a maior altura entre 620px, 54% da largura e uma tela inteira. Depois soma a extensão de base.css. */
   min-height: calc(max(620px, 54vw, 100svh) + var(--extensao));
+  /* Alinha o bloco no topo da área útil, depois do preenchimento superior. */
   align-items: flex-start;
+  /* Centraliza o bloco horizontalmente. */
   justify-content: center;
+  /* Oculta partes do vídeo que passariam das bordas da seção. */
   overflow: hidden;
+  /* O primeiro valor reserva espaço para a navegação, o segundo define as laterais e o cálculo final protege a base. */
   padding: clamp(140px, 18vh, 190px) 24px
     calc(var(--sobreposicao) + var(--extensao));
   text-align: center;
+  /* Cor de fundo visível enquanto o vídeo carrega. */
   background: #49afff;
 }
 
 .hero-video {
+  /* Retira o vídeo do fluxo para o texto determinar o espaço necessário. */
   position: absolute;
+  /* Define distância zero das quatro bordas do hero. */
   inset: 0;
+  /* Coloca o vídeo atrás do conteúdo dentro da pilha isolada. */
   z-index: -2;
+  /* Largura e altura preenchem a caixa disponível no hero. */
   width: 100%;
   height: 100%;
+  /* Amplia a imagem proporcionalmente até cobrir a área, cortando a sobra. */
   object-fit: cover;
+  /* Prioriza o centro horizontal e a parte inferior, onde ficam os personagens. */
   object-position: center bottom;
+  /* Os cliques atravessam o vídeo para alcançar os controles da página. */
   pointer-events: none;
 }
 
 .hero-conteudo {
+  /* Mantém o bloco no fluxo e permite controlar sua camada. */
   position: relative;
+  /* Exibe os textos e a chamada acima do vídeo. */
   z-index: 5;
+  /* Limita o bloco ao menor valor entre o espaço do pai e 62% da largura da janela. */
   width: min(100%, 62vw);
+  /* entrar-suave dura 800ms após uma espera de 80ms. both aplica os estados inicial e final também fora do intervalo. */
+  /* A curva cubic-bezier define o ritmo da subida descrita nos quadros-chave abaixo. */
   animation: entrar-suave 800ms 80ms both cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Desça os textos sem deslocar o botão ou o vídeo. */
+.hero h1,
+.hero-descricao {
+  /* A posição relativa desloca o texto sem mudar o espaço reservado para ele. */
+  position: relative;
+  /* A descida varia entre 8px e 16px, conforme a largura da tela. */
+  top: clamp(8px, 1.25vw, 16px);
+}
+
 .hero h1 {
+  /* Limita as linhas do título em monitores largos. */
   max-width: 62rem;
+  /* Margens laterais automáticas dividem o espaço livre. */
   margin-inline: auto;
   color: var(--verde-escuro);
   font-family: "Schoolbell", cursive;
+  /* A fonte cresce com a largura da janela entre os extremos indicados em rem. */
   font-size: clamp(3.3rem, 6.2vw, 6.5rem);
   font-weight: 600;
+  /* O valor negativo aproxima as letras em proporção ao tamanho da fonte. */
   letter-spacing: -0.045em;
+  /* Linhas com altura de 108% da fonte mantêm as duas partes do título próximas. */
   line-height: 1.08;
+  /* Autoriza a quebra de uma palavra se ela não couber na coluna. */
   overflow-wrap: anywhere;
 }
 
+/* O span permite colorir apenas o nome da marca dentro do título. */
 .titulo-marca {
   color: var(--vermelho);
 }
 
 .titulo-aventura {
   position: relative;
+  /* Usa diretamente o código hexadecimal para a palavra destacada. */
   color:#07A114;
 }
 
 .hero-descricao {
+  /* A descrição fica mais estreita que o título para limitar o comprimento das linhas. */
   max-width: min(42vw, 590px);
+  /* Deixa 25px acima, centraliza nas laterais e zera a margem inferior. */
   margin: 25px auto 0;
+  /* A cor do texto deixa passar um pouco do fundo, pois a opacidade é de 78%. */
   color: rgba(40, 51, 44, 0.78);
+  /* Limita o tamanho da descrição entre 1 e 1,2 vezes a fonte raiz. */
   font-size: clamp(1rem, 1.55vw, 1.2rem);
   font-weight: 600;
+  /* A altura de linha de 150% facilita acompanhar o parágrafo. */
   line-height: 1.5;
 }
 
 .hero-acoes {
   display: flex;
+  /* Permite distribuir ações em outra linha se faltar largura. */
   flex-wrap: wrap;
+  /* Alinha os itens verticalmente dentro da linha. */
   align-items: center;
+  /* Centraliza as ações no eixo horizontal. */
   justify-content: center;
+  /* Só cria espaço entre itens, sem margem nas extremidades. */
   gap: 14px;
+  /* Separa a chamada do fim da descrição. */
   margin-top: 29px;
 }
 
 .btn-primario {
+  /* O link mantém largura de conteúdo e usa Flexbox para centralizar o texto nos dois eixos. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* Define uma altura mínima de toque e permite crescer com o conteúdo. */
   min-height: 56px;
+  /* Arredonda as pontas do botão. */
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 900;
+  /* Retira o sublinhado que o navegador aplica ao link. */
   text-decoration: none;
+  /* Suaviza posição, sombra e fundo durante mudanças de estado. */
   transition:
     transform 200ms ease,
     box-shadow 200ms ease,
     background-color 200ms ease;
+  /* Esta cor inicial é substituída pelo fundo vermelho da regra seguinte. */
   background-color: whitesmoke;
 }
 
+/* As duas regras têm a mesma prioridade. Quando uma propriedade se repete, vence a última declaração. */
 .btn-primario {
   gap: 14px;
+  /* Os três valores definem espaço vertical, à direita e à esquerda, respectivamente. */
   padding: 0 23px 0 27px;
   color: var(--branco);
   background: var(--vermelho);
+  /* A primeira sombra forma uma base sólida e a segunda cria uma sombra mais difusa. */
   box-shadow:
     0 7px 0 var(--vermelho-escuro),
     0 15px 22px rgba(201, 46, 59, 0.2);
 }
 
+/* Aplica o mesmo retorno visual ao passar o mouse ou focar com o teclado. */
 .btn-primario:hover,
 .btn-primario:focus-visible {
   outline: none;
+  /* Eleva, amplia em 3,5% e inclina o botão sem mover os elementos vizinhos. */
   transform: translateY(-6px) scale(1.035) rotate(-1deg);
+  /* A sombra mais afastada reforça a impressão de elevação. */
   box-shadow:
     0 12px 0 var(--vermelho-escuro),
     0 23px 28px rgba(201, 46, 59, 0.26);
 }
 
+/* Enquanto o botão é pressionado, a posição e as sombras simulam uma superfície que cede. */
 .btn-primario:active {
+  /* O deslocamento positivo desce o botão e a escala reduz seu tamanho. */
   transform: translateY(3px) scale(0.98);
   box-shadow:
     0 3px 0 var(--vermelho-escuro),
     0 8px 14px rgba(201, 46, 59, 0.15);
 }
 
+/* Estas regras ficam disponíveis para um botão secundário. O hero atual usa apenas o primário. */
 .btn-secundario:active {
   transform: translateY(3px) scale(0.98);
   box-shadow:
@@ -120,15 +183,18 @@
 }
 .btn-secundario {
   gap: 9px;
+  /* A opção secundária tem altura mínima menor que a principal. */
   min-height: 46px;
   padding: 0 15px;
   color: var(--verde-escuro);
   font-size: 0.9rem;
 }
 
+/* O span permite estilizar um detalhe interno independentemente do texto ao redor. */
 .btn-secundario span {
   color: var(--verde);
   font-size: 1.1rem;
+  /* Suaviza a mudança de posição do detalhe. */
   transition: transform 200ms ease;
 }
 
@@ -136,64 +202,85 @@
 .btn-secundario:focus-visible {
   outline: none;
   color: var(--vermelho);
+  /* A ação inteira sobe ao receber o ponteiro ou foco. */
   transform: translateY(-3px);
 }
 
 .btn-secundario:hover span,
 .btn-secundario:focus-visible span {
+  /* O detalhe interno se move na direção oposta à do botão. */
   transform: translateY(3px);
 }
 
+/* Define o movimento que a propriedade animation do bloco de conteúdo executa. */
 @keyframes entrar-suave {
   from {
+    /* A entrada começa 22px abaixo da posição normal. */
     transform: translateY(22px);
   }
   to {
+    /* O bloco termina onde o layout o posicionou. */
     transform: translateY(0);
   }
 }
 
 /* Em telas estreitas, reserve a parte inferior para os personagens. */
+/* A vírgula separa duas condições alternativas de largura e proporção. */
 @media (max-width: 68rem), (max-aspect-ratio: 3/2) {
   .hero {
+    /* Remove o mínimo da versão ampla para a altura acompanhar o conteúdo. */
     min-height: 0;
+    /* Reserva 38% da largura da janela abaixo do texto para a ilustração. */
     padding: clamp(1rem, 4vw, 3rem) 5% 38vw;
+    /* O fundo azul preenche a área acima do vídeo e acompanha a cor do céu. */
     background: linear-gradient(#209aff, #62b9ff);
   }
 
   .hero-video {
+    /* Solta o topo e mantém a base do vídeo alinhada à seção. */
     inset: auto 0 0;
+    /* Usa a proporção do próprio vídeo para calcular a altura. */
     height: auto;
+    /* A máscara passa de transparente para opaca nos primeiros 30% e suaviza a junção com o céu. */
     mask-image: linear-gradient(transparent, black 30%);
   }
 
   .hero-conteudo {
+    /* Libera o limite de 62vw para aproveitar a largura interna da seção. */
     width: 100%;
   }
 
   .hero h1 {
+    /* Adapta o título à tela estreita com limites próprios. */
     font-size: clamp(2rem, 9.5vw, 4.75rem);
+    /* Distribui as palavras entre linhas de comprimentos próximos. */
     text-wrap: balance;
   }
 
   .hero-descricao {
+    /* O parágrafo pode ocupar até 34 vezes o tamanho da fonte raiz. */
     max-width: 34rem;
     margin-top: 1rem;
     font-size: clamp(1rem, 2.5vw, 1.2rem);
+    /* Pede ao navegador que evite quebras pouco naturais, como uma palavra isolada no fim. */
     text-wrap: pretty;
   }
 
   .hero-acoes {
+    /* Reduz o espaço antes da ação em telas compactas. */
     margin-top: 1.5rem;
   }
 }
 
+/* Atende à preferência do sistema por menos movimento. */
 @media (prefers-reduced-motion: reduce) {
   .hero {
+    /* Reduz a reserva inferior porque o vídeo deixa de ocupar a base visual. */
     padding-bottom: 5rem;
   }
 
   .hero-video {
+    /* Oculta a reprodução visual nessa configuração. */
     display: none;
   }
 }

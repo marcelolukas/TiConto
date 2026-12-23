@@ -1,90 +1,133 @@
 /* Cabeçalho */
 .cabecalho {
+  /* Sobrepõe o cabeçalho ao hero sem reservar uma linha no fluxo normal. */
   position: absolute;
+  /* Fixa topo e laterais em zero e deixa a borda inferior livre. */
   inset: 0 0 auto;
+  /* Mantém a navegação acima das camadas do hero. */
   z-index: 20;
   display: grid;
+  /* As laterais recebem partes iguais do espaço livre e a coluna central acompanha a logo. */
+  /* O mínimo zero permite que cada coluna lateral encolha. */
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  /* Alinha verticalmente os três grupos na mesma linha. */
   align-items: center;
+  /* Ocupa a largura disponível até o limite de 1440px. */
   width: min(100%, 1440px);
+  /* Divide a sobra horizontal entre as duas margens para centralizar a grade. */
   margin: 0 auto;
+  /* Reserva 20px na vertical. Nas laterais, limita 4% da largura da janela ao intervalo de 20 a 64px. */
   padding: 20px clamp(20px, 4vw, 64px);
 }
 
 .cabecalho-esquerda,
 .cabecalho-direita {
+  /* Cada grupo organiza seus próprios links em uma linha flexível. */
   display: flex;
   align-items: center;
+  /* O intervalo entre links cresce com a janela sem ultrapassar 34px. */
   gap: clamp(12px, 2.5vw, 34px);
 }
 
 .cabecalho-esquerda {
+  /* Encosta o primeiro grupo no início de sua coluna. */
   justify-self: start;
 }
 
 .cabecalho-direita {
+  /* Encosta o grupo de apoio no extremo oposto. */
   justify-self: end;
 }
 
 .nav-link {
+  /* O sublinhado absoluto usa a caixa do link como referência. */
   position: relative;
+  /* O link permanece em linha e organiza internamente o texto e a seta com Flexbox. */
   display: inline-flex;
   align-items: center;
+  /* Garante uma área vertical de toque maior que as letras. */
   min-height: 44px;
   color: var(--verde-escuro);
+  /* rem é relativo à fonte raiz e vw corresponde a 1% da largura da janela. */
   font-size: clamp(1rem, 1.55vw, 1.16rem);
+  /* Solicita um traço mais forte para os itens do menu. */
   font-weight: 800;
+  /* Ajusta a distância entre letras em relação ao tamanho da própria fonte. */
   letter-spacing: 0.01em;
+  /* Retira o sublinhado padrão para desenhar a linha animada abaixo. */
   text-decoration: none;
+  /* Mantém cada nome inteiro mesmo se o grupo quebrar de linha. */
   white-space: nowrap;
+  /* Anima cor e movimento por 180 milissegundos com aceleração e desaceleração. */
   transition:
     color 180ms ease,
     transform 180ms ease;
 }
 
+/* Cria uma faixa no fim do link sem adicionar elementos ao HTML. */
 .nav-link::after {
   position: absolute;
+  /* Com left e right em zero, a faixa ocupa toda a largura do link. */
   right: 0;
+  /* Posiciona a faixa 3px acima do limite inferior. */
   bottom: 3px;
   left: 0;
   height: 3px;
+  /* Um raio maior que a espessura arredonda as duas pontas. */
   border-radius: 99px;
   background: var(--amarelo);
+  /* Gera a faixa sem exibir texto. */
   content: "";
+  /* A escala horizontal zero recolhe a faixa sem deslocar o menu. */
   transform: scaleX(0);
+  /* Ao sair, a linha se recolhe em direção à direita. */
   transform-origin: right;
+  /* A transformação leva 280ms para passar de uma escala à outra. */
   transition: transform 280ms ease;
 }
 
+/* As mesmas pistas visuais atendem ao ponteiro e ao foco visível pelo teclado. */
 .nav-link:hover,
 .nav-link:focus-visible {
   color: var(--vermelho);
+  /* Remove o contorno padrão. A cor, a elevação e a faixa passam a indicar foco. */
   outline: none;
+  /* Um deslocamento negativo no eixo Y eleva o link. */
   transform: translateY(-2px);
 }
 
+/* A classe ativa mantém a linha aberta mesmo sem interação. */
 .nav-link:hover::after,
 .nav-link:focus-visible::after,
 .nav-link--active::after {
+  /* A escala 1 recupera a largura completa. */
   transform: scaleX(1);
+  /* A faixa cresce a partir da esquerda ao entrar no link. */
   transform-origin: left;
 }
 
 .nav-link--login {
+  /* Separa a palavra Login da seta. */
   gap: 6px;
+  /* Espaço interno vertical e horizontal amplia a área clicável. */
   padding: 9px 15px;
+  /* Uma borda translúcida delimita o botão sem esconder o céu. */
   border: 1px solid rgba(40, 51, 44, 0.18);
+  /* O raio alto cria o formato de cápsula. */
   border-radius: 999px;
+  /* O fundo deixa passar parte da imagem que está atrás. */
   background: rgba(255, 253, 247, 0.55);
 }
 
 .nav-link--login::after {
+  /* O login usa a própria borda como indicador visual. */
   display: none;
 }
 
 .nav-link--login:hover,
 .nav-link--login:focus-visible {
   color: var(--verde-escuro);
+  /* Destaca a borda quando o login recebe foco ou o ponteiro. */
   border-color: var(--verde);
   background: var(--branco);
 }
@@ -92,70 +135,94 @@
 .logo {
   display: flex;
   align-items: center;
+  /* Centraliza a imagem dentro do link da marca. */
   justify-content: center;
+  /* A largura da marca acompanha a tela entre 100px e 142px. */
   width: clamp(100px, 11vw, 142px);
+  /* Suaviza tanto a entrada quanto a saída do efeito. */
   transition: transform 180ms ease;
 }
 
 .logo:hover,
 .logo:focus-visible {
   outline: none;
+  /* Gira um pouco para a esquerda e amplia a marca em 4%. */
   transform: rotate(-4deg) scale(1.04);
 }
 
 .logo img {
+  /* Evita o pequeno espaço de linha reservado sob imagens exibidas como texto. */
   display: block;
+  /* A imagem acompanha a largura calculada para o link. */
   width: 100%;
+  /* O navegador calcula a altura proporcional à largura da imagem. */
   height: auto;
 }
 
+/* Na faixa intermediária, os menus passam a ocupar apenas o espaço necessário. */
 @media (max-width: 68rem) {
   .cabecalho {
+    /* A coluna central recebe o espaço livre depois de medir as laterais. */
     grid-template-columns: auto 1fr auto;
+    /* Reduz o recuo horizontal para 4% do contêiner. */
     padding: 1rem 4%;
   }
 
   .cabecalho-esquerda,
   .cabecalho-direita {
+    /* Fixa um intervalo menor entre os links. */
     gap: 1rem;
   }
 
   .logo {
+    /* Centraliza o link da marca dentro da coluna intermediária. */
     justify-self: center;
   }
 }
 
+/* Em janelas estreitas ou pouco panorâmicas, evita cobrir o título com a navegação. */
 @media (max-width: 68rem), (max-aspect-ratio: 3/2) {
   .cabecalho {
+    /* O cabeçalho volta ao fluxo da página e reserva sua própria altura. */
     position: relative;
   }
 }
 
+/* Em celulares, a navegação pode ocupar várias linhas. */
 @media (max-width: 44rem) {
   .cabecalho {
+    /* Troca as três colunas da grade por itens flexíveis. */
     display: flex;
+    /* Permite que os grupos passem para a linha seguinte. */
     flex-wrap: wrap;
     justify-content: center;
+    /* O primeiro valor separa linhas e o segundo separa itens na mesma linha. */
     gap: 0.25rem 1rem;
+    /* Define recuos superior, lateral e inferior, nessa ordem. */
     padding: 0.75rem 0.5rem 0;
   }
 
   .cabecalho-centro {
+    /* Move a marca para o início visual sem mudar a ordem do HTML. */
     order: -1;
+    /* Reserva uma linha inteira para o contêiner da marca. */
     flex-basis: 100%;
   }
 
   .cabecalho-centro img {
+    /* Limita só a imagem para ela não ocupar toda a linha. */
     width: 7rem;
   }
 
   .cabecalho-esquerda,
   .cabecalho-direita {
+    /* Os links de cada grupo também podem mudar de linha. */
     flex-wrap: wrap;
     justify-content: center;
   }
 
   .nav-link--login {
+    /* Ajusta apenas o espaço interno nas laterais do login. */
     padding-inline: 0.75rem;
   }
 }

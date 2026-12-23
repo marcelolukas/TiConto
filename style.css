@@ -1,6 +1,54 @@
+/* O navegador busca a fonte Schoolbell. Enquanto ela carrega, pode exibir a fonte de reserva. */
 @import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+/* Os estilos gerais vêm primeiro. Em caso de empate na cascata, a regra posterior prevalece. */
 @import url("css/base.css");
+/* Cada importação aponta para o CSS da parte correspondente da página. */
 @import url("css/cabecalho.css");
 @import url("css/hero.css");
-@import url("css/como-funciona.css");
-@import url("css/escolha-historia.css");
+@import url("css/caderno.css");
+@import url("css/modos-criacao.css");
+@import url("css/historias.css");
+
+/* As colinas ligam as três cenas depois do hero. */
+.caderno,
+.modos-criacao,
+.historias {
+  /* clamp escolhe 5% da largura da janela, com mínimo de 28px e máximo de 72px. */
+  --altura-colina: clamp(28px, 5vw, 72px);
+  /* A seção vira a referência de posição para sua própria colina. */
+  position: relative;
+  /* Cada arquivo de seção define a cor usada tanto no fundo quanto na curva. */
+  background-color: var(--fundo-secao);
+}
+
+/* ::before cria uma camada visual sem acrescentar elementos ao HTML. */
+.modos-criacao::before,
+.historias::before {
+  /* A string vazia permite gerar a camada mesmo sem texto. */
+  content: "";
+  /* A curva fica fora do fluxo e não empurra os títulos. */
+  position: absolute;
+  /* Sobe a camada até a seção anterior e sobrepõe 1px para evitar uma fresta. */
+  bottom: calc(100% - 1px);
+  left: 0;
+  /* A curva acompanha toda a largura da seção. */
+  width: 100%;
+  height: var(--altura-colina);
+  background-color: var(--fundo-secao);
+  /* A máscara incorporada também funciona ao abrir o HTML localmente. */
+  /* O caminho SVG recorta o fundo. Q e T desenham curvas e 100% em cada eixo ajusta a máscara à faixa. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q210 -22 475 36 T975 38 T1440 29 V80 H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  /* Cliques atravessam a decoração e chegam aos elementos abaixo. */
+  pointer-events: none;
+}
+
+.historias::before {
+  /* A escala negativa espelha a curva na horizontal para variar o contorno. */
+  transform: scaleX(-1);
+}
+
+.modos-criacao h2,
+.historias h2 {
+  /* Se a fonte importada falhar, o navegador escolhe uma cursiva disponível. */
+  font-family: "Schoolbell", cursive;
+}

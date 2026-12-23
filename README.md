@@ -1,69 +1,79 @@
 # TiConto
 
-O TiConto convida crianças a inventar histórias inspiradas nas culturas afro-brasileiras e indígenas, sozinhas, com amigos ou em família.
+O TiConto convida crianças de 6 a 9 anos a imaginar histórias inspiradas nas culturas afro-brasileiras e indígenas. Na página inicial, elas podem abrir um caderno animado, escolher com quem criar e selecionar uma de quatro aventuras ilustradas.
 
-A versão atual é uma página estática em HTML e CSS. Ela apresenta a proposta e explica como criar uma aventura em três passos. A seleção de histórias, a geração de ilustrações, o compartilhamento e o login ainda não estão disponíveis.
+**Estado atual** — A página registra as escolhas na URL. O editor de histórias, a geração de ilustrações e o compartilhamento ainda não estão disponíveis. Os links **Sobre**, **Contato** e **Login** apontam para páginas que ainda não fazem parte do projeto.
 
-## Como executar localmente
+## Como executar
 
-Abra [index.html](index.html) no navegador. O projeto dispensa instalação de pacotes e compilação. A fonte Schoolbell vem do Google Fonts e depende de conexão com a internet.
+Abra [index.html](index.html) em um navegador moderno com JavaScript ativado. O projeto usa HTML, CSS e JavaScript puro, sem instalação de pacotes ou compilação. A fonte Schoolbell vem do Google Fonts e precisa de internet para o primeiro carregamento.
 
-Para servir a página localmente com Python 3, execute na raiz do projeto
+Se preferir usar um servidor local, execute este comando na raiz do projeto com Python 3 instalado.
 
 ```powershell
 python -m http.server 5500 --bind 127.0.0.1
 ```
 
-Acesse [http://127.0.0.1:5500](http://127.0.0.1:5500). Para encerrar o servidor, pressione `Ctrl+C`.
+Abra [a página inicial](http://127.0.0.1:5500/). Para encerrar o servidor, pressione `Ctrl+C`.
 
-## Navegação
+## Percurso pela página
 
-| Seção | Como acessar | Conteúdo |
-| --- | --- | --- |
-| Início (`#inicio`) | Logotipo ou **Início** | Apresentação com vídeo de fundo e botão **Criar uma história!** |
-| Como funciona (`#como-funciona`) | **Como funciona** ou **Criar uma história!** | Três cartões explicam como escolher, imaginar e contar a aventura. |
-| Escolha da história (`#escolha-historia`) | Role a página até a última seção. | A pergunta “Com quem vamos criar a sua aventura?” aparece sobre uma ilustração. |
-
-Os links **Sobre**, **Contato** e **Login** apontam para `sobre.html`, `contato.html` e `login.html`. Esses arquivos ainda não existem.
-
-## Onde fazer alterações
-
-Edite os textos e a estrutura em [index.html](index.html). O arquivo [style.css](style.css) importa a fonte e as cinco folhas de estilo na ordem abaixo.
-
-| Arquivo | Responsabilidade | Imagem ou vídeo |
-| --- | --- | --- |
-| [css/base.css](css/base.css) | Cores, tipografia, estilos globais e redução de movimento | — |
-| [css/cabecalho.css](css/cabecalho.css) | Logotipo e navegação | [logo-site.png](assets/logo-site.png) |
-| [css/hero.css](css/hero.css) | Apresentação, botões e animação de entrada | [hero.mp4](assets/hero.mp4) |
-| [css/como-funciona.css](css/como-funciona.css) | Formigueiro e cartões dos três passos | [1.png](assets/1.png) |
-| [css/escolha-historia.css](css/escolha-historia.css) | Fundo, título e descrição da última seção | [hero-escolha-historia.png](assets/hero-escolha-historia.png) |
-
-O HTML usa caminhos relativos à raiz do projeto, como `assets/logo-site.png`. Nos arquivos da pasta `css/`, use `../assets/` para acessar a mesma pasta de mídia.
-
-## Como ajustar o layout
-
-### Como funciona
-
-A seção usa consultas de contêiner (`@container`). A disposição dos cartões depende da largura da seção. Cada `1cqw` equivale a 1% dessa largura.
-
-| Largura da seção | Disposição dos cartões |
+| Seção | Como funciona |
 | --- | --- |
-| Abaixo de `48rem` | Uma coluna, com os cartões empilhados. |
-| De `48rem` até antes de `68rem` | Três colunas abaixo da descrição. |
-| A partir de `68rem` | Três cartões sobre as câmaras do formigueiro. |
+| Início (`#inicio`) | O vídeo apresenta os personagens. O botão **Criar uma história!** e o link **Como funciona** levam ao caderno. |
+| Caderno (`#como-funciona`) | Ao rolar a página, o caderno se abre e revela as crianças e a arara. |
+| Modo de criação (`#escolha-historia`) | Os cartões oferecem **Sozinho**, **Em dupla** e **Em grupo**. |
+| Histórias (`#historias`) | Cada livro reúne capa, título e resumo. A seleção destaca a capa e confirma a escolha. |
 
-- **Altura do fundo.** A variável `--altura-extra` acrescenta de 48 a 128 px à altura calculada da ilustração. Abaixo de `68rem`, ela também controla o espaço abaixo dos cartões.
-- **Posição dos cartões.** O `translateY` de `.passos` sobe o grupo de 8 a 20 px sem deslocar a imagem. Em telas largas, `top: 70.7%` define a posição de referência antes desse ajuste.
+O parâmetro `modo` aceita `sozinho`, `dupla` ou `grupo`. O parâmetro `historia` recebe o identificador do livro. Por exemplo, [esta seleção no servidor local](http://127.0.0.1:5500/index.html?modo=dupla&historia=boto#historias) abre **O segredo do boto** em dupla.
 
-### Escolha da história
+Se a criança escolher o livro primeiro, a página guarda a história em memória e leva o foco às opções de criação. Depois da escolha do modo, o foco volta ao livro. Alterar o modo depois de uma seleção completa limpa a história anterior. Os botões de voltar e avançar do navegador recuperam as escolhas registradas na URL.
 
-A seção usa a proporção `2 / 1`. O fundo ocupa 100% da largura e da altura. Isso mantém a imagem inteira, mas pode alterar suas proporções.
+## Onde estudar e modificar o código
 
-A variável `--recuo-fundo` controla a sobreposição com a seção anterior, entre 15 e 40 px. A margem negativa sobe o fundo e o preenchimento superior compensa o deslocamento do texto.
+Os arquivos têm comentários em português. Comece pelo [HTML da página](index.html) para relacionar as seções aos seletores CSS e aos elementos que os scripts manipulam.
+
+| Arquivos | O que procurar |
+| --- | --- |
+| [style.css](style.css) e [css/base.css](css/base.css) | Importações, paleta, tipografia, curvas entre seções e preferência por menos movimento. |
+| [css/cabecalho.css](css/cabecalho.css) e [css/hero.css](css/hero.css) | Navegação, vídeo, posicionamento dos textos e adaptação a telas pequenas. |
+| [css/caderno.css](css/caderno.css) e [js/caderno.js](js/caderno.js) | Dimensões do Canvas, rolagem, desenho das páginas e movimento dos personagens. |
+| [css/modos-criacao.css](css/modos-criacao.css) e [js/modos-criacao.js](js/modos-criacao.js) | Recorte das três ilustrações, seleção do modo e histórico de navegação. |
+| [css/historias.css](css/historias.css) e [js/historias.js](js/historias.js) | Catálogo, cópia do modelo HTML de cada livro, destaque da capa e confirmação da escolha. |
+
+### Como funciona a animação
+
+1. `verificarPosicao()` inicia a animação depois que a página sai do topo e pelo menos 80% da altura do Canvas fica visível. Ao voltar ao topo ou tirar o Canvas inteiro da tela, a cena reinicia.
+2. `animar()` calcula o tempo em segundos e solicita o próximo quadro com `requestAnimationFrame`. A velocidade da rolagem não determina a velocidade da abertura.
+3. `desenharCena()` desenha a sombra, a luz, os personagens e o caderno nessa ordem. `criarProjecao()` converte a inclinação e a curvatura de cada folha em coordenadas na tela.
+4. `redimensionar()` ajusta a resolução interna à área definida pelo CSS e à densidade da tela. O desenho usa uma grade de 840 × 528 unidades.
+
+| Ajuste | Variáveis |
+| --- | --- |
+| Ritmo geral em JavaScript | `velocidade` vale `1`. Com `0.5`, a cena leva o dobro do tempo. |
+| Abertura e personagens em JavaScript | `inicioAbertura` e `inicioPersonagens` definem os instantes de entrada em segundos. `velocidadeAbertura` altera só o ritmo do livro após o início da abertura. |
+| Tamanho e posição no CSS | `--largura-maxima` limita a largura. `--deslocamento-x` e `--deslocamento-y` movem o desenho. `--elevacao` desloca o conjunto com a frase. |
+
+A [demonstração independente](ticonto-animacao.html) reúne HTML, CSS, JavaScript e imagem incorporada em um único arquivo. Ela usa um limite de 30% da seção visível. Para alterar a página inicial, edite os arquivos separados indicados na tabela. A imagem da página fica em [assets/criancas-e-arara.webp](assets/criancas-e-arara.webp).
+
+### Como adicionar uma aventura
+
+Salve a ilustração em [assets/capas](assets/capas), de preferência na proporção vertical 3:4. Acrescente um objeto à lista `historias` em [js/historias.js](js/historias.js), separando os objetos por vírgulas.
+
+```javascript
+{
+  id: "canoa",
+  titulo: "A canoa viajante",
+  capa: "assets/capas/canoa.png",
+  resumo: "Uma canoa chegou sozinha à margem. Quem deixou pegadas lá dentro?"
+}
+```
+
+Use um `id` único e mantenha-o estável ao renomear a história para preservar os links salvos. O caminho da capa é relativo a `index.html`. A ordem dos objetos determina a ordem de exibição.
 
 ## Verificação manual
 
-1. Confira o logotipo, o vídeo sem som e as duas ilustrações. Use **Criar uma história!** para ir até os cartões.
-2. Com a fonte raiz em 16 px, compare larguras de 767, 768, 1087 e 1088 px para verificar as mudanças de layout.
-3. Em 320 e 390 px, confira a leitura dos cartões e do título da última seção. Em telas largas, verifique o alinhamento dos cartões com as câmaras do formigueiro.
-4. Use `Tab` e `Enter` para testar o foco e os links internos. Ative a redução de movimento no sistema e confirme que o vídeo fica oculto.
+- Teste a página em computador e celular. A grade de livros passa de quatro para duas colunas em até `60rem` e para uma em até `34rem`. Os modos ficam em uma coluna em até `48rem`.
+- Entre na seção do caderno, volte ao topo e desça novamente. Com a redução de movimento ativada no sistema, confira se o caderno aparece aberto e o vídeo fica oculto.
+- Use `Tab` e `Enter` para escolher um modo e um livro. Teste também a ordem inversa.
+- Recarregue a página após a seleção e use voltar e avançar para conferir a URL e os destaques dos cartões.
