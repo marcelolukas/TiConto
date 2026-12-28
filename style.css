@@ -5,24 +5,21 @@
 /* Cada importação aponta para o CSS da parte correspondente da página. */
 @import url("css/cabecalho.css");
 @import url("css/hero.css");
-@import url("css/caderno.css");
 @import url("css/modos-criacao.css");
 @import url("css/historias.css");
 
-/* As colinas ligam as três cenas depois do hero. */
-.caderno,
+/* Fundo e posicionamento das duas seções depois do hero. */
 .modos-criacao,
 .historias {
   /* clamp escolhe 5% da largura da janela, com mínimo de 28px e máximo de 72px. */
   --altura-colina: clamp(28px, 5vw, 72px);
   /* A seção vira a referência de posição para sua própria colina. */
   position: relative;
-  /* Cada arquivo de seção define a cor usada tanto no fundo quanto na curva. */
-  background-color: var(--fundo-secao);
+  /* As duas seções compartilham o fundo azul. */
+  background-color: #65BAFA;
 }
 
 /* ::before cria uma camada visual sem acrescentar elementos ao HTML. */
-.modos-criacao::before,
 .historias::before {
   /* A string vazia permite gerar a camada mesmo sem texto. */
   content: "";

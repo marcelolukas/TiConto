@@ -27,7 +27,7 @@
 }
 
 html {
-  /* Suaviza a navegação por âncoras, como o link para o caderno. */
+  /* Suaviza a navegação por âncoras, como o link para os modos de criação. */
   scroll-behavior: smooth;
 }
 
@@ -79,7 +79,7 @@ main {
     animation-duration: 0.01ms !important;
     /* Impede repetições contínuas de animações CSS. */
     animation-iteration-count: 1 !important;
-    /* Torna as transições quase instantâneas. O Canvas trata essa preferência separadamente em JavaScript. */
+    /* Torna as transições quase instantâneas. */
     transition-duration: 0.01ms !important;
   }
 }

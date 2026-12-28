@@ -16,7 +16,6 @@
   <!-- Esta folha importa a fonte e os estilos de cada seção. -->
   <link rel="stylesheet" href="style.css" />
   <!-- Com defer, os scripts baixam durante a leitura do HTML e executam na ordem abaixo após a montagem do DOM. -->
-  <script src="js/caderno.js" defer></script>
   <!-- O seletor de modos registra os cliques antes de o catálogo consultar a opção escolhida. -->
   <script src="js/modos-criacao.js" defer></script>
   <script src="js/historias.js" defer></script>
@@ -42,8 +41,7 @@
 
     <!-- Links de apoio ficam separados para que o CSS possa posicioná-los à direita. -->
     <nav class="cabecalho-direita" aria-label="Navegação de apoio">
-      <!-- Este endereço interno leva à seção do caderno. -->
-      <a class="nav-link" href="#como-funciona">Como funciona</a>
+      <a class="nav-link" href="#escolha-historia">Como funciona</a>
       <a class="nav-link" href="contato.html">Contato</a>
       <!-- aria-hidden omite apenas a seta decorativa da leitura do link. -->
       <a class="nav-link nav-link--login" href="login.html">Login <span aria-hidden="true">↗</span></a>
@@ -70,63 +68,46 @@
 
         <!-- O parágrafo explica a proposta e tem largura própria para facilitar a leitura. -->
         <p class="hero-descricao">
-          Explore histórias inspiradas nas culturas afro-brasileiras
-          e indígenas e transforme suas ideias em aventuras ilustradas
-          com a ajuda da inteligência artificial. Crie sozinho,
-          com amigos ou em família!
+          Descubra sobre a cultura afro-brasileira e indígena de um jeito divertido, transformando sua imaginação em
+          histórias ilustradas. Crie sozinho, com amigos ou em família!
         </p>
 
         <!-- O contêiner controla o alinhamento e o espaço acima do convite. -->
         <div class="hero-acoes">
-          <!-- Apesar da aparência de botão, é um link que rola até o caderno. -->
-          <a class="btn-primario" href="#como-funciona">
+          <a class="btn-primario" href="#escolha-historia">
             <span>Criar uma história!</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- A âncora mantém os links do menu e do hero funcionando. -->
-    <!-- A classe cuida do visual. O id histórico é o mesmo usado no menu e na chamada do hero. -->
-    <section class="caderno" id="como-funciona" aria-labelledby="caderno-titulo">
-      <!-- O JavaScript desenha no Canvas. As dimensões iniciais definem a proporção da cena. -->
-      <!-- role e aria-label apresentam o desenho como uma imagem com descrição acessível. -->
-      <canvas class="caderno-ilustracao" width="840" height="528" role="img"
-        aria-label="Um caderno verde se abre e revela um menino negro e uma menina indígena observando uma arara.">
-      </canvas>
-      <!-- O h2 nomeia a seção e o span permite destacar só a última palavra. -->
-      <h2 class="caderno-titulo" id="caderno-titulo">
-        Toda grande aventura começa com uma pequena <span>ideia!</span>
-      </h2>
-    </section>
-
     <!-- Cada link identifica o modo escolhido na URL. -->
     <!-- Cada seção aponta para seu próprio h2 por meio de aria-labelledby. -->
     <section class="modos-criacao" id="escolha-historia" aria-labelledby="titulo-modos">
-      <h2 id="titulo-modos">Com quem vamos criar uma história?</h2>
+      <h2 id="titulo-modos">Quantas pessoas vão criar essa história?</h2>
 
       <!-- A grade reúne as opções. Cada link envolve a ilustração, o título e a descrição. -->
       <div class="modos-lista">
         <!-- O parâmetro modo guarda a escolha. A parte após # localiza a seção ao abrir o link. -->
         <a class="modo modo-sozinho" href="?modo=sozinho#escolha-historia">
-          <!-- O CSS mostra um trecho do PNG. O nome da opção já está no h3, por isso a figura é decorativa. -->
+          <!-- O CSS define a imagem do cartão. O nome da opção já está no h3, por isso a figura é decorativa. -->
           <span class="modo-ilustracao" aria-hidden="true"></span>
           <h3>Sozinho</h3>
-          <p>Uma aventura criada do seu jeitinho!</p>
+          <p>Apenas você decide o que acontece depois!</p>
         </a>
 
         <!-- A classe muda a cor e a ilustração. O valor dupla identifica o modo no JavaScript. -->
         <a class="modo modo-dupla" href="?modo=dupla#escolha-historia">
           <span class="modo-ilustracao" aria-hidden="true"></span>
           <h3>Em dupla</h3>
-          <p>Duas imaginações, uma grande história!</p>
+          <p>Duas imaginações criando uma única história!</p>
         </a>
 
         <!-- A mesma estrutura permite usar teclado ou mouse em toda a área do cartão. -->
         <a class="modo modo-grupo" href="?modo=grupo#escolha-historia">
           <span class="modo-ilustracao" aria-hidden="true"></span>
           <h3>Em grupo</h3>
-          <p>Cada criança conta um pedacinho da aventura!</p>
+          <p>Cada pessoa contribui com uma parte da história!</p>
         </a>
       </div>
       <!-- O JavaScript escreve aqui. O papel status anuncia a mudança sem mover o foco. -->

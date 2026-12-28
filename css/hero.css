@@ -47,18 +47,13 @@
   z-index: 5;
   /* Limita o bloco ao menor valor entre o espaço do pai e 62% da largura da janela. */
   width: min(100%, 62vw);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 2.5vw, 36px);
+  padding-top: clamp(8px, 1.25vw, 16px);
   /* entrar-suave dura 800ms após uma espera de 80ms. both aplica os estados inicial e final também fora do intervalo. */
   /* A curva cubic-bezier define o ritmo da subida descrita nos quadros-chave abaixo. */
   animation: entrar-suave 800ms 80ms both cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Desça os textos sem deslocar o botão ou o vídeo. */
-.hero h1,
-.hero-descricao {
-  /* A posição relativa desloca o texto sem mudar o espaço reservado para ele. */
-  position: relative;
-  /* A descida varia entre 8px e 16px, conforme a largura da tela. */
-  top: clamp(8px, 1.25vw, 16px);
 }
 
 .hero h1 {
@@ -93,8 +88,7 @@
 .hero-descricao {
   /* A descrição fica mais estreita que o título para limitar o comprimento das linhas. */
   max-width: min(42vw, 590px);
-  /* Deixa 25px acima, centraliza nas laterais e zera a margem inferior. */
-  margin: 25px auto 0;
+  margin-inline: auto;
   /* A cor do texto deixa passar um pouco do fundo, pois a opacidade é de 78%. */
   color: rgba(40, 51, 44, 0.78);
   /* Limita o tamanho da descrição entre 1 e 1,2 vezes a fonte raiz. */
@@ -114,8 +108,6 @@
   justify-content: center;
   /* Só cria espaço entre itens, sem margem nas extremidades. */
   gap: 14px;
-  /* Separa a chamada do fim da descrição. */
-  margin-top: 29px;
 }
 
 .btn-primario {
@@ -260,15 +252,9 @@
   .hero-descricao {
     /* O parágrafo pode ocupar até 34 vezes o tamanho da fonte raiz. */
     max-width: 34rem;
-    margin-top: 1rem;
     font-size: clamp(1rem, 2.5vw, 1.2rem);
     /* Pede ao navegador que evite quebras pouco naturais, como uma palavra isolada no fim. */
     text-wrap: pretty;
-  }
-
-  .hero-acoes {
-    /* Reduz o espaço antes da ação em telas compactas. */
-    margin-top: 1.5rem;
   }
 }
 

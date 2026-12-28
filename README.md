@@ -1,14 +1,14 @@
 # TiConto
 
-O TiConto convida crianças de 6 a 9 anos a imaginar histórias inspiradas nas culturas afro-brasileiras e indígenas. Na página inicial, elas podem abrir um caderno animado, escolher com quem criar e selecionar uma de quatro aventuras ilustradas.
+O TiConto convida crianças de 6 a 9 anos a imaginar histórias inspiradas nas culturas afro-brasileiras e indígenas. Na página inicial, elas podem escolher com quem criar e selecionar uma de quatro aventuras ilustradas.
 
 **Estado atual** — A página registra as escolhas na URL. O editor de histórias, a geração de ilustrações e o compartilhamento ainda não estão disponíveis. Os links **Sobre**, **Contato** e **Login** apontam para páginas que ainda não fazem parte do projeto.
 
 ## Como executar
 
-Abra [index.html](index.html) em um navegador moderno com JavaScript ativado. O projeto usa HTML, CSS e JavaScript puro, sem instalação de pacotes ou compilação. A fonte Schoolbell vem do Google Fonts e precisa de internet para o primeiro carregamento.
+O projeto usa HTML, CSS e JavaScript puro, sem instalação de pacotes ou compilação. A fonte Schoolbell vem do Google Fonts e precisa de internet para o primeiro carregamento.
 
-Se preferir usar um servidor local, execute este comando na raiz do projeto com Python 3 instalado.
+Para testar a seleção de modos e histórias, use um servidor local. Abra o terminal na raiz do projeto e execute o comando abaixo com Python 3 instalado.
 
 ```powershell
 python -m http.server 5500 --bind 127.0.0.1
@@ -20,8 +20,7 @@ Abra [a página inicial](http://127.0.0.1:5500/). Para encerrar o servidor, pres
 
 | Seção | Como funciona |
 | --- | --- |
-| Início (`#inicio`) | O vídeo apresenta os personagens. O botão **Criar uma história!** e o link **Como funciona** levam ao caderno. |
-| Caderno (`#como-funciona`) | Ao rolar a página, o caderno se abre e revela as crianças e a arara. |
+| Início (`#inicio`) | O vídeo apresenta os personagens. O botão **Criar uma história!** e o link **Como funciona** levam à escolha do modo. |
 | Modo de criação (`#escolha-historia`) | Os cartões oferecem **Sozinho**, **Em dupla** e **Em grupo**. |
 | Histórias (`#historias`) | Cada livro reúne capa, título e resumo. A seleção destaca a capa e confirma a escolha. |
 
@@ -35,26 +34,16 @@ Os arquivos têm comentários em português. Comece pelo [HTML da página](index
 
 | Arquivos | O que procurar |
 | --- | --- |
-| [style.css](style.css) e [css/base.css](css/base.css) | Importações, paleta, tipografia, curvas entre seções e preferência por menos movimento. |
+| [style.css](style.css) e [css/base.css](css/base.css) | Importações, paleta, tipografia, curva acima do catálogo e preferência por menos movimento. |
 | [css/cabecalho.css](css/cabecalho.css) e [css/hero.css](css/hero.css) | Navegação, vídeo, posicionamento dos textos e adaptação a telas pequenas. |
-| [css/caderno.css](css/caderno.css) e [js/caderno.js](js/caderno.js) | Dimensões do Canvas, rolagem, desenho das páginas e movimento dos personagens. |
-| [css/modos-criacao.css](css/modos-criacao.css) e [js/modos-criacao.js](js/modos-criacao.js) | Recorte das três ilustrações, seleção do modo e histórico de navegação. |
+| [css/modos-criacao.css](css/modos-criacao.css) e [js/modos-criacao.js](js/modos-criacao.js) | Ilustrações individuais dos cartões, seleção do modo e histórico de navegação. |
 | [css/historias.css](css/historias.css) e [js/historias.js](js/historias.js) | Catálogo, cópia do modelo HTML de cada livro, destaque da capa e confirmação da escolha. |
 
-### Como funciona a animação
+### Imagens e vídeo
 
-1. `verificarPosicao()` inicia a animação depois que a página sai do topo e pelo menos 80% da altura do Canvas fica visível. Ao voltar ao topo ou tirar o Canvas inteiro da tela, a cena reinicia.
-2. `animar()` calcula o tempo em segundos e solicita o próximo quadro com `requestAnimationFrame`. A velocidade da rolagem não determina a velocidade da abertura.
-3. `desenharCena()` desenha a sombra, a luz, os personagens e o caderno nessa ordem. `criarProjecao()` converte a inclinação e a curvatura de cada folha em coordenadas na tela.
-4. `redimensionar()` ajusta a resolução interna à área definida pelo CSS e à densidade da tela. O desenho usa uma grade de 840 × 528 unidades.
-
-| Ajuste | Variáveis |
-| --- | --- |
-| Ritmo geral em JavaScript | `velocidade` vale `1`. Com `0.5`, a cena leva o dobro do tempo. |
-| Abertura e personagens em JavaScript | `inicioAbertura` e `inicioPersonagens` definem os instantes de entrada em segundos. `velocidadeAbertura` altera só o ritmo do livro após o início da abertura. |
-| Tamanho e posição no CSS | `--largura-maxima` limita a largura. `--deslocamento-x` e `--deslocamento-y` movem o desenho. `--elevacao` desloca o conjunto com a frase. |
-
-A [demonstração independente](ticonto-animacao.html) reúne HTML, CSS, JavaScript e imagem incorporada em um único arquivo. Ela usa um limite de 30% da seção visível. Para alterar a página inicial, edite os arquivos separados indicados na tabela. A imagem da página fica em [assets/criancas-e-arara.webp](assets/criancas-e-arara.webp).
+- O cabeçalho usa [logo-site.png](assets/logo-site.png). O vídeo [hero.mp4](assets/hero.mp4) toca em loop e sem som. A página oculta o vídeo quando o navegador indica preferência por movimento reduzido.
+- Cada modo usa um PNG de [capas-quantas-pessoas](assets/capas-quantas-pessoas). Os arquivos são `uma-pessoa.png`, `duas-pessoa.png` e `quatro-pessoa.png`, respectivamente para **Sozinho**, **Em dupla** e **Em grupo**. Ajuste o tamanho de cada ilustração em [modos-criacao.css](css/modos-criacao.css).
+- As quatro capas ficam em [assets/capas](assets/capas). O catálogo associa cada imagem ao título e ao resumo da história.
 
 ### Como adicionar uma aventura
 
@@ -74,6 +63,6 @@ Use um `id` único e mantenha-o estável ao renomear a história para preservar 
 ## Verificação manual
 
 - Teste a página em computador e celular. A grade de livros passa de quatro para duas colunas em até `60rem` e para uma em até `34rem`. Os modos ficam em uma coluna em até `48rem`.
-- Entre na seção do caderno, volte ao topo e desça novamente. Com a redução de movimento ativada no sistema, confira se o caderno aparece aberto e o vídeo fica oculto.
+- Confira se **Criar uma história!** e **Como funciona** levam aos três cartões ilustrados.
 - Use `Tab` e `Enter` para escolher um modo e um livro. Teste também a ordem inversa.
 - Recarregue a página após a seleção e use voltar e avançar para conferir a URL e os destaques dos cartões.

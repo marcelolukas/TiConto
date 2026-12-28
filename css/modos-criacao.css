@@ -1,7 +1,5 @@
 /* A seção herda a fonte Schoolbell e a paleta do site. */
 .modos-criacao {
-  /* A cor do céu também preenche a colina que aparece antes da seção. */
-  --fundo-secao: #49afff;
   /* Define espaço interno na vertical com limites e reserva 5% nas laterais. */
   padding: clamp(3rem, 7vw, 6rem) 5%;
   /* Substitui apenas o recuo inferior para acomodar a curva da seção de histórias. */
@@ -43,7 +41,7 @@
   border: 4px solid var(--branco);
   /* Cada classe de modo fornece a própria cor para esta mesma regra. */
   background: var(--cor-card);
-  color: var(--branco);
+  color: black;
   /* Remove o sublinhado padrão do link sem limitar a área clicável. */
   text-decoration: none;
 }
@@ -58,42 +56,36 @@
   /* O tom vermelho pertence apenas à dupla. Os outros estilos vêm de .modo. */
   --cor-card: #d3263e;
 }
-
-.modo-grupo {
-  /* O verde identifica a opção de grupo. */
-  --cor-card: #057835;
+.modo-grupo{
+    --cor-card: #07A114;
+    container-type: inline-size;
 }
 
-/* As três cenas compartilham um PNG transparente de 2172 × 724.
-   Cada cartão mostra apenas a faixa correspondente à sua ilustração. */
 .modo-ilustracao {
   /* A área da imagem acompanha a largura interna do cartão até o limite da linha seguinte. */
   width: 100%;
   max-width: 18rem;
   /* Mantém a janela de exibição proporcional ao trecho da imagem que queremos mostrar. */
   aspect-ratio: 784 / 724;
-  /* Depois da barra, auto 100% ajusta o PNG pela altura e mantém a proporção original. */
-  /* A largura excedente contém os outros personagens e fica fora da janela visível. */
-  background: url("../assets/modos-criacao.png") no-repeat left center / auto 100%;
 }
 
 .modo-sozinho .modo-ilustracao {
-  /* O percentual desloca a imagem em relação à diferença entre a largura da caixa e a do PNG. */
-  background-position-x: -4%;
-  /* Recorta 8% à direita para ocultar a cena vizinha sem mudar o tamanho da caixa. */
-  clip-path: inset(0 8% 0 0);
+  background: url("../assets/capas-quantas-pessoas/uma-pessoa.png")
+    no-repeat center / contain;
 }
 
 .modo-dupla .modo-ilustracao {
-  /* Desloca o fundo até enquadrar a dupla na parte central do arquivo. */
-  background-position-x: 46.2%;
-  /* O recorte menor mantém os dois personagens completos. */
-  clip-path: inset(0 4% 0 0);
+  background: url("../assets/capas-quantas-pessoas/duas-pessoa.png")
+    no-repeat center / contain;
 }
 
 .modo-grupo .modo-ilustracao {
-  /* Alinha a extremidade direita do PNG para revelar a última ilustração. */
-  background-position-x: right;
+  /* Aproveita o espaço lateral do cartão sem deslocar o título. */
+  width: calc(100% + 1.5rem);
+  max-width: 22rem;
+  height: calc(min(100cqw, 18rem) * 724 / 784);
+  background: url("../assets/capas-quantas-pessoas/quatro-pessoa.png")
+    no-repeat center / contain;
 }
 
 .modo h3 {
@@ -129,6 +121,7 @@
   /* Mantém espaço para o aviso mesmo antes de existir uma escolha. */
   min-height: 1.5em;
   font-size: 1.25rem;
+  font-weight: 600;
 }
 
 /* O movimento é opcional e não muda a área ocupada pelos cartões. */
