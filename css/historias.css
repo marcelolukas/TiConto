@@ -1,78 +1,76 @@
-/* A fonte Schoolbell e as cores vêm dos estilos gerais do TiConto. */
+
+/* ========================================
+   SEÇÃO DE HISTÓRIAS
+======================================== */
+
 .historias {
-  /* Esta cor é compartilhada pela seção e pela curva que avança sobre a área azul. */
   --fundo-secao: #ffcf32;
-  /* A distância vertical varia com a largura da janela. As laterais usam 5% do contêiner. */
+
   padding: clamp(3rem, 6vw, 6rem) 5%;
   text-align: center;
 }
 
 .historias h2 {
-  /* O título cresce com a tela sem ultrapassar quatro vezes o tamanho da fonte raiz. */
   font-size: clamp(2.25rem, 5vw, 4rem);
   line-height: 1.1;
-  /* Equilibra a distribuição de palavras se o título precisar de mais de uma linha. */
   text-wrap: balance;
 }
 
 .historias-lista {
-  /* A grade distribui os botões que historias.js cria a partir do modelo. */
   display: grid;
-  /* Quatro colunas iguais podem encolher mesmo quando há palavras compridas. */
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  /* Separa linhas por 2,5rem e adapta o espaço entre colunas à largura da janela. */
+
   gap: 2.5rem clamp(1.25rem, 2.5vw, 2.25rem);
-  /* Limita o tamanho do conjunto em telas grandes. */
+
   max-width: 74rem;
-  /* O primeiro valor afasta a grade do título e auto centraliza o conjunto nas laterais. */
   margin: clamp(2rem, 4vw, 3.5rem) auto 0;
 }
 
-/* Capa e textos formam uma única área de seleção. */
+
+/* ========================================
+   LIVROS DO CATÁLOGO
+======================================== */
+
 .livro {
   display: flex;
-  /* Empilha capa, título e resumo na ordem do HTML. */
   flex-direction: column;
-  /* Centraliza os três elementos na horizontal. */
   align-items: center;
-  /* Remove a moldura e o fundo padrão do botão para destacar a própria capa. */
+
   border: 0;
   background: transparent;
+
   color: inherit;
-  /* Usa a tipografia herdada em vez da fonte padrão dos controles do navegador. */
   font: inherit;
-  /* Sinaliza que a superfície inteira pode ser clicada. */
+
   cursor: pointer;
-  /* Equilibra as quebras nas linhas de texto dos livros. */
   text-wrap: balance;
 }
 
 .livro-capa {
-  /* A imagem preenche a largura de uma coluna e a altura é calculada automaticamente. */
   width: 100%;
   height: auto;
-  /* Mantém o mesmo formato vertical para todos os livros, inclusive durante o carregamento. */
+
   aspect-ratio: 3 / 4;
-  /* Preserva as proporções da arte ao preencher a caixa, cortando eventuais sobras. */
   object-fit: cover;
-  /* Os cantos esquerdos são menos arredondados para sugerir a lombada. */
+
   border-radius: 6px 15px 15px 6px;
-  /* Três sombras sem desfoque representam a lateral, as folhas claras e a base colorida. */
-  box-shadow: -6px 0 var(--lombada), 0 4px var(--branco), -6px 7px var(--lombada);
+
+  box-shadow:
+    -6px 0 var(--lombada),
+    0 4px var(--branco),
+    -6px 7px var(--lombada);
 }
 
-/* As cores se repetem se novos livros entrarem no catálogo. */
-/* Com n começando em zero, 4n + 1 seleciona os livros 1, 5, 9 e assim por diante. */
+/* Cores das lombadas */
+
 .livro:nth-child(4n + 1) {
   --lombada: var(--vermelho-escuro);
 }
 
-/* A segunda posição de cada grupo recebe uma lombada verde. */
 .livro:nth-child(4n + 2) {
   --lombada: #006c47;
 }
 
-/* A terceira posição usa azul e a quarta usa violeta. */
 .livro:nth-child(4n + 3) {
   --lombada: #154ba8;
 }
@@ -82,71 +80,285 @@
 }
 
 .livro-titulo {
-  /* Define a distância até a capa acima e o resumo abaixo. */
   margin: 1.25rem 0 0.5rem;
-  /* A fonte do título varia entre 1,5rem e 2rem. */
+
   font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: 600;
-  /* Mantém próximas as linhas dos títulos compridos. */
   line-height: 1.15;
 }
 
 .livro-resumo,
 .historias-aviso {
-  /* Resumos e avisos usam a mesma escala de leitura. */
   font-size: clamp(1.125rem, 1.4vw, 1.25rem);
-  /* O fator 1,35 acompanha o tamanho da letra mesmo com zoom. */
   line-height: 1.35;
 }
 
 .historias-aviso {
   margin-top: 2rem;
-  /* Reserva ao menos uma linha para a confirmação antes de o usuário escolher. */
   min-height: 1.35em;
 }
 
-/* O atributo atualizado pelo JavaScript liga o contorno apenas na capa escolhida. */
-.livro[aria-pressed="true"] .livro-capa {
-  outline: 4px solid var(--verde-escuro);
-  /* Afasta o contorno da lombada sem mudar a largura da coluna. */
-  outline-offset: 7px;
+/* Acessibilidade pelo teclado */
+
+.livro:focus {
+  outline: none;
 }
 
-/* O foco de teclado envolve o botão inteiro e pode aparecer junto da seleção da capa. */
-.livro:focus-visible {
-  outline: 3px solid var(--verde-escuro);
-  outline-offset: 8px;
+.livro:focus-visible .livro-titulo {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
-/* Só ativa o movimento se o sistema não solicitar redução de animações. */
+
+/* ========================================
+   OVERLAY — ESCURECIMENTO DO FUNDO
+======================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  /* Escurecimento de 53% */
+  background-color: rgba(0, 0, 0, 0.53);
+
+  /* Desfoque do cenário */
+  backdrop-filter: blur(3px);
+
+  z-index: 1000;
+
+  /* Inicialmente invisível */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  /* Transição suave */
+  transition:
+    opacity 400ms ease,
+    visibility 400ms ease;
+}
+
+/* Overlay ativo */
+
+.overlay.ativo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Impede a rolagem com o card aberto */
+
+body.historia-aberta {
+  overflow: hidden;
+}
+
+
+/* ========================================
+   CARD EXPANDIDO
+======================================== */
+
+.historia-expandida {
+  position: fixed;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: min(500px, 90vw);
+  max-height: 90dvh;
+
+  background-color: #faf4e1;
+
+  border-radius: 20px;
+
+  overflow-y: auto;
+
+  z-index: 1001;
+}
+
+/* Esconde o card antes da seleção */
+
+.historia-expandida[hidden] {
+  display: none;
+}
+
+/* Capa expandida */
+
+.historia-expandida-capa {
+  display: block;
+
+  width: 100%;
+  height: 280px;
+
+  object-fit: cover;
+}
+
+/* Conteúdo do card */
+
+.historia-expandida-conteudo {
+  padding: 24px;
+  text-align: center;
+}
+
+.historia-expandida-titulo {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.historia-expandida-descricao {
+  font-size: 18px;
+  line-height: 1.5;
+
+  margin-bottom: 24px;
+}
+
+/* Botão de fechar */
+
+.historia-fechar {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: #faf4e1;
+  color: #111111;
+
+  font-size: 24px;
+
+  cursor: pointer;
+
+  z-index: 2;
+}
+
+.historia-fechar:hover {
+  background-color: #ffffff;
+}
+
+
+/* ========================================
+   ANIMAÇÃO DE EXPANSÃO DA CAPA
+======================================== */
+
+/* Duração e suavidade da expansão */
+
+::view-transition-group(capa-selecionada) {
+  animation-duration: 550ms;
+
+  animation-timing-function:
+    cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  z-index: 2;
+}
+
+/* Transição do cenário junto com o overlay */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+}
+
+/* Permite que os elementos continuem interativos */
+
+::view-transition {
+  pointer-events: none;
+}
+
+
+/* ========================================
+   ANIMAÇÃO DOS TEXTOS
+======================================== */
+
+.historia-expandida:not([hidden])
+.historia-expandida-conteudo {
+  animation: revelar-conteudo 400ms ease 350ms both;
+}
+
+@keyframes revelar-conteudo {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   ANIMAÇÃO AO PASSAR O MOUSE
+======================================== */
+
 @media (prefers-reduced-motion: no-preference) {
   .livro-capa {
-    /* Anima as mudanças de posição da imagem em 220 milissegundos. */
     transition: transform 220ms ease;
   }
 
-  /* :is agrupa os estados de ponteiro e foco. Ambos afetam apenas a capa dentro do botão. */
   .livro:is(:hover, :focus-visible) .livro-capa {
-    /* A imagem sobe 8px enquanto o título e o resumo permanecem no lugar. */
     transform: translateY(-8px);
   }
 }
 
-/* Duas colunas em tablets e uma em celulares estreitos. */
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .historia-expandida-conteudo {
+    animation: none !important;
+  }
+
+  .overlay {
+    transition: none;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
 @media (max-width: 60rem) {
   .historias-lista {
-    /* Cada linha passa a acomodar duas capas. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    /* Impede que as duas capas fiquem muito grandes no tablet. */
     max-width: 38rem;
   }
 }
 
 @media (max-width: 34rem) {
   .historias-lista {
-    /* Uma coluna ocupa toda a largura disponível da grade. */
     grid-template-columns: 1fr;
-    /* Limita o livro a 18rem para manter espaço lateral em celulares maiores. */
     max-width: 18rem;
+  }
+
+  .historia-expandida-capa {
+    height: 220px;
+  }
+
+  .historia-expandida-conteudo {
+    padding: 20px;
+  }
+
+  .historia-expandida-titulo {
+    font-size: 26px;
+  }
+
+  .historia-expandida-descricao {
+    font-size: 16px;
   }
 }
