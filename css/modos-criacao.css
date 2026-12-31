@@ -1,99 +1,246 @@
 .modos-criacao {
-  padding: clamp(3rem, 7vw, 6rem) 5%;
   padding-bottom: calc(var(--altura-colina) + 2rem);
   text-align: center;
 }
 
 .modos-criacao h2 {
-  font-size: clamp(2.25rem, 5vw, 4rem);
+  padding: clamp(2rem, 6vw, 6rem) 5% clamp(1rem, 3vw, 3.5rem);
+  background: white;
+  color: #242238;
+  font-size: clamp(1.875rem, 5vw, 4rem);
   line-height: 1.1;
   text-wrap: balance;
 }
 
-.modos-lista {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 2rem);
-  max-width: 72rem;
-  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+/* O recorte da curva se aplica apenas ao fundo branco. */
+.modos-cenario {
+  position: relative;
 }
 
+.modos-cenario::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 19%;
+  background: white;
+  clip-path: ellipse(96% 100% at 50% 0);
+}
+
+/* As patas acompanham a inclinação da curva, com as unhas sobre o azul. */
+.modos-cenario::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 21%;
+  width: min(19%, 20rem);
+  aspect-ratio: 1350 / 1165;
+  background: url("../assets/capas-quantas-pessoas/arara-sentada.png") center / contain no-repeat;
+  transform-origin: 50% 90%;
+  transform: rotate(6deg) scaleX(-1);
+  pointer-events: none;
+}
+
+/* A proporção original mantém a moldura inteira. Os textos em cqw
+   acompanham a largura do tablet, mesmo quando ele atinge o limite. */
+.modos-lista {
+  position: relative;
+  container-type: inline-size;
+  width: min(72%, 72rem);
+  aspect-ratio: 1670 / 942;
+  margin-inline: auto;
+  background: url("../assets/capas-quantas-pessoas/tablet.png") center / contain no-repeat;
+}
+
+/* Nas larguras intermediárias, o tablet aproveita o espaço à direita. */
+@media (min-width: 40rem) and (max-width: 77rem) {
+  .modos-lista {
+    width: clamp(72%, 55rem, 86%);
+    margin-right: clamp(0%, 50% - 27.5rem, 14%);
+  }
+
+  .modos-cenario::after {
+    bottom: 22.5%;
+  }
+}
+
+/* Em telas pequenas, a arara aparece acima da moldura para deixar
+   toda a largura disponível para os três modos. */
+@media (width < 40rem) {
+  .modos-cenario {
+    padding-top: 27vw;
+  }
+
+  .modos-cenario::before {
+    bottom: 66%;
+  }
+
+  .modos-cenario::after {
+    top: 0;
+    bottom: auto;
+    width: 35%;
+  }
+
+  .modos-lista {
+    width: 100%;
+  }
+}
+
+/* As três áreas vão do topo dos desenhos até o fim das descrições. */
 .modo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.25rem 1rem 2rem;
-  border-radius: 2.5rem 2rem 2.75rem 2rem;
-  border: 4px solid var(--branco);
-  background: var(--cor-card);
-  color: black;
+  position: absolute;
+  top: 19.3%;
+  height: 65.5%;
+  color: #242238;
   text-decoration: none;
+  border-radius: 1.5cqw;
 }
 
 .modo-sozinho {
-  --cor-card: #ffcb23;
-  color: var(--verde-escuro);
+  left: 14.7%;
+  width: 19.8%;
 }
 
 .modo-dupla {
-  --cor-card: #d3263e;
-}
-.modo-grupo {
-  --cor-card: #07a114;
-  container-type: inline-size;
+  left: 34.5%;
+  width: 25.7%;
 }
 
+.modo-grupo {
+  left: 60.2%;
+  width: 25.6%;
+}
+
+/* O branco cobre os desenhos do tablet, cujos traços diferem dos PNGs. */
 .modo-ilustracao {
-  width: 100%;
-  max-width: 18rem;
-  aspect-ratio: 784 / 724;
+  position: absolute;
+  inset: 0 1% 30%;
+}
+
+/* As duas camadas usam o mesmo arquivo e as mesmas coordenadas.
+   Assim, até os olhos e os detalhes do rosto ficam imóveis. */
+.modo-ilustracao::before,
+.modo-ilustracao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fefefe var(--desenho) no-repeat;
+}
+
+/* Só a base é convertida em traços pretos sobre branco. */
+.modo-ilustracao::before {
+  filter: grayscale(1) brightness(1.85) contrast(7);
+}
+
+/* A arte colorida original entra e sai apenas pela opacidade. */
+.modo-ilustracao::after {
+  opacity: 0;
+  transition: opacity 400ms ease-in-out;
 }
 
 .modo-sozinho .modo-ilustracao {
-  background: url("../assets/capas-quantas-pessoas/uma-pessoa.png") no-repeat
-    center / contain;
+  --desenho: url("../assets/capas-quantas-pessoas/sozinho.png") 43% 90% / 111% 92%;
 }
 
 .modo-dupla .modo-ilustracao {
-  background: url("../assets/capas-quantas-pessoas/duas-pessoa.png") no-repeat
-    center / contain;
+  --desenho: url("../assets/capas-quantas-pessoas/dupla.png") 67% 45% / auto 94.5%;
 }
 
-/* A ilustração do grupo pode ultrapassar a área do texto sem deslocar o título. */
 .modo-grupo .modo-ilustracao {
-  width: calc(100% + 1.5rem);
-  max-width: 22rem;
-  height: calc(min(100cqw, 18rem) * 724 / 784);
-  background: url("../assets/capas-quantas-pessoas/quatro-pessoa.png") no-repeat
-    center / contain;
+  right: 0;
+  --desenho: url("../assets/capas-quantas-pessoas/grupo.png") -34% 15% / auto 95%;
+  /* A borda direita da tela é inclinada. */
+  clip-path: polygon(0 0, 97% 0, 100% 37%, 100% 100%, 0 100%);
 }
 
 .modo h3 {
-  margin-block: 0.5rem;
-  font-size: clamp(2rem, 3.5vw, 3rem);
+  position: absolute;
+  top: 71%;
+  width: 100%;
+  font-size: 3.6cqw;
   line-height: 1.1;
 }
 
 .modo p {
-  font-weight: 600;
-  max-width: 15em;
-  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
-  line-height: 1.25;
+  position: absolute;
+  top: 82.5%;
+  width: 100%;
+  padding-inline: 2%;
+  font-size: 2.55cqw;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
-.modo:focus-visible,
-.modo[aria-current] {
+/* No celular, o branco continua cobrindo os desenhos originais.
+   As duas camadas encolhem juntas para abrir espaço para o texto. */
+@container (max-width: 34rem) {
+  .modo-ilustracao {
+    background: #fefefe;
+  }
+
+  .modo-ilustracao::before,
+  .modo-ilustracao::after {
+    bottom: 19%;
+    background-size: auto 100%;
+    background-position: center;
+  }
+
+  .modo-ilustracao::before {
+    filter: grayscale(1) brightness(1.4) contrast(3);
+  }
+
+  .modo-dupla .modo-ilustracao::before,
+  .modo-dupla .modo-ilustracao::after {
+    background-position: left center;
+  }
+
+  .modo-grupo .modo-ilustracao::before,
+  .modo-grupo .modo-ilustracao::after {
+    background-position: right center;
+  }
+
+  .modo h3 {
+    top: 57%;
+    font-size: 5cqw;
+  }
+
+  .modo p {
+    top: 74%;
+    font-size: 3.65cqw;
+    line-height: 1;
+  }
+}
+
+.modo:focus-visible {
   outline: 3px solid var(--verde-escuro);
-  outline-offset: 5px;
+}
+
+.modo[aria-current] h3 {
+  text-decoration: underline #ffb800;
+  text-underline-offset: 0.1em;
+}
+
+/* A seleção mantém a cor mesmo quando o ponteiro ou o foco sai do link. */
+.modo[aria-current] .modo-ilustracao::after,
+.modo:focus-visible .modo-ilustracao::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .modo:hover .modo-ilustracao::after {
+    opacity: 1;
+  }
+
+  .modos-lista:has(.modo:hover) .modo:not(:hover, [aria-current]) .modo-ilustracao::after {
+    opacity: 0;
+  }
 }
 
 .modo-confirmacao {
-  margin-top: 1.75rem;
-  min-height: 1.5em;
-  font-size: 28px;
+  margin-top: 1rem;
+  min-height: 2.5em;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
   font-weight: 600;
-  padding: 20px;
+  padding-inline: 5%;
+  text-wrap: balance;
 }
 
 .modo-confirmacao span {
@@ -110,21 +257,4 @@
 
 .modo-confirmacao[data-modo="grupo"] span {
   color: #07a114;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .modo {
-    transition: transform 220ms ease;
-  }
-
-  .modo:is(:hover, :focus-visible) {
-    transform: translateY(-6px);
-  }
-}
-
-@media (max-width: 48rem) {
-  .modos-lista {
-    grid-template-columns: 1fr;
-    max-width: 24rem;
-    gap: 1.5rem;
-  }
 }

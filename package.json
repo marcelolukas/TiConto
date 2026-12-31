@@ -1,0 +1,13 @@
+{
+  "name": "ticonto",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file=.env servidor.mjs",
+    "local": "node --env-file=.env servidor.mjs --local",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "node-llama-cpp": "3.22.5"
+  }
+}

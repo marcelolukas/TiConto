@@ -4,34 +4,12 @@
 @import url("css/hero.css");
 @import url("css/modos-criacao.css");
 @import url("css/historias.css");
+@import url("css/rodape.css");
 
 .modos-criacao {
   --altura-colina: clamp(28px, 5vw, 72px);
   position: relative;
-  background-color: #65BAFA;
-}
-
-.historias {
-  --altura-colina: clamp(28px, 5vw, 72px);
-  position: relative;
-  background-color: #FFCB23;
-}
-
-.historias::before {
-  content: "";
-  position: absolute;
-  /* A sobreposição de 1px evita uma fresta entre as seções. */
-  bottom: calc(100% - 1px);
-  left: 0;
-  width: 100%;
-  height: var(--altura-colina);
-  background-color: var(--fundo-secao);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q210 -22 475 36 T975 38 T1440 29 V80 H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  pointer-events: none;
-}
-
-.historias::before {
-  transform: scaleX(-1);
+  background-color: #57B1FA;
 }
 
 .modos-criacao h2,

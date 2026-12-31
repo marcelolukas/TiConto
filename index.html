@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css" />
   <!-- O catálogo consulta o modo selecionado na inicialização. Carregue modos-criacao.js primeiro. -->
   <script src="js/modos-criacao.js" defer></script>
+  <script src="js/catalogo.js" defer></script>
   <script src="js/historias.js" defer></script>
 </head>
 
@@ -58,31 +59,45 @@
     <section class="modos-criacao" id="escolha-historia" aria-labelledby="titulo-modos">
       <h2 id="titulo-modos">Quantas pessoas vão criar essa história?</h2>
 
-      <div class="modos-lista">
-        <!-- Os valores de ?modo correspondem às chaves de mensagens em modos-criacao.js. -->
-        <a class="modo modo-sozinho" href="?modo=sozinho#escolha-historia">
-          <span class="modo-ilustracao" aria-hidden="true"></span>
-          <h3>Sozinho</h3>
-          <p>Apenas você decide o que acontece depois!</p>
-        </a>
+      <div class="modos-cenario">
+        <!-- Cada link inclui o desenho e o texto dentro da tela do tablet. -->
+        <div class="modos-lista">
+          <!-- Os valores de ?modo correspondem às chaves de mensagens em modos-criacao.js. -->
+          <a class="modo modo-sozinho" href="?modo=sozinho#escolha-historia">
+            <span class="modo-ilustracao" aria-hidden="true"></span>
+            <h3>Sozinho</h3>
+            <p>Você cria a história!</p>
+          </a>
 
-        <a class="modo modo-dupla" href="?modo=dupla#escolha-historia">
-          <span class="modo-ilustracao" aria-hidden="true"></span>
-          <h3>Em dupla</h3>
-          <p>Duas imaginações criando uma única história!</p>
-        </a>
+          <a class="modo modo-dupla" href="?modo=dupla#escolha-historia">
+            <span class="modo-ilustracao" aria-hidden="true"></span>
+            <h3>Em dupla</h3>
+            <p>Dois autores, um conto!</p>
+          </a>
 
-        <a class="modo modo-grupo" href="?modo=grupo#escolha-historia">
-          <span class="modo-ilustracao" aria-hidden="true"></span>
-          <h3>Em grupo</h3>
-          <p>Cada pessoa contribui com uma parte da história!</p>
-        </a>
+          <a class="modo modo-grupo" href="?modo=grupo#escolha-historia">
+            <span class="modo-ilustracao" aria-hidden="true"></span>
+            <h3>Em grupo</h3>
+            <p>Cada um cria uma parte!</p>
+          </a>
+        </div>
       </div>
       <p class="modo-confirmacao" role="status"></p>
     </section>
 
     <section class="historias" id="historias" aria-labelledby="titulo-historias">
-      <h2 id="titulo-historias">Qual será a nossa aventura?</h2>
+      <header class="historias-cabecalho">
+        <svg class="historias-icone" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="32" fill="#3896e1" />
+          <path fill="#24304b" d="M9 22h46v26H38l-6 3-6-3H9z" />
+          <path fill="#ffcf32" d="M12 18q10-4 20 3v26q-9-6-20-3z" />
+          <path fill="#fff" d="M52 18q-10-4-20 3v26q9-6 20-3z" />
+          <path fill="#f45247" d="M18 17h6v16l-3-3-3 3z" />
+          <path fill="#ffcf32" d="M43 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
+        </svg>
+        <h2 id="titulo-historias">Qual será a nossa aventura?</h2>
+        <p>Escolha uma capa para descobrir como a história começa. O que acontece depois é com você!</p>
+      </header>
       <div class="historias-lista"></div>
       <p class="historias-aviso" role="status"></p>
     </section>
@@ -97,6 +112,22 @@
     </template>
 
   </main>
+
+  <footer class="rodape">
+    <a class="rodape-inicio" href="#inicio" aria-label="TiConto — voltar ao início">
+      <img src="assets/logo-site.png" alt="TiConto" width="2083" height="755" />
+    </a>
+    <p class="rodape-credito">
+      <svg viewBox="0 0 32 29" aria-hidden="true">
+        <path fill="#ff6839" d="M16 28C11 25 0 18 0 9 0 0 10-3 16 4 22-3 32 0 32 9c0 9-11 16-16 19Z"/>
+        <path fill="#ef4925" d="M20 1C30 5 27 19 16 28 21 25 32 18 32 9 32 2 26-1 20 1Z"/>
+      </svg>
+      <span>O TiConto é um projeto do <strong>NEABI</strong> da UTFPR de Cornélio Procópio.</span>
+    </p>
+    <img class="rodape-utfpr" src="assets/utfpr-cp.png" width="842" height="589"
+      alt="Universidade Tecnológica Federal do Paraná — Campus Cornélio Procópio" />
+  </footer>
+
   <div class="overlay" id="overlay"></div>
 
   <article class="historia-expandida" id="historia-expandida" hidden>
@@ -113,9 +144,9 @@
 
       <p class="historia-expandida-descricao"></p>
 
-      <button class="btn-primario" type="button">
+      <a class="btn-primario" href="historia.html">
         Começar a história!
-      </button>
+      </a>
 
     </div>
 

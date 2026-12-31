@@ -3,7 +3,7 @@ const confirmacaoModo = document.querySelector(".modo-confirmacao");
 
 // Estas mensagens usam innerHTML. Mantenha aqui apenas conteúdo confiável.
 const mensagens = {
-  sozinho: "Só <span>você</span> vai decidir o que acontece depois!",
+  sozinho: "",
   dupla: "<span>Cada um de vocês</span> vai criar um pedacinho da história!",
   grupo: "<span>Cada pessoa</span> terá sua vez de continuar a história!",
 };

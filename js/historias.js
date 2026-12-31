@@ -1,37 +1,3 @@
-
-const historias = [
-  {
-    id: "receitas",
-    titulo: "As receitas de Vó Benedita",
-    capa: "assets/capas/as-receitas-de-vo-benedita.png",
-    resumo:
-      "Dandara encontra um antigo caderno de receitas. Que histórias ele guarda?",
-    descricao:
-      "Em uma manhã de domingo, Dandara descobre que as receitas de sua avó guardam lembranças de muitas gerações. Entre sabores, temperos e histórias, uma nova aventura está prestes a começar.",
-  },
-  {
-    id: "boto",
-    titulo: "O segredo do boto",
-    capa: "assets/capas/boto.png",
-    resumo:
-      "Um boto cor-de-rosa chama Iara para um passeio. Aonde ele vai levá-la?",
-  },
-  {
-    id: "estrela",
-    titulo: "Uma estrela no bolso",
-    capa: "assets/capas/estrela.png",
-    resumo:
-      "Uma estrelinha caiu no quintal de Bento. Como levá-la de volta ao céu?",
-  },
-  {
-    id: "arara",
-    titulo: "A carta da arara",
-    capa: "assets/capas/arara.png",
-    resumo:
-      "A arara trouxe uma carta sem nome. Dentro dela, um mapa de quê?",
-  },
-];
-
 // Elementos do catálogo de histórias
 const listaLivros = document.querySelector(".historias-lista");
 const modeloLivro = document.querySelector("#modelo-livro");
@@ -48,8 +14,7 @@ const botaoFechar = document.querySelector(".historia-fechar");
 
 // Variáveis de controle
 let historiaPendente = null;
-let capaSelecionada = null;
-let transicaoEmAndamento = false;
+let livroSelecionado = null;
 
 
 // ========================================
@@ -98,16 +63,13 @@ function atualizarSelecaoHistoria() {
     livro.setAttribute("aria-pressed", String(selecionado));
   }
 
-  avisoHistoria.textContent =
-    escolhida && modo
-      ? `“${escolhida.titulo}” · ${modo.textContent}.`
-      : "";
+  avisoHistoria.textContent = "";
 }
 
 
 function escolherHistoria(historia) {
   // Impede novos cliques durante a animação
-  if (transicaoEmAndamento) return;
+  if (!cardHistoria.hidden) return;
 
   // Verifica se o modo de criação foi selecionado
   if (!listaModos.querySelector("[aria-current]")) {
@@ -138,129 +100,38 @@ function escolherHistoria(historia) {
 }
 
 
-// ========================================
-// VIEW TRANSITIONS API
-// ========================================
+// A capa continua no catálogo. Apenas o painel se move a partir do livro.
+function abrirHistoria(historia) {
+  livroSelecionado = listaLivros.querySelector('[data-historia="' + historia.id + '"]');
+  if (!livroSelecionado) return;
 
-async function executarTransicao(alteracao) {
-  const movimentoReduzido = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  const livro = livroSelecionado.getBoundingClientRect();
+  const x = livro.left + livro.width / 2 - window.innerWidth / 2;
+  const y = livro.top + livro.height / 2 - window.innerHeight / 2;
+  cardHistoria.style.setProperty("--origem-x", x + "px");
+  cardHistoria.style.setProperty("--origem-y", y + "px");
 
-  // Verifica se o navegador suporta a API
-  if (document.startViewTransition && !movimentoReduzido) {
-    const transicao = document.startViewTransition(alteracao);
-
-    await transicao.finished;
-  } else {
-    // Executa normalmente caso não exista suporte
-    alteracao();
-  }
-}
-
-
-// ========================================
-// ABRIR CARD DA HISTÓRIA
-// ========================================
-
-async function abrirHistoria(historia) {
-  if (transicaoEmAndamento || !cardHistoria.hidden) return;
-
-  // Localiza a capa original no catálogo
-  capaSelecionada = listaLivros.querySelector(
-    `[data-historia="${historia.id}"] .livro-capa`
-  );
-
-  if (!capaSelecionada) return;
-
-  transicaoEmAndamento = true;
-
-  // Preenche o card com os dados da história
   capaExpandida.src = historia.capa;
-
+  cardHistoria.querySelector(".btn-primario").href = "historia.html" + location.search;
   tituloExpandido.textContent = historia.titulo;
+  descricaoExpandida.textContent = historia.descricao || historia.resumo;
 
-  descricaoExpandida.textContent =
-    historia.descricao || historia.resumo;
-
-  // Identifica a capa que será animada
-  capaSelecionada.style.viewTransitionName =
-    "capa-selecionada";
-
-  try {
-    await executarTransicao(() => {
-      // Remove a identificação da capa original
-      // sem esconder a imagem
-      capaSelecionada.style.viewTransitionName = "none";
-
-      // Transfere a identificação para a capa expandida
-      capaExpandida.style.viewTransitionName =
-        "capa-selecionada";
-
-      // Exibe o card
-      cardHistoria.hidden = false;
-
-      // Escurece o fundo
-      overlay.classList.add("ativo");
-
-      // Impede a rolagem da página
-      document.body.classList.add("historia-aberta");
-    });
-  } finally {
-    transicaoEmAndamento = false;
-  }
-
+  cardHistoria.hidden = false;
+  cardHistoria.scrollTop = 0;
+  overlay.classList.add("ativo");
+  document.body.classList.add("historia-aberta");
   botaoFechar.focus({ preventScroll: true });
 }
 
+function fecharHistoria() {
+  if (cardHistoria.hidden) return;
 
-// ========================================
-// FECHAR CARD DA HISTÓRIA
-// ========================================
-
-async function fecharHistoria() {
-  if (
-    transicaoEmAndamento ||
-    cardHistoria.hidden ||
-    !capaSelecionada
-  ) {
-    return;
-  }
-
-  transicaoEmAndamento = true;
-
-  try {
-    await executarTransicao(() => {
-      // Esconde o card expandido
-      cardHistoria.hidden = true;
-
-      // Remove a identificação da capa expandida
-      capaExpandida.style.viewTransitionName = "none";
-
-      // Devolve a animação para a capa original
-      capaSelecionada.style.viewTransitionName =
-        "capa-selecionada";
-
-      // Remove o escurecimento
-      overlay.classList.remove("ativo");
-
-      // Libera a rolagem da página
-      document.body.classList.remove("historia-aberta");
-    });
-  } finally {
-    transicaoEmAndamento = false;
-
-    capaSelecionada.style.viewTransitionName = "none";
-  }
-
-  // Devolve o foco ao livro selecionado
-  capaSelecionada.closest(".livro").focus({
-    preventScroll: true,
-  });
-
-  capaSelecionada = null;
+  cardHistoria.hidden = true;
+  overlay.classList.remove("ativo");
+  document.body.classList.remove("historia-aberta");
+  livroSelecionado.focus({ preventScroll: true });
+  livroSelecionado = null;
 }
-
 
 // ========================================
 // EVENTOS

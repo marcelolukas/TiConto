@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hora da história | TiConto</title>
+  <link rel="stylesheet" href="css/leitura.css" />
+  <script src="js/catalogo.js" defer></script>
+  <script src="js/leitura.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="voltar" href="index.html#historias"><span aria-hidden="true">←</span> Histórias</a>
+    <a href="index.html" aria-label="TiConto — início"><img class="marca" src="assets/logo-site.png" alt="TiConto" /></a>
+    <button class="ouvir" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/>
+      </svg>
+      <span>Ouvir</span>
+    </button>
+  </header>
+  <main>
+    <article class="livro" aria-labelledby="titulo">
+      <div class="ilustracao">
+        <img class="capa" alt="" />
+        <span class="modo"></span>
+      </div>
+      <div class="folha">
+        <div class="paginacao">
+          <button class="anterior" type="button" aria-label="Página anterior">←</button>
+          <span class="numero"></span>
+          <button class="proxima" type="button" aria-label="Próxima página">→</button>
+          <span class="fita" aria-hidden="true">★</span>
+        </div>
+        <h1 id="titulo" tabindex="-1"></h1>
+        <div class="texto">
+          <p class="inicio-historia"></p>
+          <div class="continuacoes" aria-live="polite"></div>
+        </div>
+        <form class="escrita">
+          <p class="estado-ia" role="status"></p>
+          <button class="tentar-ia" type="button" hidden>Tentar novamente</button>
+          <p class="vez"></p>
+          <div class="progresso-area">
+            <label for="progresso">Progresso da aventura</label>
+            <progress id="progresso" max="5" value="0"></progress>
+            <span class="contador-progresso"></span>
+          </div>
+          <p class="pergunta-ia" id="pergunta-ia"></p>
+          <label for="mensagem">Como sua ideia continua a história?</label>
+          <textarea id="mensagem" rows="3" maxlength="1200" aria-describedby="nota-ia" placeholder="Escreva aqui a continuação da história..." required></textarea>
+          <p id="nota-ia">Ao enviar, a Maritaca IA recebe sua ideia e trechos da história. Não escreva dados pessoais.</p>
+          <div class="acoes acoes-enviar">
+            <button class="enviar" type="submit">Continuar história <span aria-hidden="true">➜</span></button>
+          </div>
+        </form>
+        <div class="acoes fim" hidden>
+          <button class="recomecar" type="button">Começar de novo</button>
+          <a class="outra-historia" href="index.html#historias">Outra história</a>
+        </div>
+      </div>
+    </article>
+    <p role="status" class="aviso"></p>
+  </main>
+</body>
+</html>
