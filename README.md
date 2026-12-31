@@ -1,130 +1,142 @@
 # TiConto
 
-O TiConto convida crianças de 6 a 9 anos a imaginar histórias inspiradas nas culturas afro-brasileiras e indígenas. Na página inicial, elas podem escolher com quem criar e selecionar uma de seis aventuras ilustradas.
+O **TiConto** é um projeto do NEABI da UTFPR, Campus Cornélio Procópio. Crianças de 6 a 9 anos criam histórias a partir de seis aventuras ilustradas inspiradas nas culturas afro-brasileiras e indígenas.
 
-A página registra a aventura e o modo na URL. Os participantes escrevem suas próprias continuações com a ajuda da Maritaca AI. A geração de ilustrações e o compartilhamento ainda não estão disponíveis. Os links **Sobre**, **Contato** e **Login** apontam para páginas que ainda não fazem parte do projeto.
+Cada participante escreve uma ideia com suas próprias palavras. A IA incorpora essa ideia à narrativa e faz uma pergunta aberta para o próximo turno. Na quinta contribuição, a IA escreve o desfecho e o livro exibe a história completa.
 
-## Como executar
+## Executar no computador
 
-Use Node.js 22 ou superior. Na raiz do projeto, copie `.env.example` para `.env` e preencha sua chave da API da Maritaca:
-
-```env
-MARITACA_API_KEY=sua_chave_aqui
-```
-
-Obtenha a chave na sua conta da Maritaca AI. Não a compartilhe nem a coloque em arquivos HTML ou JavaScript do navegador. O arquivo `.env` é ignorado pelo Git.
-
-O arquivo `.env.example` é apenas um modelo e deixa `MARITACA_API_KEY` vazio de propósito. O servidor carrega a chave de `.env`. No Windows, uma variável `MARITACA_API_KEY` já definida no ambiente do processo tem prioridade sobre o valor do arquivo. Se houver uma chave antiga no PowerShell atual, remova-a apenas dessa sessão antes de iniciar:
-
-`Remove-Item Env:MARITACA_API_KEY -ErrorAction SilentlyContinue`
-
-Depois de editar `.env`, reinicie o servidor para carregar a alteração. Se a interface disser que a chave é inválida e o terminal registrar HTTP 401, a Maritaca rejeitou a credencial enviada: confirme que copiou a chave completa e ativa, não o nome ou uma versão mascarada. Nunca cole chaves em issues, capturas de tela ou no repositório.
-
-Instale as dependências uma vez e inicie o servidor:
+Use **Node.js 22 ou superior** e npm. Os comandos abaixo são para PowerShell, na pasta que contém `package.json`. Em outros terminais, use `npm` no lugar de `npm.cmd` e copie [.env.example](.env.example) para `.env` se o arquivo ainda não existir.
 
 ```powershell
-npm.cmd ci --ignore-scripts
+node --version
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Os dois comandos de inicialização precisam do arquivo `.env`. Escolha um dos provedores abaixo e execute apenas um servidor por vez.
+
+### Maritaca AI (padrão)
+
+1. Obtenha uma chave na [plataforma da Maritaca](https://chat.maritaca.ai/).
+2. No arquivo `.env`, preencha `MARITACA_API_KEY` com a chave completa. Guarde a chave apenas no servidor. O Git ignora esse arquivo.
+3. Execute o comando a seguir. O modo Maritaca usa o `fetch` do Node.js e dispensa a instalação do modelo local.
+
+```powershell
 npm.cmd start
 ```
 
-Abra [o TiConto com IA](http://127.0.0.1:3210/). Para encerrar o servidor, pressione `Ctrl+C`. Nas próximas execuções basta usar `npm.cmd start`. Se preferir o Live Server na porta 5500, mantenha o servidor em execução na porta 3210.
+Abra [o TiConto](http://127.0.0.1:3210/) e confira o [provedor ativo](http://127.0.0.1:3210/api/provedor). A geração pela [API de chat da Maritaca](https://docs.maritaca.ai/api/pt/completion) pode consumir créditos da conta. Para parar o servidor, use `Ctrl+C`. Reinicie depois de editar o arquivo `.env`.
 
-O comando `npm.cmd start` usa a Maritaca AI (modelo `sabia-4`). A chave é lida somente pelo servidor. Para usar o modelo local em vez da API, execute `npm.cmd run local`; na primeira execução, [modelo.mjs](modelo.mjs) baixa o [Qwen2.5 1.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) de aproximadamente 1,1 GB e verifica o arquivo antes de guardá-lo em `~/.cache/ticonto`. A geração local usa a CPU por meio de [node-llama-cpp](https://node-llama-cpp.withcat.ai/guide/). A fonte Schoolbell vem do Google Fonts.
+### Modelo local (opcional)
 
-O provedor pode ser escolhido com `TICONTO_AI_PROVIDER=maritaca` ou `TICONTO_AI_PROVIDER=local`; o modelo e o endpoint da Maritaca podem ser definidos por `MARITACA_MODEL` e `MARITACA_API_URL`. Esses valores são opcionais e podem ser acrescentados ao `.env`.
+Para gerar as continuações na CPU do computador, sem chave da Maritaca, instale as dependências uma vez e inicie o modo local.
 
-Na leitura, a criança responde a uma pergunta aberta, e a IA incorpora a ideia ao próximo trecho e faz outra pergunta. A história avança por cinco contribuições; a última recebe um desfecho sem nova pergunta. Em dupla, os turnos alternam entre duas pessoas; em grupo, são numerados em sequência. O histórico e as configurações canônicas da aventura são reunidos no servidor a cada pedido. O formato JSON da resposta é validado antes de chegar ao navegador; respostas estruturadas em bloco Markdown também são aceitas.
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run local
+```
 
-O [servidor](servidor.mjs) aceita uma geração por vez em `POST /api/continuar`. As contribuições ficam no `sessionStorage` da aba para preservar o rascunho e não são gravadas pelo servidor. A IA pode cometer erros e gerar conteúdo inadequado, mesmo com instruções para o público infantil. Revise o uso com um adulto. Este servidor é para uso local.
+Na primeira execução, o servidor baixa o [Qwen2.5 1.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) de aproximadamente 1,1 GB, verifica o arquivo e o guarda em `~/.cache/ticonto/qwen.gguf`. Aguarde o endereço aparecer no terminal e abra [o TiConto](http://127.0.0.1:3210/). Nas próximas execuções, basta usar `npm.cmd run local`.
 
-## Percurso pela página
+### Configuração
 
-| Seção | Como funciona |
-| --- | --- |
-| Início (`#inicio`) | O vídeo apresenta os personagens. O botão **Criar uma história!** e o link **Como funciona** levam à escolha do modo. |
-| Modo de criação (`#escolha-historia`) | **Sozinho**, **Em dupla** e **Em grupo** exibem mensagens próprias, com um trecho na cor do cartão. |
-| Histórias (`#historias`) | Cada livro mostra capa, título e resumo. Ao escolher um livro e um modo, a criança vê a apresentação ampliada da história. |
-| Leitura e escrita ([historia.html](historia.html)) | A pergunta aberta conduz a criação colaborativa. **Continuar história** envia a ideia ao servidor, que devolve um trecho e uma nova pergunta até o desfecho. Se a geração falhar, a contribuição fica preservada para tentar novamente. **Ouvir** usa a síntese de voz do navegador, quando disponível. |
+| Variável | Padrão | Uso |
+| --- | --- | --- |
+| `MARITACA_API_KEY` | Sem valor | Credencial necessária para gerar com a Maritaca. |
+| `TICONTO_AI_PROVIDER` | `maritaca` | Aceita `maritaca` ou `local`. O comando `npm.cmd run local` força a execução local. |
+| `MARITACA_MODEL` | `sabia-4` | Identificador do modelo de chat. |
+| `MARITACA_API_URL` | `https://chat.maritaca.ai/api/chat/completions` | Endereço que recebe a chave e o contexto. Use apenas um serviço de confiança. |
 
-Se a criança escolher o livro primeiro, a página guarda essa escolha em memória e leva o foco ao primeiro modo. Assim que a criança escolhe um modo, a apresentação do livro se abre sobre o catálogo.
+**Usando o Live Server** — Mantenha o servidor Node.js na porta 3210. A interface em `localhost:5500` ou `127.0.0.1:5500` encaminha os pedidos de IA para ele. Abrir o HTML diretamente pelo sistema de arquivos não inicia a API.
 
-Para fechar a apresentação, clique no **×**, pressione `Esc` ou clique fora do cartão. O foco volta ao livro escolhido.
+## Criar uma história
 
-Duplas e grupos compartilham o mesmo dispositivo. As setas permitem reler as páginas. A última página aceita novos trechos. **Finalizar história** inclui o último texto digitado, mostra a história inteira e limpa o rascunho da aventura e do modo atuais. **Começar de novo** ou recarregar após finalizar abre a história do zero.
+1. Clique em **Criar uma história!** e escolha **Sozinho**, **Em dupla** ou **Em grupo**. Duplas e grupos compartilham o mesmo dispositivo. A dupla alterna entre duas pessoas e o grupo segue a numeração dos turnos.
+2. Escolha uma capa e clique em **Começar a história!**. Se escolher a capa primeiro, a página pedirá o modo e abrirá a apresentação em seguida.
+3. Leia o início ou use **Ouvir**, quando o navegador oferecer síntese de voz. Responda à pergunta em até 1.200 caracteres e clique em **Continuar história**.
+4. Acompanhe a contribuição em roxo e a continuação da IA abaixo dela. As setas permitem reler trechos anteriores. Volte à última página para escrever.
+5. Após a quinta resposta, leia o texto completo. **Começar de novo** limpa aquela aventura no modo atual. **Outra história** volta ao catálogo.
 
-O navegador guarda as páginas e o rascunho em `sessionStorage`, separados por aventura e modo. Recarregar a aba mantém o texto. Fechar a aba pode apagá-lo.
+A aba guarda o rascunho, as contribuições e o desfecho em `sessionStorage`, separados por história e modo. Recarregar a página mantém a história, inclusive depois do final. Fechar a aba pode apagar o conteúdo. O link identifica a aventura e o modo, sem incluir o que os participantes escreveram.
 
-### Links e histórico
+### Aventuras disponíveis
 
-O parâmetro `modo` aceita `sozinho`, `dupla` ou `grupo`. Use um dos identificadores abaixo em `historia`.
+Com o servidor ligado, abra uma aventura diretamente pelos links abaixo. Para mudar o modo, use `modo=sozinho`, `modo=dupla` ou `modo=grupo` na URL.
 
 | História | Identificador |
 | --- | --- |
-| As receitas de Vó Benedita | `receitas` |
-| O segredo do boto | `boto` |
-| Uma estrela no bolso | `estrela` |
-| A carta da arara | `arara` |
-| O chamado do tambor | `tambor` |
-| O mapa das tranças | `trancas` |
+| [As receitas de Vó Benedita](http://127.0.0.1:3210/historia.html?modo=dupla&historia=receitas) | `receitas` |
+| [O segredo do boto](http://127.0.0.1:3210/historia.html?modo=sozinho&historia=boto) | `boto` |
+| [Uma estrela no bolso](http://127.0.0.1:3210/historia.html?modo=sozinho&historia=estrela) | `estrela` |
+| [A carta da arara](http://127.0.0.1:3210/historia.html?modo=sozinho&historia=arara) | `arara` |
+| [O chamado do tambor](http://127.0.0.1:3210/historia.html?modo=grupo&historia=tambor) | `tambor` |
+| [O mapa das tranças](http://127.0.0.1:3210/historia.html?modo=sozinho&historia=trancas) | `trancas` |
 
-[O mapa das tranças](historia.html?modo=sozinho&historia=trancas) é uma história original inspirada em *Betina*, de Nilma Lino Gomes, com ilustrações de Denise Nascimento, publicada pela Mazza Edições. A capa do TiConto foi criada para esta aventura.
+*O mapa das tranças* é uma história original inspirada em *Betina*, de Nilma Lino Gomes, com ilustrações de Denise Nascimento, publicada pela Mazza Edições. A capa do TiConto foi criada para esta aventura.
 
-Experimente [selecionar As receitas de Vó Benedita em dupla](http://127.0.0.1:5500/index.html?modo=dupla&historia=receitas#historias). Abrir o link, recarregar a página ou navegar pelo histórico restaura a seleção com a apresentação fechada. Para vê-la novamente, clique no livro. Escolher outro modo limpa a seleção do livro.
+## Privacidade e uso com crianças
 
-## Onde estudar e modificar o código
+- No modo **Maritaca**, o servidor envia ao provedor o contexto da aventura, o modo, a etapa, o histórico de contribuições e continuações, a pergunta anterior e a resposta atual.
+- No modo **local**, o computador gera o texto. O primeiro download do modelo e o carregamento da fonte Schoolbell pelo Google Fonts usam a internet.
+- Oriente as crianças a usar nomes fictícios e a evitar dados pessoais. O servidor verifica padrões de e-mail e sequências numéricas longas. Essa verificação é parcial. Acompanhe a atividade e revise o conteúdo gerado pela IA.
+- O servidor atende apenas no computador local e processa uma geração por vez. O projeto ainda não oferece contas, compartilhamento entre dispositivos ou geração de ilustrações. As páginas **Sobre**, **Contato** e **Login** estão pendentes.
 
-Os arquivos têm comentários em português. Comece pelo [HTML da página](index.html) para relacionar as seções aos seletores CSS e aos elementos que os scripts manipulam.
+## Solução de problemas
 
-| Arquivos | O que procurar |
+| Sintoma | O que verificar |
 | --- | --- |
-| [style.css](style.css) e [css/base.css](css/base.css) | Importações, paleta, tipografia, curva acima do catálogo e preferência por menos movimento. |
-| [css/cabecalho.css](css/cabecalho.css) e [css/hero.css](css/hero.css) | Navegação, vídeo, posicionamento dos textos e adaptação a telas pequenas. |
-| [css/modos-criacao.css](css/modos-criacao.css) e [js/modos-criacao.js](js/modos-criacao.js) | Ilustrações individuais dos cartões, seleção do modo e histórico de navegação. |
-| [css/historias.css](css/historias.css) e [js/historias.js](js/historias.js) | Catálogo, apresentação ampliada, animação da capa e retorno do foco ao livro. |
-| [css/leitura.css](css/leitura.css) e [js/leitura.js](js/leitura.js) | Livro aberto, navegação entre trechos e leitura em voz alta. |
+| Erro ao abrir `.env` | Crie o arquivo na mesma pasta de `package.json`, mesmo para o modo local. |
+| Maritaca retorna HTTP 401 | Confirme se a chave está ativa e completa. Uma variável do Windows pode ter prioridade sobre o arquivo. Veja o comando abaixo. |
+| Limite da Maritaca | Confira os créditos e os limites de uso da conta. |
+| Geração interrompida | Verifique o servidor e use **Tentar novamente**. A contribuição pendente permanece na aba. |
+| Porta 3210 em uso | Confira o provedor ativo antes de iniciar outro servidor. Encerre a execução anterior com `Ctrl+C` no terminal correspondente. |
 
-### Como personalizar as mensagens
+Para usar a chave do arquivo quando o PowerShell herdou uma chave antiga, execute os comandos abaixo em um terminal novo. A remoção vale apenas para a sessão atual e preserva a configuração permanente do Windows.
 
-Edite o objeto `mensagens` em [js/modos-criacao.js](js/modos-criacao.js). Cada chave corresponde ao valor de `modo` no link do cartão. Envolva apenas o trecho que deve receber cor em `<span>`, como em `Só <span>você</span> vai decidir o que acontece depois!`. A regra `.modo-confirmacao[data-modo="sozinho"] span` define a cor desse trecho em [css/modos-criacao.css](css/modos-criacao.css).
+```powershell
+Remove-Item Env:MARITACA_API_KEY -ErrorAction SilentlyContinue
+npm.cmd start
+```
 
-O script usa `innerHTML` para renderizar o destaque. Mantenha as mensagens como textos fixos do projeto e evite inserir conteúdo recebido de usuários ou da URL.
+## Desenvolvimento
 
-### Imagens e vídeo
+| Arquivo | Responsabilidade |
+| --- | --- |
+| [index.html](index.html), [style.css](style.css) e [css/](css/) | Página inicial, catálogo, rodapé e estilos responsivos. |
+| [js/modos-criacao.js](js/modos-criacao.js) e [js/historias.js](js/historias.js) | Seleção, histórico de navegação e apresentação do livro. |
+| [historia.html](historia.html), [css/leitura.css](css/leitura.css) e [js/leitura.js](js/leitura.js) | Livro, turnos, escrita, leitura em voz alta e armazenamento na aba. |
+| [js/catalogo.js](js/catalogo.js) | Dados das aventuras compartilhados pelo navegador e pelo servidor. |
+| [servidor.mjs](servidor.mjs) | Arquivos públicos, `GET /api/provedor` e `POST /api/continuar`. |
+| [narrativa.mjs](narrativa.mjs) | Validação das etapas, construção do contexto e verificação da resposta. |
+| [maritaca.mjs](maritaca.mjs) e [modelo.mjs](modelo.mjs) | Instruções narrativas, integração com a Maritaca e download do modelo local. |
 
-- O cabeçalho usa [logo-site.png](assets/logo-site.png). O vídeo [hero.mp4](assets/hero.mp4) toca em loop e sem som. A página oculta o vídeo quando o navegador indica preferência por movimento reduzido.
-- Cada modo usa um PNG de [capas-quantas-pessoas](assets/capas-quantas-pessoas). Os arquivos são `uma-pessoa.png`, `duas-pessoa.png` e `quatro-pessoa.png`, respectivamente para **Sozinho**, **Em dupla** e **Em grupo**. Ajuste o tamanho de cada ilustração em [modos-criacao.css](css/modos-criacao.css).
-- As capas ficam em [assets/capas](assets/capas). A apresentação e a leitura usam a mesma imagem do catálogo.
+### Adicionar uma aventura
 
-### Como adicionar uma aventura
-
-Salve a ilustração em [assets/capas](assets/capas), de preferência na proporção vertical 3:4. Acrescente um objeto à lista `historias` em [js/catalogo.js](js/catalogo.js), separando os objetos por vírgulas.
+Salve a capa em [assets/capas/](assets/capas/) e acrescente um objeto à lista de [js/catalogo.js](js/catalogo.js). Use um identificador único e estável para manter os links e os rascunhos associados à aventura.
 
 ```javascript
 {
   id: "canoa",
-  inicio: "Na beira do rio, Lia encontrou uma canoa sem remos. No fundo dela havia um bilhete molhado.",
   titulo: "A canoa viajante",
   capa: "assets/capas/canoa.png",
-  resumo: "Uma canoa chegou sozinha à margem. Quem deixou pegadas lá dentro?",
-  descricao: "Na areia, Lia encontra pegadas que começam dentro da canoa e seguem até uma árvore. De um galho vem um assobio.",
+  resumo: "Uma canoa chegou sozinha à margem. Quem deixou pegadas na areia?",
+  inicio: "Lia encontrou uma canoa sem remos. No fundo dela havia um bilhete molhado.",
   tematicaCultural: "Aventura imaginária junto ao rio.",
   objetivoPedagogico: "Estimular a imaginação, a escuta e a colaboração.",
   personagens: ["Lia"],
-  perguntaInicial: "O que Lia vai descobrir dentro da canoa?",
+  perguntaInicial: "O que Lia conseguiu ler no bilhete?",
   maxInteracoes: 5
 }
 ```
 
-O campo `inicio` fornece o texto da primeira página. A apresentação usa a `descricao` quando preenchida. Se esse campo estiver vazio ou ausente, ela repete o `resumo`. Os campos narrativos configuram a mediação da IA; `maxInteracoes` define quantas contribuições encerram a aventura (de 1 a 10).
+A apresentação usa `descricao` quando disponível ou `resumo` como alternativa. A primeira página mostra `inicio`. A pergunta inicial usa `perguntaInicial` ou, na ausência desse campo, `resumo`. O servidor aceita de 1 a 10 interações por história, com 5 por padrão. Reinicie o servidor depois de alterar o catálogo.
 
-Use um `id` único e mantenha-o estável ao renomear a história para preservar os links salvos. O caminho da capa é relativo a `index.html`. A ordem dos objetos determina a ordem de exibição.
+### Testes
 
-## Verificação manual
+```powershell
+npm.cmd test
+```
 
-- Teste a página em computador e celular. A grade de livros passa de quatro para duas colunas em até `60rem` e para uma em até `34rem`. Os modos ficam em uma coluna em até `48rem`.
-- Confira se **Criar uma história!** e **Como funciona** levam aos três cartões ilustrados.
-- Use `Tab` e `Enter` para escolher um modo e um livro. Teste também a ordem inversa.
-- Abra **As receitas de Vó Benedita** para conferir a descrição completa e **O segredo do boto** para conferir o uso do resumo.
-- Teste as três formas de fechar a apresentação. Confira se o foco volta ao livro e se a página volta a rolar.
-- Recarregue a página e use voltar e avançar. Compare a confirmação abaixo do catálogo com os parâmetros da URL.
-- Ative a preferência por movimento reduzido e confira se a apresentação abre e fecha sem a animação da capa.
+A [suíte de testes](tests/narrativa.test.mjs) usa o executor nativo do Node.js e simula as chamadas à Maritaca. Verifica a sequência das etapas, o contexto enviado ao modelo, a detecção de dados pessoais e a validação das respostas, inclusive o desfecho sem pergunta.
+
+Para conferir a interface, abra uma aventura em dupla, envie uma ideia, recarregue a página e confirme a alternância de turnos. Complete as cinco contribuições, confira a história inteira e use **Começar de novo**. Repita em uma tela pequena e teste a navegação por teclado.
