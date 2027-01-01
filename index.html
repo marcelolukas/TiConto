@@ -12,6 +12,7 @@
   <script src="js/modos-criacao.js" defer></script>
   <script src="js/catalogo.js" defer></script>
   <script src="js/historias.js" defer></script>
+  <script src="js/rodape.js" defer></script>
 </head>
 
 <body>
@@ -19,6 +20,7 @@
     <nav class="cabecalho-esquerda" aria-label="Navegação principal">
       <a class="nav-link nav-link--active" href="#inicio">Início</a>
       <a class="nav-link" href="sobre.html">Sobre</a>
+      <a class="nav-link" href="para-professores.html">Para professores</a>
     </nav>
 
     <a class="logo cabecalho-centro" href="#inicio" aria-label="TiConto — voltar ao início">
@@ -26,16 +28,19 @@
     </a>
 
     <nav class="cabecalho-direita" aria-label="Navegação de apoio">
-      <a class="nav-link" href="#escolha-historia">Como funciona</a>
+      <a class="nav-link" href="como-funciona.html">Como funciona</a>
+      <a class="nav-link" href="para-familias.html">Para famílias</a>
       <a class="nav-link" href="contato.html">Contato</a>
-      <a class="nav-link nav-link--login" href="login.html">Login <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main>
 
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <video class="hero-video" src="assets/hero.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="hero-cenario">
+        <img class="hero-turma" src="assets/turma-na-grama.png" width="2048" height="1331"
+          fetchpriority="high" alt="Professora e crianças sentadas em roda na grama com um computador." />
+      </div>
 
       <div class="hero-conteudo">
         <h1 id="hero-titulo">
@@ -82,76 +87,64 @@
           </a>
         </div>
       </div>
-      <p class="modo-confirmacao" role="status"></p>
     </section>
 
     <section class="historias" id="historias" aria-labelledby="titulo-historias">
       <header class="historias-cabecalho">
-        <svg class="historias-icone" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="32" fill="#3896e1" />
-          <path fill="#24304b" d="M9 22h46v26H38l-6 3-6-3H9z" />
-          <path fill="#ffcf32" d="M12 18q10-4 20 3v26q-9-6-20-3z" />
-          <path fill="#fff" d="M52 18q-10-4-20 3v26q9-6 20-3z" />
-          <path fill="#f45247" d="M18 17h6v16l-3-3-3 3z" />
-          <path fill="#ffcf32" d="M43 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
-        </svg>
-        <h2 id="titulo-historias">Qual será a nossa aventura?</h2>
-        <p>Escolha uma capa para descobrir como a história começa. O que acontece depois é com você!</p>
+        <h2 id="titulo-historias">Qual história vamos criar hoje?</h2>
+        <p>Escolha uma história e deixe sua imaginação guiar a aventura!</p>
       </header>
       <div class="historias-lista"></div>
-      <p class="historias-aviso" role="status"></p>
+      <svg class="historias-onda" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#0e90ff" d="M0 46 C315 -18 705 144 1200 25 V200 H0Z"/>
+      </svg>
     </section>
 
     <template id="modelo-livro">
-      <button class="livro" type="button" aria-pressed="false">
-        <!-- O título já identifica o livro para leitores de tela, por isso a capa tem alt vazio. -->
-        <img class="livro-capa" alt="" width="539" height="720" loading="lazy" />
-        <span class="livro-titulo"></span>
-        <span class="livro-resumo"></span>
+      <button class="livro" type="button" aria-haspopup="dialog" aria-controls="historia-expandida">
+        <span class="livro-capa">
+          <img alt="" width="539" height="720" loading="lazy" />
+          <span class="livro-titulo"></span>
+        </span>
       </button>
     </template>
 
   </main>
 
   <footer class="rodape">
-    <a class="rodape-inicio" href="#inicio" aria-label="TiConto — voltar ao início">
-      <img src="assets/logo-site.png" alt="TiConto" width="2083" height="755" />
-    </a>
+    <img class="rodape-neabi" src="assets/neabi-tia-ciata.png" width="1916" height="821" alt="N&#250;cleo de Estudos Afro-Brasileiros e Ind&#237;genas (NEABI) Tia Ciata de Cornélio Procópio" />
     <p class="rodape-credito">
       <svg viewBox="0 0 32 29" aria-hidden="true">
+        <defs>
+          <filter id="rodape-neabi" color-interpolation-filters="sRGB">
+            <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1 -1 -1 2.18 0" />
+          </filter>
+          <filter id="rodape-carol" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1.2 0 0 -.2" />
+          </filter>
+        </defs>
         <path fill="#ff6839" d="M16 28C11 25 0 18 0 9 0 0 10-3 16 4 22-3 32 0 32 9c0 9-11 16-16 19Z"/>
         <path fill="#ef4925" d="M20 1C30 5 27 19 16 28 21 25 32 18 32 9 32 2 26-1 20 1Z"/>
       </svg>
-      <span>O TiConto é um projeto do <strong>NEABI</strong> da UTFPR de Cornélio Procópio.</span>
+      <span>O TiConto é um projeto educativo do <strong>Núcleo de Estudos Afro-Brasileiros e Indígenas (NEABI) Tia Ciata</strong> da Universidade Tecnológica Federal do Paraná (UTFPR), campus Cornélio Procópio.</span>
     </p>
-    <img class="rodape-utfpr" src="assets/utfpr-cp.png" width="842" height="589"
-      alt="Universidade Tecnológica Federal do Paraná — Campus Cornélio Procópio" />
+    <div class="rodape-marcas">
+      <img class="rodape-utfpr" src="assets/utfpr-cp.png" width="842" height="589"
+        alt="Universidade Tecnológica Federal do Paraná — Campus Cornélio Procópio" />
+      <img class="rodape-carol" src="assets/carol-dartora.png" width="512" height="512" alt="Carol Dartora" />
+    </div>
   </footer>
 
-  <div class="overlay" id="overlay"></div>
-
-  <article class="historia-expandida" id="historia-expandida" hidden>
-
-    <button class="historia-fechar" type="button" aria-label="Fechar">
-      ×
-    </button>
-
-    <img class="historia-expandida-capa" alt="" />
-
+  <dialog class="historia-expandida" id="historia-expandida" aria-labelledby="titulo-apresentacao"
+    aria-describedby="sinopse">
+    <button class="historia-fechar" type="button" aria-label="Fechar apresentação" autofocus>×</button>
+    <div class="historia-expandida-capa" aria-hidden="true"></div>
     <div class="historia-expandida-conteudo">
-
-      <h2 class="historia-expandida-titulo"></h2>
-
-      <p class="historia-expandida-descricao"></p>
-
-      <a class="btn-primario" href="historia.html">
-        Começar a história!
-      </a>
-
+      <h2 id="titulo-apresentacao"></h2>
+      <p id="sinopse"></p>
+      <a class="btn-primario" href="historia.html">Começar história</a>
     </div>
-
-  </article>
-  </div>
+  </dialog>
 </body>
 
 </html>

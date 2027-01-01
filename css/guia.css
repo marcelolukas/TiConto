@@ -1,0 +1,134 @@
+/* Estas regras são carregadas apenas no guia. */
+body, main { background: var(--branco); }
+.cabecalho { position: relative; }
+.cabecalho .logo img { height: auto; }
+.atalho {
+  position: absolute;
+  z-index: 30;
+  padding: 1rem;
+  background: white;
+  transform: translateY(-120%);
+}
+.atalho:focus { transform: none; }
+body :focus-visible {
+  outline: 3px solid #24304b;
+  outline-offset: 5px;
+}
+.largura {
+  width: min(90%, 68rem);
+  margin-inline: auto;
+}
+main section { padding-block: clamp(2.75rem, 6vw, 5rem); }
+main :is(p, ul, label, input) {
+  font: 1.1rem/1.6 system-ui, sans-serif;
+}
+main p + p { margin-top: 1rem; }
+main :is(h1, h2, h3) {
+  font-family: "Schoolbell", cursive;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.5rem, 4.6vw, 4.1rem);
+  margin-bottom: 1.5rem;
+}
+h2 {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+h3 {
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  margin-bottom: 0.6rem;
+}
+main .chamada {
+  color: var(--vermelho-escuro);
+  font-weight: 750;
+  margin-bottom: 0.65rem;
+}
+
+/* A arara acompanha a abertura, sem cobrir o texto. */
+.apresentacao, .colunas {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.apresentacao { padding-top: 2rem; }
+.apresentacao img { width: 100%; height: auto; }
+.colunas h2 { text-align: left; margin-bottom: 1.3rem; }
+
+/* A numeração acompanha a ordem natural da lista. */
+.etapas { background: var(--creme); }
+.etapas ol, .objetivos ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 4rem;
+}
+.etapas ol { list-style: none; }
+.etapas li { position: relative; padding-left: 4rem; }
+.etapas li::before {
+  content: counter(list-item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: #aa2532;
+  font: bold 2.7rem/1 "Schoolbell", cursive;
+}
+.companhia { text-align: center; }
+.autores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.autores img {
+  width: 100%;
+  height: clamp(10rem, 17vw, 14rem);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 1rem;
+}
+
+.escola { background: #e5f4ff; }
+.escola aside {
+  border-left: 4px solid var(--vermelho);
+  padding-left: 1.5rem;
+}
+#planejamento { margin-top: 1rem; }
+#planejamento label { display: block; font-weight: bold; }
+#quantidade {
+  width: 7rem;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  margin-block: 0.5rem;
+}
+#sugestao { margin-top: 1rem; font-weight: 600; }
+figure { text-align: center; }
+figure img { max-width: 80%; max-height: 14rem; }
+figcaption { margin-top: 1rem; font-size: 1.45rem; }
+.objetivos { border-top: 2px dashed var(--borda); }
+.objetivos ul { padding-left: 1.4rem; row-gap: 0.8rem; }
+.objetivos li::marker { color: var(--vermelho-escuro); }
+.convite {
+  text-align: center;
+  background: var(--vermelho);
+  color: #151515;
+}
+.convite .btn-primario {
+  background: var(--amarelo);
+  color: #151515;
+  font-size: 1.45rem;
+  box-shadow: 0 5px 0 var(--vermelho-escuro);
+}
+.convite .btn-primario:hover { background: var(--branco); }
+
+/* Em telas estreitas, a sequência visual segue a ordem de leitura. */
+@media (max-width: 52rem) {
+  .apresentacao, .colunas, .etapas ol, .objetivos ul, .autores {
+    grid-template-columns: 1fr;
+  }
+  .apresentacao img { width: min(65%, 16rem); justify-self: center; }
+  .autores p { max-width: 30rem; margin-inline: auto; }
+  .etapas li { padding-left: 3.4rem; }
+  .etapas li::before { font-size: 2.2rem; }
+}

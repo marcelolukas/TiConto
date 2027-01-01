@@ -1,345 +1,248 @@
-/* A primeira fileira atravessa a divisão entre o azul e o cinza. */
+﻿/* A curva azul acompanha a base da coleção até o rodapé. */
 .historias {
-  --altura-cartao: clamp(15rem, 27vw, 19rem);
-  --sobreposicao-cartoes: calc(var(--altura-cartao) * 0.59);
-  padding-bottom: clamp(2rem, 5vw, 5rem);
-  background: #f3f3f3;
-  color: #141414;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(4rem, 7vw, 7rem);
+  background: var(--vermelho);
+  color: var(--branco);
   text-align: center;
 }
 
-.historias-cabecalho {
-  padding: 1rem 5% calc(var(--sobreposicao-cartoes) + 2rem);
-  background: #57B1FA;
+.historias-onda {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 38%;
+  z-index: -1;
 }
 
-.historias-icone {
-  display: block;
-  width: clamp(3rem, 5vw, 4.25rem);
-  margin: 0 auto 0.75rem;
+.historias-cabecalho {
+  position: relative;
+  width: fit-content;
+  max-width: 86%;
+  margin: auto;
+  text-wrap: balance;
 }
 
 .historias h2 {
-  font-size: clamp(2.125rem, 4vw, 3.5rem);
-  line-height: 1.1;
-  text-wrap: balance;
+  font-size: clamp(2.35rem, 5vw, 4.5rem);
+  line-height: 1.08;
 }
 
-.historias-cabecalho p,
-.historias-aviso {
-  max-width: 32rem;
-  margin: 0.875rem auto 0;
-  font-size: clamp(1.125rem, 1.55vw, 1.375rem);
-  line-height: 1.25;
-  text-wrap: balance;
+.historias-cabecalho p {
+  margin-top: 1rem;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.historias-aviso:not(:empty) {
-  margin-top: 2rem;
-  padding-inline: 1rem;
+/* Brilhos pequenos, fora das áreas clicáveis. */
+.historias-cabecalho::before,
+.historias-cabecalho::after,
+.historias-lista::before,
+.historias-lista::after {
+  content: "";
+  position: absolute;
+  width: clamp(1rem, 2.5vw, 2.4rem);
+  aspect-ratio: 1;
+  background: var(--amarelo);
+  clip-path: polygon(50% 0, 66% 33%, 100% 50%, 66% 67%, 50% 100%, 34% 67%, 0 50%, 34% 33%);
+  pointer-events: none;
 }
+.historias-cabecalho::before { left: -4%; top: -1.6rem; rotate: -10deg; }
+.historias-cabecalho::after { right: -5%; top: 42%; scale: .65; background: #ffac19; }
+.historias-lista::before { left: -6%; top: 22%; scale: .72; }
+.historias-lista::after { right: -6%; top: 44%; rotate: 12deg; }
 
-/* Três capas por fileira em telas grandes. */
 .historias-lista {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: var(--altura-cartao);
-  gap: clamp(1rem, 1.8vw, 1.5rem) clamp(0.75rem, 1.2vw, 1rem);
-  width: min(92%, 64rem);
-  margin: calc(-1 * var(--sobreposicao-cartoes)) auto 0;
+  align-items: center;
+  width: min(79%, 58rem);
+  margin: clamp(3.5rem, 6vw, 6rem) auto 0;
+  row-gap: 5rem;
 }
 
-.livro {
-  --recuo: clamp(0.625rem, 1vw, 0.875rem);
+.historias-lista .livro {
+  --giro: -10deg;
   position: relative;
-  overflow: hidden;
-  border: 0;
-  border-radius: 1.375rem;
-  background: transparent;
-  color: white;
+  justify-self: center;
+  width: 90%;
+  border: none;
+  background: none;
+  color: inherit;
   font: inherit;
-  text-align: left;
   cursor: pointer;
+  transform: translateY(5%) rotate(var(--giro));
+  transition: transform 320ms cubic-bezier(.2,.75,.3,1);
 }
 
-/* A capa preenche o cartão sem distorcer a ilustração. */
+.historias-lista .livro:nth-child(3n+2) {
+  --giro: -2deg;
+  width: 111%;
+  z-index: 1;
+  transform: rotate(var(--giro));
+}
+.historias-lista .livro:nth-child(3n) { --giro: 10deg; }
+.historias-lista .livro:is(:hover, :focus-visible) {
+  z-index: 2;
+  transform: translateY(-5%) rotate(calc(var(--giro) * .45)) scale(1.065);
+}
+.historias-lista .livro:focus-visible,
+.historia-expandida :focus-visible {
+  outline: 4px solid var(--amarelo);
+  outline-offset: 5px;
+}
+
+/* Lombada, bordas de papel e título fazem parte da própria capa. */
 .livro-capa {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 3 / 4;
+  border-radius: 2% 5% 5% 2%;
+  background: #653122;
+  box-shadow: 0 2px #fff9e9, 0 4px #d8c6aa, 0 6px #fff9e9, 0 8px #483645,
+              0 16px 22px -8px #231a4159;
+}
+
+.livro-capa img,
+.livro-capa::after {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 36%;
+  border-radius: inherit;
 }
-
-.livro[data-historia="boto"] .livro-capa { object-position: center 43%; }
-.livro[data-historia="estrela"] .livro-capa { object-position: center 57%; }
-.livro[data-historia="tambor"] .livro-capa { object-position: center 53%; }
-
+.livro-capa img { object-fit: cover; }
+.livro-capa[data-historia="receitas"] img {
+  object-fit: contain;
+  object-position: top;
+}
+.livro-capa::after {
+  content: "";
+  background: linear-gradient(90deg, #170e2340, #ffffff30 3%, #180a1c45 5%, transparent 8%),
+              linear-gradient(transparent 52%, #201633bd 82%, #171733eb);
+  box-shadow: inset 0 0 0 1px #0002;
+}
 .livro-titulo {
   position: absolute;
-  left: var(--recuo);
-  text-shadow: 0 1px 3px #231627, 0 0 5px #231627;
+  z-index: 1;
+  inset: auto 6% 6% 9%;
+  color: #fff9df;
+  font-size: 11cqw;
+  line-height: 1.08;
   font-weight: 700;
-  bottom: var(--recuo);
-  right: var(--recuo);
-  padding: 0.75rem;
-  font-size: clamp(1.125rem, 1.85vw, 1.5rem);
-  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 4px #1d101c;
 }
 
-/* O resumo permanece disponível para leitores de tela. */
-.livro-resumo {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.livro:focus-visible,
-.livro[aria-pressed="true"] {
-  outline: 3px solid #141414;
-  outline-offset: 3px;
-}
-
-/* ========================================
-   OVERLAY — ESCURECIMENTO DO FUNDO
-======================================== */
-
-.overlay {
+body:has(.historia-expandida[open]) { overflow: hidden; }
+.historia-expandida {
   position: fixed;
   inset: 0;
-
-  /* Escurecimento de 53% */
-  background-color: rgba(0, 0, 0, 0.53);
-
-  /* Desfoque do cenário */
-  backdrop-filter: blur(3px);
-
-  z-index: 1000;
-
-  /* Inicialmente invisível */
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-
-  /* Transição suave */
-  transition:
-    opacity 180ms ease,
-    visibility 180ms ease;
-}
-
-/* Overlay ativo */
-
-.overlay.ativo {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-/* Impede a rolagem com o card aberto */
-
-body.historia-aberta {
-  overflow: hidden;
-}
-
-
-/* ========================================
-   CARD EXPANDIDO
-======================================== */
-
-.historia-expandida {
-  position: fixed;
-
-  top: 50%;
-  left: 50%;
-
-  translate: -50% -50%;
-
-  width: min(500px, 90vw);
+  margin: auto;
+  width: min(90vw, 58rem);
   max-height: 90dvh;
-
-  background-color: #faf4e1;
-
-  border-radius: 20px;
-
-  overflow-y: auto;
-
-  z-index: 1001;
-}
-
-/* Esconde o card antes da seleção */
-
-.historia-expandida[hidden] {
-  display: none;
-}
-
-/* Capa expandida */
-
-.historia-expandida-capa {
-  display: block;
-
-  width: 100%;
-  height: 280px;
-
-  object-fit: cover;
-}
-
-/* Conteúdo do card */
-
-.historia-expandida-conteudo {
-  padding: 24px;
-  text-align: center;
-}
-
-.historia-expandida-titulo {
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.historia-expandida-descricao {
-  font-size: 18px;
-  line-height: 1.5;
-
-  margin-bottom: 24px;
-}
-
-/* Remove os estilos nativos do botão para usar o visual do link do hero. */
-.historia-expandida .btn-primario {
-  appearance: none;
+  padding: clamp(1.6rem, 4vw, 3.25rem);
   border: 0;
-  font-family: inherit;
-  cursor: pointer;
+  overflow: visible;
+  background: transparent;
+  color: #242238;
 }
-
-/* Botão de fechar */
-
+.historia-expandida[open] {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+.historia-expandida::backdrop {
+  background: rgb(18 13 42 / 65%);
+  transition: background 350ms ease;
+}
+@starting-style {
+  .historia-expandida[open]::backdrop { background: transparent; }
+}
+.historia-expandida::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2rem;
+  background: var(--branco);
+  box-shadow: 0 24px 70px #110d294d;
+  z-index: -1;
+  animation: abrir-paginas 400ms ease-out both;
+}
+@keyframes abrir-paginas {
+  from { opacity: 0; transform: scale(.55); }
+  to { opacity: 1; transform: scale(1); }
+}
+.historia-expandida-conteudo,
+.historia-fechar {
+  animation: revelar-sinopse 250ms 150ms ease-out both;
+}
+@keyframes revelar-sinopse {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.historia-expandida h2 {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.historia-expandida p {
+  font-size: clamp(1.12rem, 1.65vw, 1.35rem);
+  margin: 1rem 0 1.6rem;
+  line-height: 1.4;
+}
+.historia-expandida .btn-primario { font-size: 1.25rem; }
 .historia-fechar {
   position: absolute;
-
-  top: 12px;
-  right: 12px;
-
-  width: 36px;
-  height: 36px;
-
+  top: .75rem;
+  right: .75rem;
   display: grid;
   place-items: center;
-
+  width: 2.75rem;
+  height: 2.75rem;
   border: none;
   border-radius: 50%;
-
-  background-color: #faf4e1;
-  color: #111111;
-
-  font-size: 24px;
-
+  background: var(--creme);
+  color: #242238;
+  font-size: 1.8rem;
   cursor: pointer;
-
   z-index: 2;
 }
+.historia-fechar:hover { background: var(--amarelo); }
 
-.historia-fechar:hover {
-  background-color: #ffffff;
-}
-
-
-/* O painel aparece em 280 ms e retorna ao livro em 180 ms.
-   O navegador só aplica display: none depois da transição de saída. */
-.historia-expandida {
-  transition: transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1),
-              opacity 180ms ease-out, display 280ms allow-discrete;
-}
-
-.historia-expandida[hidden] {
-  opacity: 0;
-  transform: translate(var(--origem-x), var(--origem-y)) scale(0.55);
-  transition-duration: 180ms;
-  transition-timing-function: ease-in;
-  pointer-events: none;
-}
-
-@starting-style {
-  .historia-expandida:not([hidden]) {
-    opacity: 0;
-    transform: translate(var(--origem-x), var(--origem-y)) scale(0.55);
+@media (max-width: 44rem) {
+  .historias-lista { width: 90%; }
+  .historias-lista .livro-titulo { font-size: 12.5cqw; }
+  .historias-lista::before, .historias-lista::after { top: -14%; }
+  .historias-lista::before { left: 7%; }
+  .historias-lista::after { right: 7%; }
+  .historia-expandida[open] {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    width: min(92vw, 26rem);
+    padding: 1.5rem 1.35rem 2rem;
   }
+  .historia-expandida-capa { width: min(52vw, 22dvh, 15rem); }
 }
-
-
-/* ========================================
-   ANIMAÇÃO AO PASSAR O MOUSE
-======================================== */
-
-@media (prefers-reduced-motion: no-preference) {
-  .livro {
-    transition: transform 220ms ease;
+@media (max-height: 40rem), (max-width: 44rem) and (max-height: 48rem) {
+  .historia-expandida {
+    overflow-y: auto;
+    border-radius: 2rem;
+    background: var(--branco);
   }
-
-  .livro:is(:hover, :focus-visible) {
-    transform: translateY(-4px);
-  }
+  .historia-expandida::before { display: none; }
 }
-
-
-/* ========================================
-   ACESSIBILIDADE
-======================================== */
-
 @media (prefers-reduced-motion: reduce) {
-  .historia-expandida,
-  .overlay {
-    transition: none;
-  }
-}
-
-
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
-
-@media (max-width: 48rem) {
-  .historias-lista {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .historias-lista .livro { grid-column: span 1; }
-  .historias-lista .livro:last-child:nth-child(odd) {
-    grid-column: span 2;
-    width: min(100%, 24rem);
-    justify-self: center;
-  }
-}
-
-@media (max-width: 34rem) {
-  .historias {
-    --altura-cartao: clamp(13rem, 65vw, 18rem);
-  }
-
-  .historias-lista {
-    display: flex;
-    flex-direction: column;
-    max-width: 26rem;
-  }
-
-  .livro {
-    height: var(--altura-cartao);
-  }
-
-  .historia-expandida-capa {
-    height: 220px;
-  }
-
-  .historia-expandida-conteudo {
-    padding: 20px;
-  }
-
-  .historia-expandida-titulo {
-    font-size: 26px;
-  }
-
-  .historia-expandida-descricao {
-    font-size: 16px;
-  }
+  .historias-lista .livro:is(:hover, :focus-visible) { transform: translateY(5%) rotate(var(--giro)); }
+  .historias-lista .livro:nth-child(3n+2) { transform: rotate(var(--giro)); }
+  .historia-expandida::backdrop { transition: none; }
+  .historia-expandida-conteudo, .historia-fechar { animation: none; }
 }

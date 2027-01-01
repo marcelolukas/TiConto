@@ -93,7 +93,7 @@ function responder(res, status, dados) {
 }
 
 // Serve somente os arquivos públicos do TiConto e aceita o Live Server local.
-const tipos = { html: "text/html", css: "text/css", js: "text/javascript", mjs: "text/javascript", png: "image/png", mp4: "video/mp4" };
+const tipos = { html: "text/html", css: "text/css", js: "text/javascript", mjs: "text/javascript", png: "image/png", jpg: "image/jpeg", mp4: "video/mp4" };
 createServer(async (req, res) => {
   if (!["127.0.0.1:3210", "localhost:3210"].includes(req.headers.host)) return res.writeHead(403).end();
   const origem = req.headers.origin;
@@ -112,7 +112,7 @@ createServer(async (req, res) => {
       return await gerar(req, res);
     }
     const nome = caminho === "/" ? "index.html" : caminho.slice(1);
-    if (!/^(index\.html|historia\.html|style\.css|(?:js|css|assets)\/[\w/-]+\.(?:js|css|png|mp4))$/.test(nome)) {
+    if (!/^(index\.html|historia\.html|como-funciona\.html|sobre\.html|para-professores\.html|para-familias\.html|contato\.html|style\.css|(?:js|css|assets)\/[\w/-]+\.(?:js|css|png|jpg|mp4))$/.test(nome)) {
       return res.writeHead(404).end();
     }
     const conteudo = await readFile(new URL(nome, import.meta.url));

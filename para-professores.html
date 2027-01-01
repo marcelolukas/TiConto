@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Planeje uma roda de histórias com o TiConto. Conheça a metodologia, explore o catálogo e encontre orientações para a sala de aula." />
+  <title>Para professores | TiConto</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/professores.css?v=8" />
+  <script src="js/catalogo.js" defer></script>
+  <script src="js/guia.js" defer></script>
+  <script src="js/professores.js" defer></script>
+  <script src="js/rodape.js" defer></script>
+</head>
+<body>
+  <a class="atalho" href="#conteudo">Pular para o conteúdo</a>
+  <!-- O cabeçalho e o rodapé seguem a página inicial. -->
+  <header class="cabecalho">
+    <nav class="cabecalho-esquerda" aria-label="Navegação principal">
+      <a class="nav-link" href="index.html">Início</a>
+      <a class="nav-link" href="sobre.html">Sobre</a>
+      <a class="nav-link nav-link--active" aria-current="page" href="para-professores.html">Para professores</a>
+    </nav>
+
+    <a class="logo cabecalho-centro" href="index.html" aria-label="TiConto — voltar ao início">
+      <img src="assets/logo-site.png" alt="TiConto" width="2083" height="755" />
+    </a>
+
+    <nav class="cabecalho-direita" aria-label="Navegação de apoio">
+      <a class="nav-link" href="como-funciona.html">Como funciona</a>
+      <a class="nav-link" href="para-familias.html">Para famílias</a>
+      <a class="nav-link" href="contato.html">Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura" aria-labelledby="titulo-professores">
+      <!-- A sala acompanha a base do hero, sem deslocar o conteúdo. -->
+      <div class="sala" aria-hidden="true"></div>
+      <h1 id="titulo-professores">Leitura e escrita coletiva<br /> em sala de aula</h1>
+      <p class="hero-descricao">Utilize o TiConto em sala de aula para trabalhar as culturas afro-brasileiras e indígenas por meio da criação coletiva de histórias com o auxílio da inteligência artificial.</p>
+      <!-- A rolagem suave e a preferência por menos movimento vêm de base.css. -->
+      <a class="btn-primario" href="#metodologia">Como aplicar em sala de aula</a>
+    </section>
+
+    <section id="metodologia" class="largura">
+      <h2>Como utilizar o TiConto em sala de aula?</h2>
+      <p class="introducao">Explore novas maneiras de trabalhar as culturas afro-brasileiras e indígenas em sala de aula, incentivando a criatividade, a leitura, a escrita e a aprendizagem coletiva.</p>
+      <ol class="grade roteiro">
+        <li>
+          <img src="assets/capas-quantas-pessoas/grupo.png" alt="" loading="lazy" />
+          <h3>Organize a turma</h3>
+          <p>Convide os estudantes a se sentarem em roda. Combinem como ouvir os colegas e como pedir a palavra.</p>
+        </li>
+        <li>
+          <img src="assets/capas/boto.png" alt="" loading="lazy" />
+          <h3>Escolha uma história</h3>
+          <p>Mostre as capas e leia os resumos. Peça que a turma escolha uma aventura e conte o que despertou sua curiosidade.</p>
+        </li>
+        <li>
+          <img src="assets/capas/as-receitas-de-vo-benedita.png" alt="" loading="lazy" />
+          <h3>Inicie a leitura</h3>
+          <p>Leia a introdução com os estudantes. Apresente o contexto cultural com apoio de referências que você selecionou antes da aula.</p>
+        </li>
+        <li>
+          <img src="assets/capas-quantas-pessoas/duas-pessoa.png" alt="" loading="lazy" />
+          <h3>Passe a vez</h3>
+          <p>Compartilhe o computador ou tablet. Convide cada criança a responder oralmente a uma pergunta e ajude a turma a reunir as ideias por escrito.</p>
+        </li>
+        <li>
+          <img src="assets/capas/estrela.png" alt="" loading="lazy" />
+          <h3>Construa a aventura</h3>
+          <p>A IA incorpora as respostas ao conto e faz novas perguntas. A cada trecho, pergunte quais ideias da turma reapareceram na história.</p>
+        </li>
+        <li>
+          <img src="assets/capas-quantas-pessoas/dupla.png" alt="" loading="lazy" />
+          <h3>Compartilhe e reflita</h3>
+          <p>Leiam o conto completo em voz alta. Que experiências os personagens viveram? Quais elementos culturais a turma reconheceu ou quer pesquisar?</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="planejar">
+      <div class="largura">
+        <img class="arara" src="assets/capas-quantas-pessoas/arara-sentada.png" alt="" loading="lazy" />
+        <h2>Planeje sua atividade</h2>
+        <div class="colunas">
+          <dl>
+            <dt>Público sugerido</dt><dd>Crianças de 6 a 9 anos.</dd>
+            <dt>Duração</dt><dd>Uma ou duas aulas, conforme o tamanho da turma.</dd>
+            <dt>Participação</dt><dd>Individual, em duplas, em pequenos grupos ou com toda a turma.</dd>
+            <dt>Recursos</dt><dd>Um computador ou tablet com acesso à internet.</dd>
+            <dt>Mediação</dt><dd>Professor ou responsável pela atividade.</dd>
+          </dl>
+          <div>
+            <h3>Uma turma inteira, uma tela</h3>
+            <p>Um aparelho compartilhado basta. Cada história aceita cinco respostas escritas. Ajuste o número de falas por pergunta e reserve tempo para reunir as contribuições antes de enviar cada resposta.</p>
+            <p>Com mais de 20 estudantes, siga a ordem da roda. Se faltar tempo, retome a discussão na aula seguinte ou organize uma nova rodada de criação.</p>
+            <!-- O planejador compartilhado divide as falas sem alterar o limite do livro. -->
+            <div id="planejamento" hidden>
+              <label for="quantidade">Quantas crianças vão participar?</label>
+              <input type="number" id="quantidade" min="1" step="1" value="25" inputmode="numeric" />
+            </div>
+            <p id="sugestao" role="status">Com 25 crianças, ouça cinco a cada pergunta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="materiais">
+      <div class="largura">
+        <h2>Materiais de apoio pedagógico</h2>
+        <!-- Quando houver um arquivo real, substitua o botão desativado por um link para ele. -->
+        <div class="grade">
+          <article>
+            <img src="assets/capas-quantas-pessoas/grupo.png" alt="" loading="lazy" />
+            <h3>Guia de aplicação do TiConto em sala de aula</h3>
+            <p>Orientações para preparar a roda e conduzir a leitura do início ao fim.</p>
+            <button type="button" disabled>Em breve</button>
+          </article>
+          <article>
+            <img src="assets/capas-quantas-pessoas/uma-pessoa.png" alt="" loading="lazy" />
+            <h3>Modelo de plano de aula</h3>
+            <p>Espaço para definir objetivos, organizar o tempo e registrar observações.</p>
+            <button type="button" disabled>Em breve</button>
+          </article>
+          <article>
+            <img src="assets/capas-quantas-pessoas/duas-pessoa.png" alt="" loading="lazy" />
+            <h3>Interpretação das histórias</h3>
+            <p>Perguntas para investigar as pistas do texto e as escolhas dos personagens.</p>
+            <button type="button" disabled>Em breve</button>
+          </article>
+          <article>
+            <img src="assets/capas-quantas-pessoas/arara.png" alt="" loading="lazy" />
+            <h3>Ancestralidade e memória</h3>
+            <p>Propostas de conversa sobre lembranças e saberes que atravessam gerações.</p>
+            <button type="button" disabled>Em breve</button>
+          </article>
+          <article>
+            <img src="assets/capas-quantas-pessoas/dupla.png" alt="" loading="lazy" />
+            <h3>Identidade e representatividade</h3>
+            <p>Atividades para observar quem conta a história e quais vozes aparecem nela.</p>
+            <button type="button" disabled>Em breve</button>
+          </article>
+          <article>
+            <img src="assets/capas-quantas-pessoas/quatro-pessoa.png" alt="" loading="lazy" />
+            <h3>Criação coletiva de histórias</h3>
+            <p>Exercícios para conectar ideias da turma em uma narrativa compartilhada.</p>
+            <button type="button" disabled>Em breve</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="largura acervo">
+      <h2>Explore nossas histórias</h2>
+      <p>Escolha uma aventura para ler em grupo. As perguntas de discussão são sugestões para a roda.</p>
+      <div id="livros" class="grade"></div>
+      <noscript>Ative o JavaScript para carregar o catálogo e iniciar uma história.</noscript>
+      <!-- Uma cópia por livro disponível em js/catalogo.js. -->
+      <template id="livro-professor">
+        <article>
+          <img alt="" loading="lazy" />
+          <h3></h3>
+          <p class="resumo"></p>
+          <dl>
+            <dt>Temática cultural</dt><dd class="tema"></dd>
+            <dt class="rotulo-objetivo">Objetivo de aprendizagem</dt><dd class="objetivo"></dd>
+            <dt>Para conversar</dt><dd class="pergunta"></dd>
+          </dl>
+          <a href="historia.html">Ler em grupo <span aria-hidden="true">→</span></a>
+        </article>
+      </template>
+    </section>
+
+    <section class="dicas">
+      <div class="largura">
+        <h2>Dicas para educadores</h2>
+        <div class="colunas">
+          <details>
+            <summary><img src="assets/capas-quantas-pessoas/uma-pessoa.png" alt="" loading="lazy" />Como estimular a criatividade das crianças?</summary>
+            <p>Pare a leitura antes de uma decisão. Peça dois caminhos possíveis e pergunte o que mudaria em cada um. Convide a turma a combinar uma ideia de cada versão.</p>
+          </details>
+          <details>
+            <summary><img src="assets/capas-quantas-pessoas/dupla.png" alt="" loading="lazy" />Como trabalhar a representatividade na literatura infantil?</summary>
+            <p>Observem quem fala, quem toma decisões e quem resolve o conflito. Releiam uma cena pela perspectiva de outro personagem e comparem com obras de autores negros e indígenas.</p>
+          </details>
+          <details>
+            <summary><img src="assets/capas-quantas-pessoas/grupo.png" alt="" loading="lazy" />Como incentivar a participação de todos os estudantes?</summary>
+            <p>Dê um minuto para pensar ou desenhar antes da conversa. Alterne quem propõe, quem registra e quem lê. Confirme com as crianças se a frase escrita expressa o que imaginaram.</p>
+          </details>
+          <details>
+            <summary><img src="assets/capas-quantas-pessoas/sozinho.png" alt="" loading="lazy" />Como utilizar a inteligência artificial de maneira responsável na educação?</summary>
+            <p>Use personagens fictícios e revise cada trecho antes de compartilhá-lo. Se surgir uma afirmação sobre um povo ou costume, confira a informação com uma fonte confiável antes de apresentá-la como fato.</p>
+          </details>
+          <details>
+            <summary><img src="assets/capas-quantas-pessoas/duas-pessoa.png" alt="" loading="lazy" />Como trabalhar as culturas afro-brasileiras e indígenas em sala de aula?</summary>
+            <p>Escolha uma obra de autoria negra ou indígena e apresente o autor e o contexto da obra. Pergunte de qual comunidade o texto fala e evite generalizar essa experiência para todos os povos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="mediacao largura">
+      <img src="assets/capas-quantas-pessoas/arara.png" alt="" loading="lazy" />
+      <div>
+        <h2>O papel do professor</h2>
+        <p>A IA dá continuidade à narrativa. Cabe ao educador contextualizar a leitura, acolher diferentes formas de participação e revisar as respostas geradas. Se um trecho reproduzir um estereótipo, converse com a turma e proponha outra forma de contar a cena.</p>
+        <p><strong>Não insira dados pessoais dos estudantes.</strong> Inventem nomes para os personagens e deixem de fora endereços, contatos e informações que identifiquem as crianças.</p>
+        <p>O TiConto pode complementar o trabalho com história e cultura afro-brasileira e indígena previsto pelas <a href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.639.htm">Leis nº 10.639/2003</a> e <a href="https://planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11645.htm">nº 11.645/2008</a>. A atividade não substitui os demais conteúdos curriculares.</p>
+      </div>
+    </section>
+
+    <section class="perguntas largura">
+      <h2>Perguntas frequentes</h2>
+      <!-- O navegador controla a expansão por clique, Enter ou barra de espaço. -->
+      <details name="duvidas">
+        <summary>Preciso de um computador para cada estudante?</summary>
+        <p>Não. Compartilhem um computador ou tablet com internet. Uma pessoa pode registrar as ideias enquanto as outras acompanham a leitura.</p>
+      </details>
+      <details name="duvidas">
+        <summary>Posso utilizar o TiConto com toda a turma?</summary>
+        <p>Sim. Escolha o modo Em grupo e conduza a conversa em roda. A turma pode decidir em conjunto o que enviar em cada resposta.</p>
+      </details>
+      <details name="duvidas">
+        <summary>As crianças precisam saber escrever?</summary>
+        <p>Não. Elas podem ditar as ideias para um adulto ou colega, que escreve a resposta e a lê para o grupo antes de enviar.</p>
+      </details>
+      <details name="duvidas">
+        <summary>Qual é o papel da inteligência artificial?</summary>
+        <p>A IA usa as ideias enviadas para escrever novos trechos e propor perguntas abertas. Depois da quinta resposta, ela escreve o final.</p>
+      </details>
+      <details name="duvidas">
+        <summary>Quanto tempo dura uma atividade?</summary>
+        <p>Reserve uma ou duas aulas. Considere o tempo de escuta, a escrita coletiva e a conversa depois da leitura.</p>
+      </details>
+      <details name="duvidas">
+        <summary>Como trabalhar os elementos culturais das histórias?</summary>
+        <p>Diferencie ficção de informação histórica. Compare as cenas com obras e relatos das comunidades representadas, identificando quem produziu cada referência.</p>
+      </details>
+      <details name="duvidas">
+        <summary>Como organizar a participação de todos os estudantes?</summary>
+        <p>Combine a ordem das falas antes de começar. Use o planejador para distribuir as crianças pelas cinco perguntas e reúna as ideias em cada resposta escrita.</p>
+      </details>
+    </section>
+
+    <section class="convite">
+      <h2>Grandes histórias também nascem na sala de aula!</h2>
+      <p>Convide seus estudantes a imaginar, criar e descobrir novas histórias juntos.</p>
+      <a class="btn-primario" href="index.html#escolha-historia">Começar uma atividade</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img class="rodape-neabi" src="assets/neabi-tia-ciata.png" width="1916" height="821" alt="N&#250;cleo de Estudos Afro-Brasileiros e Ind&#237;genas (NEABI) Tia Ciata de Cornélio Procópio" />
+    <p class="rodape-credito">
+      <svg viewBox="0 0 32 29" aria-hidden="true">
+        <defs>
+          <filter id="rodape-neabi" color-interpolation-filters="sRGB">
+            <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1 -1 -1 2.18 0" />
+          </filter>
+          <filter id="rodape-carol" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1.2 0 0 -.2" />
+          </filter>
+        </defs>
+        <path fill="#ff6839" d="M16 28C11 25 0 18 0 9 0 0 10-3 16 4 22-3 32 0 32 9c0 9-11 16-16 19Z"/>
+        <path fill="#ef4925" d="M20 1C30 5 27 19 16 28 21 25 32 18 32 9 32 2 26-1 20 1Z"/>
+      </svg>
+      <span>O TiConto é um projeto educativo do <strong>Núcleo de Estudos Afro-Brasileiros e Indígenas (NEABI) Tia Ciata</strong> da Universidade Tecnológica Federal do Paraná (UTFPR), campus Cornélio Procópio.</span>
+    </p>
+    <div class="rodape-marcas">
+      <img class="rodape-utfpr" src="assets/utfpr-cp.png" width="842" height="589"
+        alt="Universidade Tecnológica Federal do Paraná — Campus Cornélio Procópio" />
+      <img class="rodape-carol" src="assets/carol-dartora.png" width="512" height="512" alt="Carol Dartora" />
+    </div>
+  </footer>
+</body>
+</html>

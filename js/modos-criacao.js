@@ -1,17 +1,7 @@
 const modosCriacao = document.querySelectorAll(".modos-lista a");
-const confirmacaoModo = document.querySelector(".modo-confirmacao");
-
-// Estas mensagens usam innerHTML. Mantenha aqui apenas conteúdo confiável.
-const mensagens = {
-  sozinho: "",
-  dupla: "<span>Cada um de vocês</span> vai criar um pedacinho da história!",
-  grupo: "<span>Cada pessoa</span> terá sua vez de continuar a história!",
-};
 // A URL permite restaurar o modo ao recarregar, voltar ou avançar.
 function mostrarModoEscolhido() {
   const modoAtual = new URLSearchParams(location.search).get("modo");
-  confirmacaoModo.textContent = "";
-  delete confirmacaoModo.dataset.modo;
 
   for (const link of modosCriacao) {
     const modo = new URL(link.href).searchParams.get("modo");
@@ -19,9 +9,6 @@ function mostrarModoEscolhido() {
 
     if (modo === modoAtual) {
       link.setAttribute("aria-current", "true");
-
-      confirmacaoModo.innerHTML = mensagens[modo];
-      confirmacaoModo.dataset.modo = modo;
     }
   }
 }

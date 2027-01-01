@@ -79,7 +79,7 @@ Com o servidor ligado, abra uma aventura diretamente pelos links abaixo. Para mu
 - No modo **Maritaca**, o servidor envia ao provedor o contexto da aventura, o modo, a etapa, o histórico de contribuições e continuações, a pergunta anterior e a resposta atual.
 - No modo **local**, o computador gera o texto. O primeiro download do modelo e o carregamento da fonte Schoolbell pelo Google Fonts usam a internet.
 - Oriente as crianças a usar nomes fictícios e a evitar dados pessoais. O servidor verifica padrões de e-mail e sequências numéricas longas. Essa verificação é parcial. Acompanhe a atividade e revise o conteúdo gerado pela IA.
-- O servidor atende apenas no computador local e processa uma geração por vez. O projeto ainda não oferece contas, compartilhamento entre dispositivos ou geração de ilustrações. As páginas **Sobre**, **Contato** e **Login** estão pendentes.
+- O servidor atende apenas no computador local e processa uma geração por vez. O projeto ainda não oferece contas, compartilhamento entre dispositivos ou geração de ilustrações. A página **Login** ainda não está disponível.
 
 ## Solução de problemas
 
@@ -103,6 +103,9 @@ npm.cmd start
 | Arquivo | Responsabilidade |
 | --- | --- |
 | [index.html](index.html), [style.css](style.css) e [css/](css/) | Página inicial, catálogo, rodapé e estilos responsivos. |
+| [sobre.html](sobre.html) e [css/sobre.css](css/sobre.css) | Apresentação do projeto, do NEABI, do fluxo criativo e dos princípios de representatividade e educação antirracista. |
+| [como-funciona.html](como-funciona.html), [para-familias.html](para-familias.html), [para-professores.html](para-professores.html) e [contato.html](contato.html) | Guias de uso para famílias e educadores, explicação do fluxo de criação e informações de contato. |
+| [css/base.css](css/base.css) e [css/hero.css](css/hero.css) | Estilos globais, transições entre páginas e apresentação visual da página inicial. |
 | [js/modos-criacao.js](js/modos-criacao.js) e [js/historias.js](js/historias.js) | Seleção, histórico de navegação e apresentação do livro. |
 | [historia.html](historia.html), [css/leitura.css](css/leitura.css) e [js/leitura.js](js/leitura.js) | Livro, turnos, escrita, leitura em voz alta e armazenamento na aba. |
 | [js/catalogo.js](js/catalogo.js) | Dados das aventuras compartilhados pelo navegador e pelo servidor. |

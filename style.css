@@ -9,7 +9,7 @@
 .modos-criacao {
   --altura-colina: clamp(28px, 5vw, 72px);
   position: relative;
-  background-color: #57B1FA;
+  background-color: var(--vermelho);
 }
 
 .modos-criacao h2,

@@ -1,26 +1,34 @@
+body:has(.hero) {
+  background: #fcf6ec;
+}
+
 .hero {
+  --altura-cenario: max(42.296vw, 20rem);
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: calc(max(620px, 54vw, 100svh) + var(--extensao));
-  align-items: flex-start;
   justify-content: center;
-  overflow: hidden;
-  padding: clamp(140px, 18vh, 190px) 24px
-    calc(var(--sobreposicao) + var(--extensao));
+  padding: clamp(110px, 9vw, 150px) 24px calc(var(--altura-cenario) * .62);
   text-align: center;
-  background: #49afff;
+  background: #fcf6ec;
 }
 
-.hero-video {
+.hero-cenario {
   position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
+  inset: auto 0 0;
+  height: var(--altura-cenario);
+  background: url("../assets/paisagem-inicio.jpg") center bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 8%);
   pointer-events: none;
+}
+
+.hero-turma {
+  position: absolute;
+  bottom: 2%;
+  left: 49%;
+  transform: translateX(-50%);
+  width: min(96%, calc(var(--altura-cenario) * .87));
+  height: auto;
 }
 
 .hero-conteudo {
@@ -39,7 +47,7 @@
   margin-inline: auto;
   color: var(--verde-escuro);
   font-family: "Schoolbell", cursive;
-  font-size: clamp(3.3rem, 6.2vw, 6.5rem);
+  font-size: clamp(3.1rem, 5.8vw, 6.1rem);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.08;
@@ -59,7 +67,7 @@
   max-width: min(42vw, 590px);
   margin-inline: auto;
   color: rgba(40, 51, 44, 0.78);
-  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  font-size: clamp(1.1rem, 1.7vw, 1.3rem);
   font-weight: 600;
   line-height: 1.5;
 }
@@ -155,18 +163,9 @@
   }
 }
 
-/* O espaço abaixo do texto acomoda o vídeo alinhado à base. */
 @media (max-width: 68rem), (max-aspect-ratio: 3/2) {
   .hero {
-    min-height: 0;
-    padding: clamp(1rem, 4vw, 3rem) 5% 38vw;
-    background: linear-gradient(#209aff, #62b9ff);
-  }
-
-  .hero-video {
-    inset: auto 0 0;
-    height: auto;
-    mask-image: linear-gradient(transparent, black 30%);
+    padding: clamp(1rem, 4vw, 3rem) 5% calc(var(--altura-cenario) * .64);
   }
 
   .hero-conteudo {
@@ -174,23 +173,13 @@
   }
 
   .hero h1 {
-    font-size: clamp(2rem, 9.5vw, 4.75rem);
+    font-size: clamp(1.9rem, 8.8vw, 4.5rem);
     text-wrap: balance;
   }
 
   .hero-descricao {
     max-width: 34rem;
-    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-size: clamp(1.05rem, 2.7vw, 1.3rem);
     text-wrap: pretty;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero {
-    padding-bottom: 5rem;
-  }
-
-  .hero-video {
-    display: none;
   }
 }

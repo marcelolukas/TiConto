@@ -1,0 +1,207 @@
+/* A abertura e o cabeçalho compartilham o céu azul. */
+body { background: #73caff; }
+.cabecalho { position: relative; }
+.cabecalho .logo img { height: auto; }
+.atalho {
+  position: absolute;
+  z-index: 30;
+  padding: 1rem;
+  background: white;
+  transform: translateY(-120%);
+}
+.atalho:focus { transform: none; }
+body :is(a, summary, button):focus-visible {
+  outline: 3px solid #172d49;
+  outline-offset: 4px;
+}
+main {
+  background: var(--branco);
+  color: #172d49;
+  font: 1.1rem/1.55 system-ui, sans-serif;
+}
+main section { padding-block: clamp(3.5rem, 6vw, 6rem); }
+.largura { width: min(90%, 72rem); margin-inline: auto; }
+main :is(h1, h2, h3, .btn-primario, .duvidas summary) {
+  font-family: "Schoolbell", cursive;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.45rem, 4.45vw, 4rem); margin-bottom: 1.3rem; }
+h2 { font-size: clamp(2.15rem, 4vw, 3.45rem); text-align: center; margin-bottom: 2.5rem; }
+h3 { font-size: 1.72rem; margin-bottom: 0.6rem; }
+main img { display: block; width: 100%; height: auto; object-fit: contain; }
+main p { text-wrap: pretty; }
+main .btn-primario {
+  margin-top: 1.8rem;
+  padding: 0.85rem 1.5rem;
+  font-size: 1.45rem;
+  background: var(--vermelho-escuro);
+  box-shadow: 0 5px 0 #951f2c;
+}
+.abertura {
+  background: #73caff;
+  padding-top: clamp(1.5rem, 4vw, 4rem);
+  border-radius: 0 0 35% 65% / 0 0 3rem 3rem;
+}
+.par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.momentos ul, .passos ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2rem 1.4rem;
+  text-align: center;
+}
+.momentos svg {
+  width: 5rem;
+  stroke: #172d49;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.5;
+  fill: var(--amarelo);
+  margin-bottom: 1rem;
+}
+.momentos p, .passos p { font-size: 1rem; }
+
+/* A posição da arara acompanha a curva mesmo quando o texto ganha linhas. */
+.momentos, .duvidas { padding-bottom: clamp(9rem, 14vw, 13rem); }
+.passos, .convite {
+  background: var(--amarelo);
+  border-radius: 45% 55% 0 0 / 2.5rem 2rem 0 0;
+}
+.passos .largura, .convite .largura { position: relative; }
+.passos .largura > img, .convite img {
+  position: absolute;
+  width: clamp(8rem, 14vw, 12rem);
+  right: 7%;
+  top: calc(0.6rem - clamp(3.5rem, 6vw, 6rem));
+  transform: translateY(-92%);
+}
+.passos ol { grid-template-columns: repeat(4, 1fr); }
+.passos li img { height: 10rem; margin-bottom: 1.3rem; }
+.passos h3::before {
+  content: counter(list-item, decimal-leading-zero) " ";
+  color: #982031;
+}
+
+/* Mantemos os filtros ocultos até que o JavaScript esteja pronto. */
+.filtros:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.filtros button {
+  font: 650 0.96rem/1.3 system-ui, sans-serif;
+  color: inherit;
+  border: 2px solid #172d49;
+  border-radius: 2rem;
+  padding: 0.7rem 1rem;
+  background: transparent;
+  cursor: pointer;
+}
+.filtros button:hover { background: var(--amarelo); }
+.filtros [aria-pressed="true"], .filtros [aria-pressed="true"]:hover {
+  background: #172d49;
+  color: white;
+}
+.contagem { margin: 1.25rem 0; font-size: 1rem; text-align: center; }
+.atividades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.75rem 2rem;
+  align-items: start;
+}
+.atividades img {
+  height: 14rem;
+  padding: 1rem;
+  background: #ffd166;
+  border-radius: 1.4rem;
+}
+.atividades article:nth-child(even) img { background: #73caff; }
+.atividades article:nth-child(3) img { background: #ff8979; }
+.categoria {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #a32230;
+  margin: 1rem 0 0.4rem;
+}
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; }
+details[open] summary::after { content: "−"; }
+.atividades summary {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  width: fit-content;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 0.9rem;
+  padding: 0.4rem 1rem;
+  background: var(--amarelo);
+  border-radius: 2rem;
+}
+.atividades details p { margin-top: 1rem; }
+.leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Alternamos a imagem e o texto sem inverter a ordem de leitura no HTML. */
+.beneficios { background: var(--creme); }
+.beneficios .largura, .duvidas { max-width: 52rem; }
+.beneficios h2 { margin-bottom: 1rem; }
+.beneficios .largura > p { text-align: center; }
+.troca {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 6vw, 6rem);
+  margin-top: 2.5rem;
+}
+.troca:nth-of-type(even) { flex-direction: row-reverse; }
+.troca img { width: 30%; height: 11rem; }
+.troca h3 { font-size: 2rem; }
+.tecnologia { grid-template-columns: 1fr 1.5fr; }
+.tecnologia img { max-width: 23rem; justify-self: center; }
+.tecnologia h2 { text-align: left; margin-bottom: 1rem; }
+.tecnologia p + p { margin-top: 1rem; }
+.duvidas { padding-top: 1rem; }
+.duvidas details { border-bottom: 2px solid var(--borda); }
+.duvidas summary {
+  display: flex;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.duvidas details p { padding-bottom: 1.4rem; }
+.convite { text-align: center; }
+.convite img { left: 5%; transform: translateY(-72%); }
+.convite h2 { max-width: 44rem; margin: 0 auto 1rem; }
+
+@media (max-width: 62rem) {
+  .momentos ul { grid-template-columns: repeat(3, 1fr); }
+  .passos ol, .atividades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .par { grid-template-columns: 1fr; }
+  .abertura { text-align: center; }
+  .abertura img { max-width: 29rem; margin-inline: auto; }
+  .tecnologia img { max-width: 15rem; }
+  .momentos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .momentos li:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 36rem) {
+  .passos ol, .atividades { grid-template-columns: 1fr; }
+  .momentos h3 { font-size: 1.4rem; }
+  .troca, .troca:nth-of-type(even) { flex-direction: column; text-align: center; }
+  .troca img { width: 70%; height: 9rem; }
+}

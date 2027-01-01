@@ -25,17 +25,16 @@
   clip-path: ellipse(96% 100% at 50% 0);
 }
 
-/* As patas acompanham a inclinação da curva, com as unhas sobre o azul. */
+/* A arara sentada fica apoiada na borda da seção. */
 .modos-cenario::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 21%;
-  width: min(19%, 20rem);
-  aspect-ratio: 1350 / 1165;
+  bottom: 18%;
+  z-index: 2;
+  width: min(14.5%, 15.5rem);
+  aspect-ratio: 995 / 1197;
   background: url("../assets/capas-quantas-pessoas/arara-sentada.png") center / contain no-repeat;
-  transform-origin: 50% 90%;
-  transform: rotate(6deg) scaleX(-1);
   pointer-events: none;
 }
 
@@ -43,11 +42,31 @@
    acompanham a largura do tablet, mesmo quando ele atinge o limite. */
 .modos-lista {
   position: relative;
+  isolation: isolate;
   container-type: inline-size;
   width: min(72%, 72rem);
-  aspect-ratio: 1670 / 942;
+  aspect-ratio: 1620 / 971;
   margin-inline: auto;
-  background: url("../assets/capas-quantas-pessoas/tablet.png") center / contain no-repeat;
+}
+
+/* Preenche a tela transparente por trás da moldura inclinada. */
+.modos-lista::before,
+.modos-lista::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.modos-lista::before {
+  z-index: -2;
+  background: #fefefe;
+  clip-path: polygon(8% 15%, 90% 8%, 93% 88%, 12% 92%);
+}
+
+.modos-lista::after {
+  z-index: -1;
+  background: url("../assets/capas-quantas-pessoas/tablet-pintado.png") center / contain no-repeat;
 }
 
 /* Nas larguras intermediárias, o tablet aproveita o espaço à direita. */
@@ -76,7 +95,7 @@
   .modos-cenario::after {
     top: 0;
     bottom: auto;
-    width: 35%;
+    width: 29%;
   }
 
   .modos-lista {
@@ -87,8 +106,8 @@
 /* As três áreas vão do topo dos desenhos até o fim das descrições. */
 .modo {
   position: absolute;
-  top: 19.3%;
-  height: 65.5%;
+  top: 20%;
+  height: 62.5%;
   color: #242238;
   text-decoration: none;
   border-radius: 1.5cqw;
@@ -109,14 +128,13 @@
   width: 25.6%;
 }
 
-/* O branco cobre os desenhos do tablet, cujos traços diferem dos PNGs. */
+/* Reserva a parte inferior da tela para os textos. */
 .modo-ilustracao {
   position: absolute;
   inset: 0 1% 30%;
 }
 
-/* As duas camadas usam o mesmo arquivo e as mesmas coordenadas.
-   Assim, até os olhos e os detalhes do rosto ficam imóveis. */
+/* As duas camadas ocupam a mesma área na tela do tablet. */
 .modo-ilustracao::before,
 .modo-ilustracao::after {
   content: "";
@@ -125,28 +143,55 @@
   background: #fefefe var(--desenho) no-repeat;
 }
 
-/* Só a base é convertida em traços pretos sobre branco. */
-.modo-ilustracao::before {
-  filter: grayscale(1) brightness(1.85) contrast(7);
-}
-
-/* A arte colorida original entra e sai apenas pela opacidade. */
+/* A arte colorida aparece sobre o desenho a lápis. */
 .modo-ilustracao::after {
   opacity: 0;
-  transition: opacity 400ms ease-in-out;
+  filter: saturate(var(--saturacao, 0));
+  transition:
+    opacity 260ms ease-out,
+    filter 320ms ease-in-out;
 }
 
-.modo-sozinho .modo-ilustracao {
-  --desenho: url("../assets/capas-quantas-pessoas/sozinho.png") 43% 90% / 111% 92%;
+/* O desenho a lápis já tem sombreado próprio. */
+.modo-sozinho .modo-ilustracao::before {
+  --desenho: url("../assets/capas-quantas-pessoas/menina-tablet-lapis.png") center / contain;
 }
 
-.modo-dupla .modo-ilustracao {
-  --desenho: url("../assets/capas-quantas-pessoas/dupla.png") 67% 45% / auto 94.5%;
+.modo-sozinho .modo-ilustracao::after {
+  --desenho: url("../assets/capas-quantas-pessoas/menina-tablet.jpg") center / contain;
+  /* Alinha os olhos nas duas artes e deixa a cor surgir aos poucos. */
+  background-position: center calc(50% + 0.18cqw);
+}
+
+/* A mesma área mantém as duas artes alinhadas durante a transição. */
+.modo-dupla .modo-ilustracao::before,
+.modo-dupla .modo-ilustracao::after {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1347 / 1168;
+  margin: auto;
+  background-size: 100% 100%;
+}
+
+.modo-dupla .modo-ilustracao::before {
+  --desenho: url("../assets/capas-quantas-pessoas/dupla-lapis.png") center;
+}
+
+.modo-dupla .modo-ilustracao::after {
+  --desenho: url("../assets/capas-quantas-pessoas/dupla-pintada.png") center;
+  /* Compensa as margens transparentes diferentes dos PNGs. A posição
+     percentual é relativa à sobra entre o fundo e a área da ilustração. */
+  background-size: 100.7241% 100.4464%;
+  background-position: 69.354% -74.829%;
+}
+
+.modo-grupo .modo-ilustracao::after {
+  --desenho: url("../assets/capas-quantas-pessoas/grupo-pintado.png") center / contain;
 }
 
 .modo-grupo .modo-ilustracao {
   right: 0;
-  --desenho: url("../assets/capas-quantas-pessoas/grupo.png") -34% 15% / auto 95%;
+  --desenho: url("../assets/capas-quantas-pessoas/grupo-lapis.png") center / contain;
   /* A borda direita da tela é inclinada. */
   clip-path: polygon(0 0, 97% 0, 100% 37%, 100% 100%, 0 100%);
 }
@@ -183,13 +228,10 @@
     background-position: center;
   }
 
-  .modo-ilustracao::before {
-    filter: grayscale(1) brightness(1.4) contrast(3);
-  }
-
   .modo-dupla .modo-ilustracao::before,
   .modo-dupla .modo-ilustracao::after {
-    background-position: left center;
+    width: auto;
+    height: 81%;
   }
 
   .modo-grupo .modo-ilustracao::before,
@@ -221,40 +263,18 @@
 /* A seleção mantém a cor mesmo quando o ponteiro ou o foco sai do link. */
 .modo[aria-current] .modo-ilustracao::after,
 .modo:focus-visible .modo-ilustracao::after {
+  --saturacao: 1;
   opacity: 1;
 }
 
 @media (hover: hover) {
   .modo:hover .modo-ilustracao::after {
+    --saturacao: 1;
     opacity: 1;
   }
 
   .modos-lista:has(.modo:hover) .modo:not(:hover, [aria-current]) .modo-ilustracao::after {
+    --saturacao: 0;
     opacity: 0;
   }
-}
-
-.modo-confirmacao {
-  margin-top: 1rem;
-  min-height: 2.5em;
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  font-weight: 600;
-  padding-inline: 5%;
-  text-wrap: balance;
-}
-
-.modo-confirmacao span {
-  font-weight: 800;
-}
-
-.modo-confirmacao[data-modo="sozinho"] span {
-  color: #ffcb23;
-}
-
-.modo-confirmacao[data-modo="dupla"] span {
-  color: #d3263e;
-}
-
-.modo-confirmacao[data-modo="grupo"] span {
-  color: #07a114;
 }

@@ -1,191 +1,62 @@
-// Elementos do catálogo de histórias
-const listaLivros = document.querySelector(".historias-lista");
+﻿const listaLivros = document.querySelector(".historias-lista");
 const modeloLivro = document.querySelector("#modelo-livro");
-const avisoHistoria = document.querySelector(".historias-aviso");
-const listaModos = document.querySelector(".modos-lista");
-
-// Elementos do card expandido
-const overlay = document.getElementById("overlay");
-const cardHistoria = document.querySelector(".historia-expandida");
-const capaExpandida = document.querySelector(".historia-expandida-capa");
-const tituloExpandido = document.querySelector(".historia-expandida-titulo");
-const descricaoExpandida = document.querySelector(".historia-expandida-descricao");
-const botaoFechar = document.querySelector(".historia-fechar");
-
-// Variáveis de controle
-let historiaPendente = null;
-let livroSelecionado = null;
-
-
-// ========================================
-// CRIAÇÃO DOS LIVROS
-// ========================================
+const apresentacao = document.querySelector("#historia-expandida");
+const capaExpandida = apresentacao.querySelector(".historia-expandida-capa");
+const movimentoReduzido = matchMedia("(prefers-reduced-motion: reduce)");
 
 function criarLivro(historia) {
   const livro = modeloLivro.content.firstElementChild.cloneNode(true);
-
-  livro.dataset.historia = historia.id;
-
+  livro.querySelector(".livro-capa").dataset.historia = historia.id;
   livro.querySelector("img").src = historia.capa;
-
-  livro.querySelector(".livro-titulo").textContent =
-    historia.titulo;
-
-  livro.querySelector(".livro-resumo").textContent =
-    historia.resumo;
-
-  livro.addEventListener("click", () => {
-    escolherHistoria(historia);
-  });
-
+  livro.querySelector(".livro-titulo").textContent = historia.titulo;
+  livro.addEventListener("click", () => abrirHistoria(livro, historia));
   return livro;
 }
 
-
-// ========================================
-// SELEÇÃO DA HISTÓRIA
-// ========================================
-
-function atualizarSelecaoHistoria() {
-  const parametros = new URLSearchParams(location.search);
-
-  const escolhida = historias.find(
-    (item) => item.id === parametros.get("historia")
-  );
-
-  const modo = listaModos.querySelector("[aria-current] h3");
-
-  for (const livro of listaLivros.children) {
-    const selecionado = Boolean(
-      modo && livro.dataset.historia === escolhida?.id
-    );
-
-    livro.setAttribute("aria-pressed", String(selecionado));
-  }
-
-  avisoHistoria.textContent = "";
+// A capa parte da posição real do livro, inclusive quando está inclinado.
+function animarCapa(livro, capa) {
+  if (movimentoReduzido.matches) return;
+  const origem = livro.getBoundingClientRect();
+  const destino = capa.getBoundingClientRect();
+  const x = origem.left + origem.width / 2 - destino.left - destino.width / 2;
+  const y = origem.top + origem.height / 2 - destino.top - destino.height / 2;
+  const escala = livro.offsetWidth / capa.offsetWidth;
+  const matriz = new DOMMatrix(getComputedStyle(livro).transform);
+  // O centro medido já inclui o deslocamento do hover.
+  matriz.e = matriz.f = 0;
+  const inicio = new DOMMatrix().translate(x, y).scale(escala).multiply(matriz);
+  capa.animate([
+    { transform: inicio.toString() },
+    { transform: "none" }
+  ], { duration: 460, easing: "cubic-bezier(.2,.8,.22,1)" });
 }
 
+function abrirHistoria(livro, historia) {
+  const capa = livro.querySelector(".livro-capa").cloneNode(true);
+  capa.querySelector("img").loading = "eager";
+  capaExpandida.replaceChildren(capa);
+  apresentacao.querySelector("h2").textContent = historia.titulo;
+  apresentacao.querySelector("p").textContent = historia.descricao || historia.resumo;
 
-function escolherHistoria(historia) {
-  // Impede novos cliques durante a animação
-  if (!cardHistoria.hidden) return;
-
-  // Verifica se o modo de criação foi selecionado
-  if (!listaModos.querySelector("[aria-current]")) {
-    historiaPendente = historia;
-
-    avisoHistoria.textContent =
-      "Escolha com quem você vai criar esta história.";
-
-    listaModos.querySelector("a").focus();
-
-    return;
-  }
-
-  // Atualiza a URL com a história escolhida
-  const destino = new URL(location.href);
-
+  // Preserva o modo de criação sem alterar o endereço da seleção.
+  const destino = new URL("historia.html", location.href);
+  destino.search = location.search;
   destino.searchParams.set("historia", historia.id);
-  destino.hash = "historias";
+  apresentacao.querySelector("a").href = destino.href;
 
-  if (destino.href !== location.href) {
-    history.pushState(null, "", destino);
-  }
-
-  atualizarSelecaoHistoria();
-
-  // Abre o card de apresentação
-  abrirHistoria(historia);
+  apresentacao.showModal();
+  apresentacao.scrollTop = 0;
+  animarCapa(livro, capa);
 }
 
-
-// A capa continua no catálogo. Apenas o painel se move a partir do livro.
-function abrirHistoria(historia) {
-  livroSelecionado = listaLivros.querySelector('[data-historia="' + historia.id + '"]');
-  if (!livroSelecionado) return;
-
-  const livro = livroSelecionado.getBoundingClientRect();
-  const x = livro.left + livro.width / 2 - window.innerWidth / 2;
-  const y = livro.top + livro.height / 2 - window.innerHeight / 2;
-  cardHistoria.style.setProperty("--origem-x", x + "px");
-  cardHistoria.style.setProperty("--origem-y", y + "px");
-
-  capaExpandida.src = historia.capa;
-  cardHistoria.querySelector(".btn-primario").href = "historia.html" + location.search;
-  tituloExpandido.textContent = historia.titulo;
-  descricaoExpandida.textContent = historia.descricao || historia.resumo;
-
-  cardHistoria.hidden = false;
-  cardHistoria.scrollTop = 0;
-  overlay.classList.add("ativo");
-  document.body.classList.add("historia-aberta");
-  botaoFechar.focus({ preventScroll: true });
-}
-
-function fecharHistoria() {
-  if (cardHistoria.hidden) return;
-
-  cardHistoria.hidden = true;
-  overlay.classList.remove("ativo");
-  document.body.classList.remove("historia-aberta");
-  livroSelecionado.focus({ preventScroll: true });
-  livroSelecionado = null;
-}
-
-// ========================================
-// EVENTOS
-// ========================================
-
-// Seleção do modo de criação
-listaModos.addEventListener("click", (evento) => {
-  if (
-    !evento.defaultPrevented ||
-    !evento.target.closest("a")
-  ) {
-    return;
-  }
-
-  if (historiaPendente) {
-    const historia = historiaPendente;
-
-    historiaPendente = null;
-
-    escolherHistoria(historia);
-  } else {
-    atualizarSelecaoHistoria();
-  }
+// O diálogo nativo cuida do Escape, do foco e do retorno à capa de origem.
+apresentacao.querySelector(".historia-fechar").addEventListener("click", () => apresentacao.close());
+apresentacao.addEventListener("click", (evento) => {
+  if (evento.target !== apresentacao) return;
+  const caixa = apresentacao.getBoundingClientRect();
+  if (evento.clientX < caixa.left || evento.clientX > caixa.right ||
+      evento.clientY < caixa.top || evento.clientY > caixa.bottom) apresentacao.close();
 });
+window.addEventListener("popstate", () => apresentacao.close());
 
-// Fecha pelo botão X
-botaoFechar.addEventListener("click", fecharHistoria);
-
-// Fecha ao clicar fora do card
-overlay.addEventListener("click", fecharHistoria);
-
-// Fecha utilizando a tecla Escape
-document.addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape") {
-    fecharHistoria();
-  }
-});
-
-// Atualiza a seleção ao navegar pelo histórico
-window.addEventListener("popstate", () => {
-  historiaPendente = null;
-
-  fecharHistoria();
-
-  atualizarSelecaoHistoria();
-});
-
-
-// ========================================
-// INICIALIZAÇÃO
-// ========================================
-
-// Cria todos os livros do catálogo
 listaLivros.append(...historias.map(criarLivro));
-
-// Verifica se existe uma história selecionada na URL
-atualizarSelecaoHistoria();
